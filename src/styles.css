@@ -48,6 +48,23 @@
 .tool svg.art { width: 4rem; height: 4rem; }
 .tool strong { font-size: .95rem; }
 .tool small { color: var(--colors-text-subtle); }
+.full-note { grid-column: 1 / -1; margin: 0; text-align: center; font-size: .85rem; color: var(--colors-text-subtle); }
+.slosh__a, .slosh__b, .slosh__wave { transform-box: fill-box; transform-origin: center; }
+.slosh__a { animation: slosh-a 1.1s ease-in-out infinite alternate; }
+.slosh__b { animation: slosh-b 1.6s ease-in-out infinite alternate; }
+.slosh__wave { animation: slosh-wave 1.1s ease-in-out infinite alternate; }
+@keyframes slosh-a {
+  from { transform: translateX(-12px) rotate(-2.5deg) scale(1.04); }
+  to { transform: translateX(12px) rotate(2.5deg) scale(1.04); }
+}
+@keyframes slosh-b {
+  from { transform: translateX(10px) skewX(2.5deg) scale(1.08); }
+  to { transform: translateX(-10px) skewX(-2.5deg) scale(1.08); }
+}
+@keyframes slosh-wave {
+  from { transform: translateX(-10px); }
+  to { transform: translateX(10px); }
+}
 
 .tally { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.25rem; }
 .tally__item { padding: .9rem 1rem; border-radius: var(--radii-small); background: var(--colors-background-subtle); }
@@ -86,8 +103,6 @@
 .feedback__title { display: flex; align-items: center; gap: .5rem; font-size: 1.15rem; font-weight: 700; }
 .feedback__title svg { width: 1.5rem; height: 1.5rem; }
 .feedback p { margin: .4rem 0 0; line-height: 1.55; }
-.streak { display: inline-flex; align-items: center; gap: .3rem; color: var(--colors-text-subtle); }
-.streak svg { color: var(--colors-icon-warning); width: 1.25rem; height: 1.25rem; }
 .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
 .title { margin: 0; font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; color: var(--colors-text-strong); }
 .panel h2 { font-weight: 700; }
