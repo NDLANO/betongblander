@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Button, Heading, MessageBox, PageContainer, Text } from "@ndla/primitives";
 import { CheckboxCircleFill, ErrorWarningFill, ResetLeft, PlayFill } from "@ndla/icons";
 import { useEffect, useState } from "react";
+import unmixedUrl from "@/assets/concrete-unmixed.jpg";
+import mixedUrl from "@/assets/concrete-mixed.jpg";
 import { BUCKET_L, MEASURE_L, SACK_KG, classify, vcRatio, type MixResult } from "@/lib/mix";
 
 export const Route = createFileRoute("/")({
@@ -177,29 +179,26 @@ function Tub({ water, cement, phase, result, dropKey }: { water: number; cement:
       <g clipPath="url(#tub-inside)">
         {phase === "fill" && (
           <g key={dropKey} className="drop-in">
-            <rect x="60" y={top} width="280" height={h - waterH} fill={C.cement} />
-            <rect x="60" y={top + (h - waterH)} width="280" height={waterH} fill={C.water} opacity=".85" />
-            {cement > 0 && <path d={`M60 ${top} q70 -14 140 0 t140 0 v6 h-280z`} fill={C.cementLight} />}
+            <image href={unmixedUrl} x="50" y={top} width="300" height={Math.max(h, 1)} preserveAspectRatio="xMidYMid slice" />
+            {cement > 0 && <path d={`M60 ${top} q70 -14 140 0 t140 0 v6 h-280z`} fill={C.cementLight} opacity=".35" />}
           </g>
         )}
         {phase === "mixing" && (
-          <g>
-            <rect x="60" y={top} width="280" height={h} fill={C.cement} />
-            <g className="swirl">
-              <path d="M200 195 m-70 0 a70 22 0 1 0 140 0" stroke={C.cementLight} strokeWidth="6" fill="none" />
-              <path d="M200 195 m-40 0 a40 12 0 1 1 80 0" stroke={C.dark} strokeWidth="5" fill="none" />
-            </g>
+          <g className="slosh">
+            <image href={mixedUrl} x="45" y={top - 8} width="310" height={h + 8} preserveAspectRatio="xMidYMid slice" className="slosh__a" />
+            <image href={mixedUrl} x="45" y={top - 8} width="310" height={h + 8} preserveAspectRatio="xMidYMid slice" opacity=".5" className="slosh__b" />
+            <path className="slosh__wave" d={`M60 ${top + 6} q35 -8 70 0 t70 0 t70 0 t70 0 v6 h-280z`} fill={C.waterLight} opacity=".25" />
           </g>
         )}
         {phase === "done" && result === "ok" && (
           <g className="pop">
-            <rect x="60" y={top} width="280" height={h} fill={C.cement} />
+            <image href={mixedUrl} x="60" y={top} width="280" height={Math.max(h, 1)} preserveAspectRatio="xMidYMid slice" />
             <ellipse className="shine" cx="170" cy={top + 10} rx="70" ry="5" fill={C.shine} opacity=".5" />
           </g>
         )}
         {phase === "done" && result === "dry" && (
           <g className="pop">
-            <rect x="60" y={top + 15} width="280" height={h} fill={C.cement} />
+            <image href={unmixedUrl} x="60" y={top + 15} width="280" height={Math.max(h, 1)} preserveAspectRatio="xMidYMid slice" />
             {([[100, 0], [150, -8], [205, 2], [255, -6], [295, 4], [130, 18], [235, 16]] as [number, number][]).map(([x, dy], i) => (
               <g key={i} className="lump" style={{ animationDelay: `${i * 0.15}s` }}>
                 <path d={`M${x - 18} ${top + 20 + dy} q4 -22 20 -20 q18 -2 18 20 z`} fill={C.cementLight} stroke={C.dark} strokeWidth="2" />
@@ -211,7 +210,7 @@ function Tub({ water, cement, phase, result, dropKey }: { water: number; cement:
         )}
         {phase === "done" && result === "wet" && (
           <g className="pop">
-            <rect x="60" y="128" width="280" height="130" fill={C.wet} />
+            <image href={mixedUrl} x="60" y="128" width="280" height="130" preserveAspectRatio="xMidYMid slice" />
             {[140, 210, 270].map((x, i) => (
               <ellipse key={x} className="ripple" style={{ animationDelay: `${i * 0.6}s` }} cx={x} cy="140" rx="30" ry="6" fill="none" stroke={C.waterLight} strokeWidth="3" />
             ))}
