@@ -54,11 +54,15 @@ function MixTrainer() {
     return () => clearTimeout(t);
   }, [phase, water, cement]);
 
+  const MAX_WATER = 40;
+  const MAX_CEMENT = 40;
   const add = (w: number, c: number) => {
-    setWater((v) => Math.min(v + w, 60));
-    setCement((v) => Math.min(v + c, 100));
+    setWater((v) => Math.min(v + w, MAX_WATER));
+    setCement((v) => Math.min(v + c, MAX_CEMENT));
     setDrops((d) => d + 1);
   };
+  const waterFull = water >= MAX_WATER;
+  const cementFull = cement >= MAX_CEMENT;
   const reset = () => { setWater(0); setCement(0); setPhase("fill"); setDrops((d) => d + 1); };
   const locked = phase !== "fill";
   const pin = Math.min(vc, 1) * 100;
@@ -80,15 +84,18 @@ function MixTrainer() {
           <section className="panel">
             <h2>1. Fyll blandekaret</h2>
             <div className="tools">
-              <button className="tool" disabled={locked} onClick={() => add(BUCKET_L, 0)}>
+              <button className="tool" disabled={locked || waterFull} onClick={() => add(BUCKET_L, 0)} title={waterFull ? "Karet er fullt" : undefined}>
                 <BucketArt /><strong>Bøtte vann</strong><small>+10 liter</small>
               </button>
-              <button className="tool" disabled={locked} onClick={() => add(MEASURE_L, 0)}>
+              <button className="tool" disabled={locked || waterFull} onClick={() => add(MEASURE_L, 0)} title={waterFull ? "Karet er fullt" : undefined}>
                 <MeasureArt /><strong>Litermål</strong><small>+1 liter</small>
               </button>
-              <button className="tool" disabled={locked} onClick={() => add(0, SACK_KG)}>
+              <button className="tool" disabled={locked || cementFull} onClick={() => add(0, SACK_KG)} title={cementFull ? "Karet er fullt" : undefined}>
                 <SackArt /><strong>Sementsekk</strong><small>+20 kg</small>
               </button>
+              {(waterFull || cementFull) && !locked && (
+                <p className="full-note">Karet er fullt – {waterFull && cementFull ? "kan ikke ta mer" : waterFull ? "kan ikke ta mer vann" : "kan ikke ta mer sement"}</p>
+              )}
             </div>
 
             <div className="tally">
