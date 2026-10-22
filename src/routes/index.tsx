@@ -161,7 +161,6 @@ function Tub({ water, cement, phase, result, dropKey }: { water: number; cement:
   const vol = water + cement * 0.32;
   const h = Math.min(vol / 35, 1) * 110;
   const top = 250 - h;
-  const waterH = vol ? (water / vol) * h : 0;
 
   return (
     <svg className="tub" viewBox="0 0 400 300" role="img" aria-label="Blandekar">
