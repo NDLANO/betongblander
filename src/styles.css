@@ -48,6 +48,7 @@
 .tool svg.art { width: 4rem; height: 4rem; }
 .tool strong { font-size: .95rem; }
 .tool small { color: var(--colors-text-subtle); }
+.full-note { grid-column: 1 / -1; margin: 0; text-align: center; font-size: .85rem; color: var(--colors-text-subtle); }
 
 .tally { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.25rem; }
 .tally__item { padding: .9rem 1rem; border-radius: var(--radii-small); background: var(--colors-background-subtle); }
