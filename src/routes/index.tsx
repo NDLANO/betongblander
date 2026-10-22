@@ -97,7 +97,7 @@ function MixTrainer() {
             </div>
 
             <div className="vc">
-              v/c = {water} / {cement || "?"} = <strong>{cement ? fmt(vc) : "–"}</strong>
+              {phase === "done" && cement > 0 && <span>v/c = {water} / {cement} = <strong>{fmt(vc)}</strong></span>}
               {phase === "done" && cement > 0 && (
                 <>
                   <div className="meter"><div className="meter__pin" style={{ left: `${pin}%` }} /></div>
