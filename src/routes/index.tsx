@@ -40,7 +40,6 @@ function MixTrainer() {
   const [cement, setCement] = useState(0);
   const [phase, setPhase] = useState<Phase>("fill");
   const [drops, setDrops] = useState(0);
-  const [streak, setStreak] = useState(0);
 
   const vc = vcRatio(water, cement);
   const result = classify(vc);
@@ -77,7 +76,6 @@ function MixTrainer() {
             <Text className="lead">Hell vann og sement i blandekaret, bland, og prøv å lage rett tykkelse!</Text>
             <div className="formula"><span>v/c =</span><span className="formula__water">vann (kg)</span><span>/</span><span>sement (kg)</span></div>
           </div>
-          <span className="streak" aria-label="Riktige på rad"><StarFill /> {streak} riktige på rad</span>
         </div>
 
         <div className="layout">
