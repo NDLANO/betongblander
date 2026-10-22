@@ -1,0 +1,12 @@
+import { describe, expect, it } from "vitest";
+import { classify, vcRatio } from "@/lib/mix";
+
+describe("v/c-tall", () => {
+  it("under 0,4 er for tørt", () => expect(classify(vcRatio(7, 20))).toBe("dry"));
+  it("0,4 og 0,7 er ok", () => {
+    expect(classify(0.4)).toBe("ok");
+    expect(classify(0.7)).toBe("ok");
+    expect(classify(vcRatio(11, 20))).toBe("ok");
+  });
+  it("over 0,7 er for vått", () => expect(classify(vcRatio(15, 20))).toBe("wet"));
+});
