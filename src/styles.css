@@ -87,8 +87,6 @@
 .feedback__title { display: flex; align-items: center; gap: .5rem; font-size: 1.15rem; font-weight: 700; }
 .feedback__title svg { width: 1.5rem; height: 1.5rem; }
 .feedback p { margin: .4rem 0 0; line-height: 1.55; }
-.streak { display: inline-flex; align-items: center; gap: .3rem; color: var(--colors-text-subtle); }
-.streak svg { color: var(--colors-icon-warning); width: 1.25rem; height: 1.25rem; }
 .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
 .title { margin: 0; font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; color: var(--colors-text-strong); }
 .panel h2 { font-weight: 700; }

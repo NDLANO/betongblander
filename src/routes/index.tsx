@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Button, Heading, MessageBox, PageContainer, Text } from "@ndla/primitives";
-import { CheckboxCircleFill, ErrorWarningFill, ResetLeft, PlayFill, StarFill } from "@ndla/icons";
+import { CheckboxCircleFill, ErrorWarningFill, ResetLeft, PlayFill } from "@ndla/icons";
 import { useEffect, useState } from "react";
 import { BUCKET_L, MEASURE_L, SACK_KG, classify, vcRatio, type MixResult } from "@/lib/mix";
 
@@ -48,7 +48,6 @@ function MixTrainer() {
     if (phase !== "mixing") return;
     const t = setTimeout(() => {
       setPhase("done");
-      setStreak((s) => (classify(vcRatio(water, cement)) === "ok" ? s + 1 : 0));
     }, 2200);
     return () => clearTimeout(t);
   }, [phase, water, cement]);
