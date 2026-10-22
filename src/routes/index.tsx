@@ -66,7 +66,7 @@ function MixTrainer() {
   const pin = Math.min(vc, 1) * 100;
 
   return (
-    <div className="app">
+    <main className="app">
       <PageContainer>
         <div className="header">
           <div>
@@ -95,7 +95,7 @@ function MixTrainer() {
               )}
             </div>
 
-            <div className="tally">
+            <div className="tally" aria-live="polite">
               <div className="tally__item tally__item--water"><span>Vann</span><b>{water} L</b> <small>= {water} kg</small></div>
               <div className="tally__item"><span>Sement</span><b>{cement} kg</b> <small>{cement / SACK_KG} sekk</small></div>
             </div>
