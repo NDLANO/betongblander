@@ -70,7 +70,7 @@ function MixTrainer() {
           <div>
             <p className="eyebrow">Blandeøving</p>
             <Heading asChild textStyle="heading.large"><h1 className="title">Treff v/c-tallet</h1></Heading>
-            <Text className="lead">Hell vann og sement i blandekaret, bland, og se hva som skjer. Målet er et v/c-tall mellom 0,4 og 0,7.</Text>
+            <Text className="lead">Hell vann og sement i blandekaret, bland, og prøv å lage rett tykkelse!</Text>
             <div className="formula"><span>v/c =</span><span className="formula__water">vann (kg)</span><span>/</span><span>sement (kg)</span></div>
           </div>
           <span className="streak" aria-label="Riktige på rad"><StarFill /> {streak} riktige på rad</span>
