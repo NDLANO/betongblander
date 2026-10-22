@@ -138,7 +138,7 @@ function MixTrainer() {
           </section>
         </div>
       </PageContainer>
-    </div>
+    </main>
   );
 }
 
