@@ -164,13 +164,14 @@ const C = {
 const TUB_CAPACITY_L = 400;
 
 function Tub({ water, cement, aggregate, phase, result, dropKey }: { water: number; cement: number; aggregate: number; phase: Phase; result: MixResult; dropKey: number }) {
-  // fill height from total volume (cement ~0.32 L/kg)
+  // fill height from total volume (cement ~0.32 L/kg).
+  // Kubisk skala: små mengder (ei bøtte + ei sekk) framstår tydeleg, fullt kar (368 L) = 110 px.
   const vol = water + cementVolume(cement);
-  const h = Math.min(vol / TUB_CAPACITY_L, 1) * 110;
+  const h = Math.cbrt(Math.min(vol / TUB_CAPACITY_L, 1)) * 110;
   const top = 250 - h;
   const waterH = vol ? (water / vol) * h : 0;
   // med tilslag (3 × vatn + sement) blir totalvolumet 4 × vol
-  const totalH = Math.min((vol + aggregate) / TUB_CAPACITY_L, 1) * 110;
+  const totalH = Math.cbrt(Math.min((vol + aggregate) / TUB_CAPACITY_L, 1)) * 110;
   const totalTop = 250 - totalH;
   const aggH = totalH - h;
 
@@ -234,9 +235,9 @@ function Tub({ water, cement, aggregate, phase, result, dropKey }: { water: numb
 
       {phase === "mixing" && (
         <g className="stirrer">
-          <rect x="194" y="20" width="12" height="105" rx="6" fill={C.wood} />
-          <path d="M200 122 q-16 9 0 18 q16 9 0 18 q-16 9 0 18 q16 9 0 18 q-16 9 0 18 q16 9 0 18" fill="none" stroke={C.dark} strokeWidth="5" strokeLinecap="round" />
-          <path d="M200 128 q-10 7 0 13 q10 7 0 13 q-10 7 0 13 q10 7 0 13 q-10 7 0 13 q10 7 0 13 q-10 7 0 13 q10 7 0 13" fill="none" stroke={C.cementLight} strokeWidth="3" strokeLinecap="round" />
+          <rect x="189" y="20" width="22" height="105" rx="9" fill={C.wood} />
+          <path d="M200 122 q-24 9 0 18 q24 9 0 18 q-24 9 0 18 q24 9 0 18 q-24 9 0 18 q24 9 0 18" fill="none" stroke={C.dark} strokeWidth="6" strokeLinecap="round" />
+          <path d="M200 128 q-15 7 0 13 q15 7 0 13 q-15 7 0 13 q15 7 0 13 q-15 7 0 13 q15 7 0 13 q-15 7 0 13 q15 7 0 13" fill="none" stroke={C.cementLight} strokeWidth="3" strokeLinecap="round" />
         </g>
       )}
       {phase === "fill" && vol === 0 && (
