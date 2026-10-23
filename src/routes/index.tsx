@@ -99,6 +99,7 @@ function MixTrainer() {
             <div className="tally">
               <div className="tally__item tally__item--water"><span>Vann</span><b>{water} L</b> <small>= {water} kg</small></div>
               <div className="tally__item"><span>Sement</span><b>{cement} kg</b> <small>{cement / SACK_KG} sekk</small></div>
+              <div className="tally__item tally__item--aggregate"><span>Tilslag (stein og sand)</span><b>{Math.round(aggregate)} L</b> <small>tilsettes når du blander</small></div>
             </div>
 
             <div className="vc">
@@ -122,7 +123,7 @@ function MixTrainer() {
           <section className="panel">
             <h2>2. Se resultatet</h2>
             <div className="stage">
-              <Tub water={water} cement={cement} phase={phase} result={result} dropKey={drops} />
+              <Tub water={water} cement={cement} aggregate={aggregate} phase={phase} result={result} dropKey={drops} />
             </div>
             {phase === "mixing" && <Text className="feedback">Blander …</Text>}
             {phase === "done" && (
