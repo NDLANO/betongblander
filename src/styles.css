@@ -54,6 +54,7 @@
 .tally__item span { display: block; color: var(--colors-text-subtle); font-size: .8rem; font-weight: 700; text-transform: uppercase; }
 .tally__item b { font-size: 1.6rem; }
 .tally__item--water b { color: var(--colors-blue-800); }
+.tally__item--aggregate b { color: var(--colors-yellow-700); }
 
 .vc { margin-top: 1rem; padding: 1rem 1.25rem; border-radius: var(--radii-small); background: var(--colors-surface-action-brand-2); font-family: var(--fonts-code); font-size: 1.2rem; }
 .meter { position: relative; height: .75rem; margin-top: .75rem; border-radius: 999px; background: linear-gradient(90deg, var(--colors-grey-400) 0 40%, var(--colors-surface-success) 40% 70%, var(--colors-blue-400) 70% 100%); }

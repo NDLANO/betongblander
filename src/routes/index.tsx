@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Button, Heading, MessageBox, PageContainer, Text } from "@ndla/primitives";
 import { CheckboxCircleFill, ErrorWarningFill, ResetLeft, PlayFill, StarFill } from "@ndla/icons";
 import { useEffect, useState } from "react";
-import { BUCKET_L, MEASURE_L, SACK_KG, classify, randomStartWater, vcRatio, type MixResult } from "@/lib/mix";
+import { BUCKET_L, MEASURE_L, SACK_KG, aggregateVolume, cementVolume, classify, randomStartWater, vcRatio, type MixResult } from "@/lib/mix";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,6 +48,7 @@ function MixTrainer() {
 
   const vc = vcRatio(water, cement);
   const result = classify(vc);
+  const aggregate = aggregateVolume(water, cement);
 
   useEffect(() => {
     if (phase !== "mixing") return;
@@ -98,6 +99,7 @@ function MixTrainer() {
             <div className="tally">
               <div className="tally__item tally__item--water"><span>Vann</span><b>{water} L</b> <small>= {water} kg</small></div>
               <div className="tally__item"><span>Sement</span><b>{cement} kg</b> <small>{cement / SACK_KG} sekk</small></div>
+              <div className="tally__item tally__item--aggregate"><span>Tilslag (stein og sand)</span><b>{Math.round(aggregate)} L</b> <small>tilsettes når du blander</small></div>
             </div>
 
             <div className="vc">
@@ -121,7 +123,7 @@ function MixTrainer() {
           <section className="panel">
             <h2>2. Se resultatet</h2>
             <div className="stage">
-              <Tub water={water} cement={cement} phase={phase} result={result} dropKey={drops} />
+              <Tub water={water} cement={cement} aggregate={aggregate} phase={phase} result={result} dropKey={drops} />
             </div>
             {phase === "mixing" && <Text className="feedback">Blander …</Text>}
             {phase === "done" && (
@@ -152,14 +154,23 @@ const C = {
   wet: "var(--colors-grey-400)",
   shine: "var(--colors-grey-100)",
   wood: "var(--colors-yellow-700)",
+  sand: "var(--colors-yellow-300)",
+  stone: "var(--colors-grey-600)",
 };
 
-function Tub({ water, cement, phase, result, dropKey }: { water: number; cement: number; phase: Phase; result: MixResult; dropKey: number }) {
+// Karet rommer 400 L: maks vatn (60 L) + sement (32 L) + tilslag (3 × 92 L) = 368 L, så det blir aldri overfylt.
+const TUB_CAPACITY_L = 400;
+
+function Tub({ water, cement, aggregate, phase, result, dropKey }: { water: number; cement: number; aggregate: number; phase: Phase; result: MixResult; dropKey: number }) {
   // fill height from total volume (cement ~0.32 L/kg)
-  const vol = water + cement * 0.32;
-  const h = Math.min(vol / 35, 1) * 110;
+  const vol = water + cementVolume(cement);
+  const h = Math.min(vol / TUB_CAPACITY_L, 1) * 110;
   const top = 250 - h;
   const waterH = vol ? (water / vol) * h : 0;
+  // med tilslag (3 × vatn + sement) blir totalvolumet 4 × vol
+  const totalH = Math.min((vol + aggregate) / TUB_CAPACITY_L, 1) * 110;
+  const totalTop = 250 - totalH;
+  const aggH = totalH - h;
 
   return (
     <svg className="tub" viewBox="0 0 400 300" role="img" aria-label="Blandekar">
@@ -184,7 +195,8 @@ function Tub({ water, cement, phase, result, dropKey }: { water: number; cement:
         )}
         {phase === "mixing" && (
           <g>
-            <rect x="60" y={top} width="280" height={h} fill={C.cement} />
+            <rect x="60" y={totalTop} width="280" height={h} fill={C.cement} />
+            <AggregateLayer y={totalTop + h} h={aggH} />
             <g className="swirl">
               <path d="M200 195 m-70 0 a70 22 0 1 0 140 0" stroke={C.cementLight} strokeWidth="6" fill="none" />
               <path d="M200 195 m-40 0 a40 12 0 1 1 80 0" stroke={C.dark} strokeWidth="5" fill="none" />
@@ -193,27 +205,29 @@ function Tub({ water, cement, phase, result, dropKey }: { water: number; cement:
         )}
         {phase === "done" && result === "ok" && (
           <g className="pop">
-            <rect x="60" y={top} width="280" height={h} fill={C.cement} />
-            <ellipse className="shine" cx="170" cy={top + 10} rx="70" ry="5" fill={C.shine} opacity=".5" />
+            <rect x="60" y={totalTop} width="280" height={h} fill={C.cement} />
+            <AggregateLayer y={totalTop + h} h={aggH} />
+            <ellipse className="shine" cx="170" cy={totalTop + 10} rx="70" ry="5" fill={C.shine} opacity=".5" />
           </g>
         )}
         {phase === "done" && result === "dry" && (
           <g className="pop">
-            <rect x="60" y={top + 15} width="280" height={h} fill={C.cement} />
+            <rect x="60" y={totalTop + 15} width="280" height={h} fill={C.cement} />
+            <AggregateLayer y={totalTop + 15 + h} h={aggH} />
             {([[100, 0], [150, -8], [205, 2], [255, -6], [295, 4], [130, 18], [235, 16]] as [number, number][]).map(([x, dy], i) => (
               <g key={i} className="lump" style={{ animationDelay: `${i * 0.15}s` }}>
-                <path d={`M${x - 18} ${top + 20 + dy} q4 -22 20 -20 q18 -2 18 20 z`} fill={C.cementLight} stroke={C.dark} strokeWidth="2" />
-                <circle cx={x - 4} cy={top + 10 + dy} r="2" fill={C.dark} />
-                <circle cx={x + 6} cy={top + 14 + dy} r="1.5" fill={C.dark} />
+                <path d={`M${x - 18} ${totalTop + 20 + dy} q4 -22 20 -20 q18 -2 18 20 z`} fill={C.cementLight} stroke={C.dark} strokeWidth="2" />
+                <circle cx={x - 4} cy={totalTop + 10 + dy} r="2" fill={C.dark} />
+                <circle cx={x + 6} cy={totalTop + 14 + dy} r="1.5" fill={C.dark} />
               </g>
             ))}
           </g>
         )}
         {phase === "done" && result === "wet" && (
           <g className="pop">
-            <rect x="60" y="128" width="280" height="130" fill={C.wet} />
+            <rect x="60" y={totalTop} width="280" height={totalH} fill={C.wet} />
             {[140, 210, 270].map((x, i) => (
-              <ellipse key={x} className="ripple" style={{ animationDelay: `${i * 0.6}s` }} cx={x} cy="140" rx="30" ry="6" fill="none" stroke={C.waterLight} strokeWidth="3" />
+              <ellipse key={x} className="ripple" style={{ animationDelay: `${i * 0.6}s` }} cx={x} cy={totalTop + 12} rx="30" ry="6" fill="none" stroke={C.waterLight} strokeWidth="3" />
             ))}
           </g>
         )}
@@ -233,6 +247,25 @@ function Tub({ water, cement, phase, result, dropKey }: { water: number; cement:
         <text x="200" y="205" textAnchor="middle" fill={C.dark} fontSize="16">Tomt kar – start å fylle!</text>
       )}
     </svg>
+  );
+}
+
+// Faste steinposisjonar (x, brøkdel av laghøgda, radius) for teiknestil utan tilfeldigheit ved kvar rendering.
+const PEBBLES: [number, number, number][] = [
+  [85, 0.25, 7], [115, 0.6, 5], [145, 0.35, 8], [175, 0.75, 5], [205, 0.3, 6],
+  [235, 0.65, 8], [265, 0.4, 5], [295, 0.7, 7], [315, 0.3, 5], [100, 0.85, 6], [250, 0.9, 5],
+];
+
+function AggregateLayer({ y, h }: { y: number; h: number }) {
+  if (h <= 0) return null;
+  return (
+    <g>
+      <rect x="60" y={y} width="280" height={h} fill={C.sand} />
+      <path d={`M60 ${y} q70 -8 140 0 t140 0 v5 h-280z`} fill={C.wood} opacity=".4" />
+      {PEBBLES.filter(([, fy, r]) => y + fy * h + r < 250).map(([x, fy, r], i) => (
+        <ellipse key={i} cx={x} cy={y + fy * h} rx={r} ry={r * 0.7} fill={C.stone} stroke={C.dark} strokeWidth="1.5" />
+      ))}
+    </g>
   );
 }
 

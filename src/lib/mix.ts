@@ -2,6 +2,20 @@ export const BUCKET_L = 10;
 export const MEASURE_L = 1;
 export const SACK_KG = 20;
 
+/** Sement tar ca. 0,32 L per kg. */
+export const CEMENT_L_PER_KG = 0.32;
+/** Tilslag (stein og sand) skal vera 3 gonger volumet av vatn + sement. */
+export const AGGREGATE_FACTOR = 3;
+
+export function cementVolume(cementKg: number): number {
+  return cementKg * CEMENT_L_PER_KG;
+}
+
+/** Volum av tilslag (stein og sand) i liter: 3 × (vatn + sementvolum). */
+export function aggregateVolume(waterL: number, cementKg: number): number {
+  return AGGREGATE_FACTOR * (waterL + cementVolume(cementKg));
+}
+
 export type MixResult = "dry" | "ok" | "wet";
 
 /** v/c = vann (kg, 1 L = 1 kg) / sement (kg) */

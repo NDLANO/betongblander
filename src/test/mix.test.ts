@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classify, randomStartWater, vcRatio } from "@/lib/mix";
+import { aggregateVolume, cementVolume, classify, randomStartWater, vcRatio } from "@/lib/mix";
 
 describe("v/c-tall", () => {
   it("under 0,4 er for tørt", () => expect(classify(vcRatio(7, 20))).toBe("dry"));
@@ -9,6 +9,14 @@ describe("v/c-tall", () => {
     expect(classify(vcRatio(11, 20))).toBe("ok");
   });
   it("over 0,7 er for vått", () => expect(classify(vcRatio(15, 20))).toBe("wet"));
+});
+
+describe("tilslag (stein og sand)", () => {
+  it("er 3 gonger volumet av vatn + sement", () => {
+    expect(aggregateVolume(10, 20)).toBe(3 * (10 + cementVolume(20)));
+    expect(aggregateVolume(10, 20)).toBeCloseTo(49.2);
+  });
+  it("er 0 når karet er tomt", () => expect(aggregateVolume(0, 0)).toBe(0));
 });
 
 describe("startmengde vatn", () => {
