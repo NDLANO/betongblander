@@ -216,18 +216,18 @@ function Tub({ water, cement, aggregate, phase, result, dropKey }: { water: numb
             <AggregateLayer y={totalTop + 15 + h} h={aggH} />
             {([[100, 0], [150, -8], [205, 2], [255, -6], [295, 4], [130, 18], [235, 16]] as [number, number][]).map(([x, dy], i) => (
               <g key={i} className="lump" style={{ animationDelay: `${i * 0.15}s` }}>
-                <path d={`M${x - 18} ${top + 20 + dy} q4 -22 20 -20 q18 -2 18 20 z`} fill={C.cementLight} stroke={C.dark} strokeWidth="2" />
-                <circle cx={x - 4} cy={top + 10 + dy} r="2" fill={C.dark} />
-                <circle cx={x + 6} cy={top + 14 + dy} r="1.5" fill={C.dark} />
+                <path d={`M${x - 18} ${totalTop + 20 + dy} q4 -22 20 -20 q18 -2 18 20 z`} fill={C.cementLight} stroke={C.dark} strokeWidth="2" />
+                <circle cx={x - 4} cy={totalTop + 10 + dy} r="2" fill={C.dark} />
+                <circle cx={x + 6} cy={totalTop + 14 + dy} r="1.5" fill={C.dark} />
               </g>
             ))}
           </g>
         )}
         {phase === "done" && result === "wet" && (
           <g className="pop">
-            <rect x="60" y="128" width="280" height="130" fill={C.wet} />
+            <rect x="60" y={totalTop} width="280" height={totalH} fill={C.wet} />
             {[140, 210, 270].map((x, i) => (
-              <ellipse key={x} className="ripple" style={{ animationDelay: `${i * 0.6}s` }} cx={x} cy="140" rx="30" ry="6" fill="none" stroke={C.waterLight} strokeWidth="3" />
+              <ellipse key={x} className="ripple" style={{ animationDelay: `${i * 0.6}s` }} cx={x} cy={totalTop + 12} rx="30" ry="6" fill="none" stroke={C.waterLight} strokeWidth="3" />
             ))}
           </g>
         )}
