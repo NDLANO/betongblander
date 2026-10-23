@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classify, randomStartWater, vcRatio } from "@/lib/mix";
+import { aggregateVolume, cementVolume, classify, randomStartWater, vcRatio } from "@/lib/mix";
 
 describe("v/c-tall", () => {
   it("under 0,4 er for tørt", () => expect(classify(vcRatio(7, 20))).toBe("dry"));
