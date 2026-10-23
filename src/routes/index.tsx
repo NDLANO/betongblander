@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Button, Heading, MessageBox, PageContainer, Text } from "@ndla/primitives";
 import { CheckboxCircleFill, ErrorWarningFill, ResetLeft, PlayFill, StarFill } from "@ndla/icons";
 import { useEffect, useState } from "react";
-import { BUCKET_L, MEASURE_L, SACK_KG, classify, vcRatio, type MixResult } from "@/lib/mix";
+import { BUCKET_L, MEASURE_L, SACK_KG, classify, randomStartWater, vcRatio, type MixResult } from "@/lib/mix";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -35,7 +35,6 @@ const FEEDBACK: Record<MixResult, { title: string; text: string; variant: "succe
   },
 };
 
-const randomStartWater = () => Math.floor(Math.random() * 20) + 1;
 
 function MixTrainer() {
   const [water, setWater] = useState(0);

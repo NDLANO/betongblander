@@ -14,3 +14,8 @@ export function classify(vc: number): MixResult {
   if (vc <= 0.7) return "ok";
   return "wet";
 }
+
+/** Vilkårlig startmengde vatn: heilt tal frå 1 til 20 liter. */
+export function randomStartWater(): number {
+  return Math.floor(Math.random() * 20) + 1;
+}
