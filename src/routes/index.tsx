@@ -70,7 +70,7 @@ function MixTrainer() {
           <div>
             <p className="eyebrow">Blandeøving</p>
             <Heading asChild textStyle="heading.large"><h1 className="title">Treff v/c-tallet</h1></Heading>
-            <Text className="lead">Hell vann og sement i blandekaret, bland, og prøv å lage rett tykkelse!</Text>
+            <Text className="lead">Fyll på med vann og sement i blandekaret og prøv å lage rett blanding! Det er allerede tilsatt litt vann.</Text>
             <div className="formula"><span>v/c =</span><span className="formula__water">vann (kg)</span><span>/</span><span>sement (kg)</span></div>
           </div>
           <span className="streak" aria-label="Riktige på rad"><StarFill /> {streak} riktige på rad</span>
@@ -81,13 +81,13 @@ function MixTrainer() {
             <h2>1. Fyll blandekaret</h2>
             <div className="tools">
               <button className="tool" disabled={locked} onClick={() => add(BUCKET_L, 0)}>
-                <BucketArt /><strong>Bøtte vann</strong><small>+10 liter</small>
+                <BucketArt /><strong>Bøtte med vann</strong><small>+10 liter</small>
               </button>
               <button className="tool" disabled={locked} onClick={() => add(MEASURE_L, 0)}>
-                <MeasureArt /><strong>Litermål</strong><small>+1 liter</small>
+                <MeasureArt /><strong>Litermål med vann</strong><small>+1 liter</small>
               </button>
               <button className="tool" disabled={locked} onClick={() => add(0, SACK_KG)}>
-                <SackArt /><strong>Sementsekk</strong><small>+20 kg</small>
+                <SackArt /><strong>Sekk med sement</strong><small>+20 kg</small>
               </button>
             </div>
 
