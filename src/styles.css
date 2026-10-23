@@ -68,9 +68,9 @@
 .stage svg.tub { width: min(100%, 26rem); height: auto; }
 .drop-in { animation: drop-in .6s cubic-bezier(.3,1.4,.6,1) both; }
 @keyframes drop-in { from { transform: translateY(-120px); opacity: 0; } }
-.stirrer { transform-origin: 200px 150px; animation: stir .5s linear infinite; }
-@keyframes stir { 0% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } 100% { transform: rotate(-18deg); } }
-.swirl { transform-origin: 200px 195px; animation: spin 1s linear infinite; }
+.stirrer { transform-origin: 200px 30px; animation: stir .8s ease-in-out infinite; }
+@keyframes stir { 0% { transform: rotate(-24deg) translateX(-6px); } 50% { transform: rotate(24deg) translateX(6px); } 100% { transform: rotate(-24deg) translateX(-6px); } }
+.swirl { transform-origin: 200px 195px; animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .lump { animation: wobble 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes wobble { 50% { transform: translateY(-3px) rotate(4deg); } }
