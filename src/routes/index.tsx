@@ -178,13 +178,6 @@ function Tub({ water, cement, aggregate, phase, result, dropKey }: { water: numb
         <clipPath id="tub-inside"><path d="M70 130 L330 130 L305 250 L95 250 Z" /></clipPath>
       </defs>
 
-      {phase === "done" && result === "wet" && (
-        <g>
-          <path className="spill" d="M325 150 q20 60 10 120 h50 q-20 -30 -40 -120 z" fill={C.wet} opacity=".85" />
-          <ellipse className="spill" cx="200" cy="285" rx="190" ry="12" fill={C.wet} opacity=".7" />
-        </g>
-      )}
-
       <g clipPath="url(#tub-inside)">
         {phase === "fill" && (
           <g key={dropKey} className="drop-in">
@@ -194,7 +187,7 @@ function Tub({ water, cement, aggregate, phase, result, dropKey }: { water: numb
           </g>
         )}
         {phase === "mixing" && (
-          <g>
+          <g className="slosh">
             <rect x="60" y={totalTop} width="280" height={h} fill={C.cement} />
             <AggregateLayer y={totalTop + h} h={aggH} />
             <g className="swirl">

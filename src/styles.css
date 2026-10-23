@@ -68,16 +68,16 @@
 .stage svg.tub { width: min(100%, 26rem); height: auto; }
 .drop-in { animation: drop-in .6s cubic-bezier(.3,1.4,.6,1) both; }
 @keyframes drop-in { from { transform: translateY(-120px); opacity: 0; } }
-.stirrer { transform-origin: 200px 150px; animation: stir .5s linear infinite; }
-@keyframes stir { 0% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } 100% { transform: rotate(-18deg); } }
-.swirl { transform-origin: 200px 195px; animation: spin 1s linear infinite; }
+.stirrer { transform-origin: 200px 30px; animation: stir .8s ease-in-out infinite; }
+@keyframes stir { 0% { transform: rotate(-24deg) translateX(-6px); } 50% { transform: rotate(24deg) translateX(6px); } 100% { transform: rotate(-24deg) translateX(-6px); } }
+.swirl { transform-origin: 200px 195px; animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+.slosh { animation: slosh .8s ease-in-out infinite; }
+@keyframes slosh { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
 .lump { animation: wobble 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes wobble { 50% { transform: translateY(-3px) rotate(4deg); } }
 .ripple { transform-box: fill-box; transform-origin: center; animation: ripple 2s ease-out infinite; }
 @keyframes ripple { from { transform: scale(.3); opacity: .9; } to { transform: scale(1.3); opacity: 0; } }
-.spill { animation: spill 1.4s ease-out both; transform-box: fill-box; transform-origin: top center; }
-@keyframes spill { from { transform: scaleY(0); } }
 .shine { animation: shine 2.5s ease-in-out infinite; }
 @keyframes shine { 50% { opacity: .2; } }
 .pop { animation: pop .45s cubic-bezier(.3,1.6,.6,1) both; }
