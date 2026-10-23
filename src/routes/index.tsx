@@ -195,7 +195,8 @@ function Tub({ water, cement, aggregate, phase, result, dropKey }: { water: numb
         )}
         {phase === "mixing" && (
           <g>
-            <rect x="60" y={top} width="280" height={h} fill={C.cement} />
+            <rect x="60" y={totalTop} width="280" height={h} fill={C.cement} />
+            <AggregateLayer y={totalTop + h} h={aggH} />
             <g className="swirl">
               <path d="M200 195 m-70 0 a70 22 0 1 0 140 0" stroke={C.cementLight} strokeWidth="6" fill="none" />
               <path d="M200 195 m-40 0 a40 12 0 1 1 80 0" stroke={C.dark} strokeWidth="5" fill="none" />
@@ -204,13 +205,15 @@ function Tub({ water, cement, aggregate, phase, result, dropKey }: { water: numb
         )}
         {phase === "done" && result === "ok" && (
           <g className="pop">
-            <rect x="60" y={top} width="280" height={h} fill={C.cement} />
-            <ellipse className="shine" cx="170" cy={top + 10} rx="70" ry="5" fill={C.shine} opacity=".5" />
+            <rect x="60" y={totalTop} width="280" height={h} fill={C.cement} />
+            <AggregateLayer y={totalTop + h} h={aggH} />
+            <ellipse className="shine" cx="170" cy={totalTop + 10} rx="70" ry="5" fill={C.shine} opacity=".5" />
           </g>
         )}
         {phase === "done" && result === "dry" && (
           <g className="pop">
-            <rect x="60" y={top + 15} width="280" height={h} fill={C.cement} />
+            <rect x="60" y={totalTop + 15} width="280" height={h} fill={C.cement} />
+            <AggregateLayer y={totalTop + 15 + h} h={aggH} />
             {([[100, 0], [150, -8], [205, 2], [255, -6], [295, 4], [130, 18], [235, 16]] as [number, number][]).map(([x, dy], i) => (
               <g key={i} className="lump" style={{ animationDelay: `${i * 0.15}s` }}>
                 <path d={`M${x - 18} ${top + 20 + dy} q4 -22 20 -20 q18 -2 18 20 z`} fill={C.cementLight} stroke={C.dark} strokeWidth="2" />
