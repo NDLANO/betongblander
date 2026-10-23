@@ -153,8 +153,8 @@ const C = {
   tub: "var(--colors-grey-800)",
   wet: "var(--colors-grey-400)",
   shine: "var(--colors-grey-100)",
-  wood: "var(--colors-yellow-700)",
-  sand: "var(--colors-yellow-300)",
+  wood: "var(--colors-grey-500)",
+  sand: "var(--colors-grey-300)",
   stone: "var(--colors-grey-600)",
 };
 
