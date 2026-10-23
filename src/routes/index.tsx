@@ -69,8 +69,9 @@ function MixTrainer() {
   const pin = Math.min(vc, 1) * 100;
 
   return (
-    <div className="app">
+      <div className="app">
       <PageContainer>
+        <main>
         <div className="header">
           <div>
             <p className="eyebrow">Blandeøving</p>
@@ -78,7 +79,7 @@ function MixTrainer() {
             <Text className="lead">Fyll på med vann og sement i blandekaret og prøv å lage rett blanding! Det er allerede tilsatt litt vann.</Text>
             <div className="formula"><span>v/c =</span><span className="formula__water">vann (kg)</span><span>/</span><span>sement (kg)</span></div>
           </div>
-          <span className="streak" aria-label="Riktige på rad"><StarFill /> {streak} {streakWord(streak)} på rad</span>
+          <span className="streak" role="status"><StarFill aria-hidden /> {streak} {streakWord(streak)} på rad</span>
         </div>
 
         <div className="layout">
@@ -130,7 +131,7 @@ function MixTrainer() {
               <MessageBox variant={FEEDBACK[result].variant} className="feedback pop" aria-live="polite">
                 <div>
                   <div className="feedback__title">
-                    {result === "ok" ? <CheckboxCircleFill /> : <ErrorWarningFill />}
+                    {result === "ok" ? <CheckboxCircleFill aria-hidden /> : <ErrorWarningFill aria-hidden />}
                     {FEEDBACK[result].title} (v/c {fmt(vc)})
                   </div>
                   <p>{FEEDBACK[result].text}</p>
@@ -139,6 +140,7 @@ function MixTrainer() {
             )}
           </section>
         </div>
+        </main>
       </PageContainer>
     </div>
   );
