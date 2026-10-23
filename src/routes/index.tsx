@@ -187,7 +187,7 @@ function Tub({ water, cement, aggregate, phase, result, dropKey }: { water: numb
           </g>
         )}
         {phase === "mixing" && (
-          <g>
+          <g className="slosh">
             <rect x="60" y={totalTop} width="280" height={h} fill={C.cement} />
             <AggregateLayer y={totalTop + h} h={aggH} />
             <g className="swirl">
