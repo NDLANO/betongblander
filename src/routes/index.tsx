@@ -35,7 +35,6 @@ const FEEDBACK: Record<MixResult, { title: string; text: string; variant: "succe
   },
 };
 
-
 function MixTrainer() {
   const [water, setWater] = useState(0);
   const [cement, setCement] = useState(0);
