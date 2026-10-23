@@ -72,6 +72,8 @@
 @keyframes stir { 0% { transform: rotate(-24deg) translateX(-6px); } 50% { transform: rotate(24deg) translateX(6px); } 100% { transform: rotate(-24deg) translateX(-6px); } }
 .swirl { transform-origin: 200px 195px; animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+.slosh { animation: slosh .8s ease-in-out infinite; }
+@keyframes slosh { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
 .lump { animation: wobble 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes wobble { 50% { transform: translateY(-3px) rotate(4deg); } }
 .ripple { transform-box: fill-box; transform-origin: center; animation: ripple 2s ease-out infinite; }
