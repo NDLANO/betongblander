@@ -4,9 +4,10 @@ import { CheckboxCircleFill, ErrorWarningFill, ResetLeft, PlayFill } from "@ndla
 import { useEffect, useState } from "react";
 import unmixedUrl from "@/assets/concrete-unmixed.jpg";
 import mixedUrl from "@/assets/concrete-mixed.jpg";
-import { BUCKET_L, MEASURE_L, SACK_KG, classify, vcRatio, type MixResult } from "@/lib/mix";
+import { BUCKET_L, MEASURE_L, SACK_KG, classify, randomStartWater, vcRatio, type MixResult } from "@/lib/mix";
 
 export const Route = createFileRoute("/")({
+  loader: () => ({ startWater: randomStartWater() }),
   head: () => ({
     meta: [
       { title: "Blandeøving – treff v/c-tallet" },
@@ -38,7 +39,8 @@ const FEEDBACK: Record<MixResult, { title: string; text: string; variant: "succe
 };
 
 function MixTrainer() {
-  const [water, setWater] = useState(0);
+  const { startWater } = Route.useLoaderData();
+  const [water, setWater] = useState(startWater);
   const [cement, setCement] = useState(0);
   const [phase, setPhase] = useState<Phase>("fill");
   const [drops, setDrops] = useState(0);
