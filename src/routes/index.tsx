@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Button, Heading, MessageBox, PageContainer, Text } from "@ndla/primitives";
 import { CheckboxCircleFill, ErrorWarningFill, ResetLeft, PlayFill, StarFill } from "@ndla/icons";
 import { useEffect, useState } from "react";
-import { BUCKET_L, MEASURE_L, SACK_KG, classify, vcRatio, type MixResult } from "@/lib/mix";
+import { BUCKET_L, MEASURE_L, SACK_KG, classify, randomStartWater, vcRatio, type MixResult } from "@/lib/mix";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,6 +42,10 @@ function MixTrainer() {
   const [drops, setDrops] = useState(0);
   const [streak, setStreak] = useState(0);
 
+  useEffect(() => {
+    setWater(randomStartWater());
+  }, []);
+
   const vc = vcRatio(water, cement);
   const result = classify(vc);
 
@@ -59,7 +63,7 @@ function MixTrainer() {
     setCement((v) => Math.min(v + c, 100));
     setDrops((d) => d + 1);
   };
-  const reset = () => { setWater(0); setCement(0); setPhase("fill"); setDrops((d) => d + 1); };
+  const reset = () => { setWater(randomStartWater()); setCement(0); setPhase("fill"); setDrops((d) => d + 1); };
   const locked = phase !== "fill";
   const pin = Math.min(vc, 1) * 100;
 
