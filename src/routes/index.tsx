@@ -35,12 +35,18 @@ const FEEDBACK: Record<MixResult, { title: string; text: string; variant: "succe
   },
 };
 
+const randomStartWater = () => Math.floor(Math.random() * 20) + 1;
+
 function MixTrainer() {
   const [water, setWater] = useState(0);
   const [cement, setCement] = useState(0);
   const [phase, setPhase] = useState<Phase>("fill");
   const [drops, setDrops] = useState(0);
   const [streak, setStreak] = useState(0);
+
+  useEffect(() => {
+    setWater(randomStartWater());
+  }, []);
 
   const vc = vcRatio(water, cement);
   const result = classify(vc);
@@ -59,7 +65,7 @@ function MixTrainer() {
     setCement((v) => Math.min(v + c, 100));
     setDrops((d) => d + 1);
   };
-  const reset = () => { setWater(0); setCement(0); setPhase("fill"); setDrops((d) => d + 1); };
+  const reset = () => { setWater(randomStartWater()); setCement(0); setPhase("fill"); setDrops((d) => d + 1); };
   const locked = phase !== "fill";
   const pin = Math.min(vc, 1) * 100;
 
