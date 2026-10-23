@@ -250,6 +250,25 @@ function Tub({ water, cement, aggregate, phase, result, dropKey }: { water: numb
   );
 }
 
+// Faste steinposisjonar (x, brøkdel av laghøgda, radius) for teiknestil utan tilfeldigheit ved kvar rendering.
+const PEBBLES: [number, number, number][] = [
+  [85, 0.25, 7], [115, 0.6, 5], [145, 0.35, 8], [175, 0.75, 5], [205, 0.3, 6],
+  [235, 0.65, 8], [265, 0.4, 5], [295, 0.7, 7], [315, 0.3, 5], [100, 0.85, 6], [250, 0.9, 5],
+];
+
+function AggregateLayer({ y, h }: { y: number; h: number }) {
+  if (h <= 0) return null;
+  return (
+    <g>
+      <rect x="60" y={y} width="280" height={h} fill={C.sand} />
+      <path d={`M60 ${y} q70 -8 140 0 t140 0 v5 h-280z`} fill={C.wood} opacity=".4" />
+      {PEBBLES.filter(([, fy, r]) => y + fy * h + r < 250).map(([x, fy, r], i) => (
+        <ellipse key={i} cx={x} cy={y + fy * h} rx={r} ry={r * 0.7} fill={C.stone} stroke={C.dark} strokeWidth="1.5" />
+      ))}
+    </g>
+  );
+}
+
 function BucketArt() {
   return (
     <svg className="art" viewBox="0 0 64 64" aria-hidden>
