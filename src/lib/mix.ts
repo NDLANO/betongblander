@@ -14,9 +14,3 @@ export function classify(vc: number): MixResult {
   if (vc <= 0.7) return "ok";
   return "wet";
 }
-
-/** Startvann i blandekaret: tilfeldig heltall mellom 1 og 20 liter. */
-export function randomStartWater(rand: () => number = Math.random): number {
-  return 1 + Math.floor(rand() * 20);
-}
-
