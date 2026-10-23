@@ -154,14 +154,23 @@ const C = {
   wet: "var(--colors-grey-400)",
   shine: "var(--colors-grey-100)",
   wood: "var(--colors-yellow-700)",
+  sand: "var(--colors-yellow-300)",
+  stone: "var(--colors-grey-600)",
 };
 
-function Tub({ water, cement, phase, result, dropKey }: { water: number; cement: number; phase: Phase; result: MixResult; dropKey: number }) {
+// Karet rommer 400 L: maks vatn (60 L) + sement (32 L) + tilslag (3 × 92 L) = 368 L, så det blir aldri overfylt.
+const TUB_CAPACITY_L = 400;
+
+function Tub({ water, cement, aggregate, phase, result, dropKey }: { water: number; cement: number; aggregate: number; phase: Phase; result: MixResult; dropKey: number }) {
   // fill height from total volume (cement ~0.32 L/kg)
-  const vol = water + cement * 0.32;
-  const h = Math.min(vol / 35, 1) * 110;
+  const vol = water + cementVolume(cement);
+  const h = Math.min(vol / TUB_CAPACITY_L, 1) * 110;
   const top = 250 - h;
   const waterH = vol ? (water / vol) * h : 0;
+  // med tilslag (3 × vatn + sement) blir totalvolumet 4 × vol
+  const totalH = Math.min((vol + aggregate) / TUB_CAPACITY_L, 1) * 110;
+  const totalTop = 250 - totalH;
+  const aggH = totalH - h;
 
   return (
     <svg className="tub" viewBox="0 0 400 300" role="img" aria-label="Blandekar">
