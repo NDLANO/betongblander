@@ -11,6 +11,14 @@ describe("v/c-tall", () => {
   it("over 0,7 er for vått", () => expect(classify(vcRatio(15, 20))).toBe("wet"));
 });
 
+describe("tilslag (stein og sand)", () => {
+  it("er 3 gonger volumet av vatn + sement", () => {
+    expect(aggregateVolume(10, 20)).toBe(3 * (10 + cementVolume(20)));
+    expect(aggregateVolume(10, 20)).toBeCloseTo(49.2);
+  });
+  it("er 0 når karet er tomt", () => expect(aggregateVolume(0, 0)).toBe(0));
+});
+
 describe("startmengde vatn", () => {
   it("er eit heilt tal mellom 1 og 20 liter", () => {
     for (let i = 0; i < 500; i++) {
