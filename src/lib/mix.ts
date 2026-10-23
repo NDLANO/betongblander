@@ -29,6 +29,11 @@ export function sackWord(sacks: number): string {
   return sacks === 1 ? "sekk" : "sekker";
 }
 
+/** «riktig» ved éin rett på rad, «riktige» ved 0 eller fleire. */
+export function streakWord(streak: number): string {
+  return streak === 1 ? "riktig" : "riktige";
+}
+
 export type MixResult = "dry" | "ok" | "wet";
 
 /** v/c = vann (kg, 1 L = 1 kg) / sement (kg) */

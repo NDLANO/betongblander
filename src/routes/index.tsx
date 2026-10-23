@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Button, Heading, MessageBox, PageContainer, Text } from "@ndla/primitives";
 import { CheckboxCircleFill, ErrorWarningFill, ResetLeft, PlayFill, StarFill } from "@ndla/icons";
 import { useEffect, useState } from "react";
-import { BUCKET_L, MEASURE_L, SACK_KG, aggregateKg, aggregateVolume, cementVolume, classify, randomStartWater, sackWord, vcRatio, type MixResult } from "@/lib/mix";
+import { BUCKET_L, MEASURE_L, SACK_KG, aggregateKg, aggregateVolume, cementVolume, classify, randomStartWater, sackWord, streakWord, vcRatio, type MixResult } from "@/lib/mix";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -78,7 +78,7 @@ function MixTrainer() {
             <Text className="lead">Fyll på med vann og sement i blandekaret og prøv å lage rett blanding! Det er allerede tilsatt litt vann.</Text>
             <div className="formula"><span>v/c =</span><span className="formula__water">vann (kg)</span><span>/</span><span>sement (kg)</span></div>
           </div>
-          <span className="streak" aria-label="Riktige på rad"><StarFill /> {streak} riktige på rad</span>
+          <span className="streak" aria-label="Riktige på rad"><StarFill /> {streak} {streakWord(streak)} på rad</span>
         </div>
 
         <div className="layout">

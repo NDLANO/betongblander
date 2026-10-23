@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AGGREGATE_KG_PER_L, aggregateKg, aggregateVolume, cementVolume, classify, randomStartWater, sackWord, vcRatio } from "@/lib/mix";
+import { AGGREGATE_KG_PER_L, aggregateKg, aggregateVolume, cementVolume, classify, randomStartWater, sackWord, streakWord, vcRatio } from "@/lib/mix";
 
 describe("v/c-tall", () => {
   it("under 0,4 er for tørt", () => expect(classify(vcRatio(7, 20))).toBe("dry"));
@@ -43,5 +43,13 @@ describe("sekk eller sekker", () => {
     expect(sackWord(1)).toBe("sekk");
     expect(sackWord(2)).toBe("sekker");
     expect(sackWord(0)).toBe("sekker");
+  });
+});
+
+describe("riktig eller riktige på rad", () => {
+  it("bruker entall ved éin rett på rad", () => {
+    expect(streakWord(1)).toBe("riktig");
+    expect(streakWord(2)).toBe("riktige");
+    expect(streakWord(0)).toBe("riktige");
   });
 });
