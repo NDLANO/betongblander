@@ -232,8 +232,9 @@ function Tub({ water, cement, aggregate, phase, result, dropKey }: { water: numb
 
       {phase === "mixing" && (
         <g className="stirrer">
-          <rect x="194" y="20" width="12" height="160" rx="6" fill={C.wood} />
-          <rect x="178" y="170" width="44" height="22" rx="6" fill={C.dark} />
+          <rect x="194" y="20" width="12" height="105" rx="6" fill={C.wood} />
+          <path d="M200 122 q-16 9 0 18 q16 9 0 18 q-16 9 0 18 q16 9 0 18 q-16 9 0 18 q16 9 0 18" fill="none" stroke={C.dark} strokeWidth="5" strokeLinecap="round" />
+          <path d="M200 128 q-10 7 0 13 q10 7 0 13 q-10 7 0 13 q10 7 0 13 q-10 7 0 13 q10 7 0 13 q-10 7 0 13 q10 7 0 13" fill="none" stroke={C.cementLight} strokeWidth="3" strokeLinecap="round" />
         </g>
       )}
       {phase === "fill" && vol === 0 && (
