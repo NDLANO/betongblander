@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Button, Heading, MessageBox, PageContainer, Text } from "@ndla/primitives";
 import { CheckboxCircleFill, ErrorWarningFill, ResetLeft, PlayFill, StarFill } from "@ndla/icons";
 import { useEffect, useState } from "react";
-import { BUCKET_L, MEASURE_L, SACK_KG, aggregateVolume, cementVolume, classify, randomStartWater, vcRatio, type MixResult } from "@/lib/mix";
+import { BUCKET_L, MEASURE_L, SACK_KG, aggregateKg, aggregateVolume, cementVolume, classify, randomStartWater, sackWord, vcRatio, type MixResult } from "@/lib/mix";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -98,8 +98,8 @@ function MixTrainer() {
 
             <div className="tally">
               <div className="tally__item tally__item--water"><span>Vann</span><b>{water} L</b> <small>= {water} kg</small></div>
-              <div className="tally__item"><span>Sement</span><b>{cement} kg</b> <small>{cement / SACK_KG} sekk</small></div>
-              <div className="tally__item tally__item--aggregate"><span>Tilslag (stein og sand)</span><b>{Math.round(aggregate)} L</b> <small>tilsettes når du blander</small></div>
+              <div className="tally__item"><span>Sement</span><b>{cement} kg</b> <small>{cement / SACK_KG} {sackWord(cement / SACK_KG)}</small></div>
+              <div className="tally__item tally__item--aggregate"><span>Tilslag (stein og sand)</span><b>{Math.round(aggregateKg(water, cement))} kg</b> <small>tilsettes når du blander</small></div>
             </div>
 
             <div className="vc">

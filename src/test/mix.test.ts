@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aggregateVolume, cementVolume, classify, randomStartWater, vcRatio } from "@/lib/mix";
+import { AGGREGATE_KG_PER_L, aggregateKg, aggregateVolume, cementVolume, classify, randomStartWater, sackWord, vcRatio } from "@/lib/mix";
 
 describe("v/c-tall", () => {
   it("under 0,4 er for tørt", () => expect(classify(vcRatio(7, 20))).toBe("dry"));
@@ -27,5 +27,21 @@ describe("startmengde vatn", () => {
       expect(w).toBeGreaterThanOrEqual(1);
       expect(w).toBeLessThanOrEqual(20);
     }
+  });
+});
+
+describe("tilslag i kilo", () => {
+  it("er volumet gonger 1,6 kg per liter", () => {
+    expect(aggregateKg(10, 20)).toBeCloseTo(aggregateVolume(10, 20) * AGGREGATE_KG_PER_L);
+    expect(aggregateKg(10, 20)).toBeCloseTo(78.7, 1);
+  });
+  it("er 0 når karet er tomt", () => expect(aggregateKg(0, 0)).toBe(0));
+});
+
+describe("sekk eller sekker", () => {
+  it("bruker flertall når det er meir enn éi sekk", () => {
+    expect(sackWord(1)).toBe("sekk");
+    expect(sackWord(2)).toBe("sekker");
+    expect(sackWord(0)).toBe("sekker");
   });
 });

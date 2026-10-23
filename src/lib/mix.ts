@@ -16,6 +16,19 @@ export function aggregateVolume(waterL: number, cementKg: number): number {
   return AGGREGATE_FACTOR * (waterL + cementVolume(cementKg));
 }
 
+/** Fast volumvekt for tilslag: 1 liter stein og sand veier ca. 1,6 kg. */
+export const AGGREGATE_KG_PER_L = 1.6;
+
+/** Vekt av tilslag (stein og sand) i kg. */
+export function aggregateKg(waterL: number, cementKg: number): number {
+  return aggregateVolume(waterL, cementKg) * AGGREGATE_KG_PER_L;
+}
+
+/** «sekk» eller «sekker» – flertall når det er meir enn éi sekk. */
+export function sackWord(sacks: number): string {
+  return sacks === 1 ? "sekk" : "sekker";
+}
+
 export type MixResult = "dry" | "ok" | "wet";
 
 /** v/c = vann (kg, 1 L = 1 kg) / sement (kg) */
