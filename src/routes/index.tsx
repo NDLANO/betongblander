@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Button, Heading, MessageBox, PageContainer, Text } from "@ndla/primitives";
 import { CheckboxCircleFill, ErrorWarningFill, ResetLeft, PlayFill, StarFill } from "@ndla/icons";
 import { useEffect, useState } from "react";
-import { BUCKET_L, MEASURE_L, SACK_KG, classify, randomStartWater, vcRatio, type MixResult } from "@/lib/mix";
+import { BUCKET_L, MEASURE_L, SACK_KG, aggregateVolume, cementVolume, classify, randomStartWater, vcRatio, type MixResult } from "@/lib/mix";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,6 +48,7 @@ function MixTrainer() {
 
   const vc = vcRatio(water, cement);
   const result = classify(vc);
+  const aggregate = aggregateVolume(water, cement);
 
   useEffect(() => {
     if (phase !== "mixing") return;
