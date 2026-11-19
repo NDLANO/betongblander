@@ -107,7 +107,7 @@ function MixTrainer() {
               {phase === "done" && cement > 0 && <span>v/c = {water} / {cement} = <strong>{fmt(vc)}</strong></span>}
               {phase === "done" && cement > 0 && (
                 <>
-                  <div className="meter"><div className="meter__pin" style={{ left: `${pin}%` }} /></div>
+                  <div className="meter" aria-hidden="true"><div className="meter__pin" style={{ left: `${pin}%` }} /></div>
                   <div className="meter__scale"><span>0</span><span>0,4</span><span>0,7</span><span>1,0</span></div>
                 </>
               )}
@@ -126,7 +126,7 @@ function MixTrainer() {
             <div className="stage">
               <Tub water={water} cement={cement} aggregate={aggregate} phase={phase} result={result} dropKey={drops} />
             </div>
-            {phase === "mixing" && <Text className="feedback">Blander …</Text>}
+            {phase === "mixing" && <Text className="feedback" role="status">Blander …</Text>}
             {phase === "done" && (
               <MessageBox variant={FEEDBACK[result].variant} className="feedback pop" aria-live="polite">
                 <div>

@@ -83,6 +83,14 @@
 .pop { animation: pop .45s cubic-bezier(.3,1.6,.6,1) both; }
 @keyframes pop { from { transform: scale(.85); opacity: 0; } }
 
+@media (prefers-reduced-motion: reduce) {
+  .drop-in, .stirrer, .swirl, .slosh, .lump, .ripple, .shine, .pop { animation: none; }
+  .meter__pin { transition: none; }
+  .tool { transition: none; }
+  .tool:hover { transform: none; }
+  .tool:active { transform: none; }
+}
+
 .feedback { margin-top: 1rem; }
 .feedback__title { display: flex; align-items: center; gap: .5rem; font-size: 1.15rem; font-weight: 700; }
 .feedback__title svg { width: 1.5rem; height: 1.5rem; }
