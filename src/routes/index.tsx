@@ -41,9 +41,12 @@ function MixTrainer() {
   const [phase, setPhase] = useState<Phase>("fill");
   const [drops, setDrops] = useState(0);
   const [streak, setStreak] = useState(0);
+  const [startWater, setStartWater] = useState(0);
 
   useEffect(() => {
-    setWater(randomStartWater());
+    const w = randomStartWater();
+    setWater(w);
+    setStartWater(w);
   }, []);
 
   const vc = vcRatio(water, cement);
@@ -64,7 +67,14 @@ function MixTrainer() {
     setCement((v) => Math.min(v + c, 100));
     setDrops((d) => d + 1);
   };
-  const reset = () => { setWater(randomStartWater()); setCement(0); setPhase("fill"); setDrops((d) => d + 1); };
+  const reset = () => {
+    const w = randomStartWater();
+    setWater(w);
+    setStartWater(w);
+    setCement(0);
+    setPhase("fill");
+    setDrops((d) => d + 1);
+  };
   const locked = phase !== "fill";
   const pin = Math.min(vc, 1) * 100;
 
@@ -126,6 +136,9 @@ function MixTrainer() {
             <div className="stage">
               <Tub water={water} cement={cement} aggregate={aggregate} phase={phase} result={result} dropKey={drops} />
             </div>
+            {phase === "fill" && water === startWater && cement === 0 && (
+              <Text className="start-hint">Karet inneholder <strong>{startWater} liter vann</strong> fra før.</Text>
+            )}
             {phase === "mixing" && <Text className="feedback" role="status">Blander …</Text>}
             {phase === "done" && (
               <MessageBox variant={FEEDBACK[result].variant} className="feedback pop" aria-live="polite">

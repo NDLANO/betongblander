@@ -65,6 +65,8 @@
 .actions > * { flex: 1 1 10rem; min-height: 3rem; }
 
 .stage { position: relative; display: grid; place-items: center; min-height: 22rem; border-radius: var(--radii-medium); background: var(--colors-background-subtle); overflow: hidden; }
+.start-hint { margin-top: .75rem; text-align: center; font-size: 1.05rem; color: var(--colors-text-default); }
+.start-hint strong { color: var(--colors-blue-800); }
 .stage svg.tub { width: min(100%, 26rem); height: auto; }
 .drop-in { animation: drop-in .6s cubic-bezier(.3,1.4,.6,1) both; }
 @keyframes drop-in { from { transform: translateY(-120px); opacity: 0; } }
