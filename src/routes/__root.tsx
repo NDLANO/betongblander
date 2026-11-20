@@ -79,6 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Blandeøving" },
+      { name: "robots", content: "noindex, nofollow, noarchive, nosnippet" },
       { name: "description", content: "Øv på v/c-tall" },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "Blandeøving" },
