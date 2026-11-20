@@ -1,6 +1,6 @@
 # Blandeøving – treff v/c-tallet
 
-En interaktiv øving der elevene blander vann og sement i et blandekar og prøver å treffe et v/c-tall mellom 0,4 og 0,7. Karet starter med en tilfeldig mengde vann (1–20 liter), og elevene fyller på med bøtter (10 L), litermål (1 L) og sementsekker (20 kg). Når blandingen røres om, tilsettes tilslag (stein og sand) automatisk – tre ganger volumet av vann og sement. Resultatet vises som tørr, ok eller rennende betong, med tilbakemelding og en teller for riktige blandinger på rad.
+En interaktiv øving for byggfag vg1 der elevene blander vann og sement i et blandekar og prøver å treffe et v/c-tall mellom 0,4 og 0,7. Karet starter med en tilfeldig mengde vann (1–20 liter), og elevene fyller på med bøtter (10 L), litermål (1 L) og sementsekker (20 kg). Når blandingen røres om, tilsettes tilslag (stein og sand) automatisk – tre ganger volumet av vann og sement. Resultatet vises som tørr, ok eller rennende betong, med tilbakemelding og en teller for riktige blandinger på rad.
 
 **Live app**: https://lag-project-home.lovable.app
 
