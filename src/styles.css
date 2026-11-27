@@ -39,7 +39,6 @@
 }
 
 .app { min-height: 100dvh; padding-block: clamp(1.5rem, 4vw, 3.5rem) 4rem; }
-.eyebrow { margin: 0 0 .5rem; color: var(--colors-text-subtle); font-size: .875rem; font-weight: 700; text-transform: uppercase; }
 .lead { max-width: 40rem; margin-top: .75rem; font-size: 1.125rem; line-height: 1.6; }
 .formula { display: inline-flex; align-items: baseline; gap: .6rem; margin-top: 1.25rem; padding: .75rem 1.25rem; border-radius: var(--radii-medium); background: var(--colors-surface-action-brand-2); color: var(--colors-text-strong); font-family: var(--fonts-serif); font-size: 1.5rem; }
 .formula__water { color: var(--colors-blue-800); }

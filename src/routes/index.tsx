@@ -84,7 +84,6 @@ function MixTrainer() {
         <main>
         <div className="header">
           <div>
-            <p className="eyebrow">Blandeøving</p>
             <Heading asChild textStyle="heading.large"><h1 className="title">Blandeøving: Treff v/c-tallet</h1></Heading>
             <Text className="lead">Fyll på med vann og sement i blandekaret og prøv å lage rett blanding! Det er allerede tilsatt litt vann.</Text>
             <div className="formula"><span>v/c =</span><span className="formula__water">vann (kg)</span><span>/</span><span>sement (kg)</span></div>
