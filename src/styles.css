@@ -3,8 +3,18 @@
 @import "../node_modules/@ndla/preset-panda/dist/styles.css";
 @import "../node_modules/@ndla/primitives/dist/styles.css";
 @import "../node_modules/@ndla/icons/dist/styles.css";
+@import "../node_modules/@fontsource-variable/source-serif-4/index.css";
+@import "../node_modules/@fontsource-variable/source-code-pro/index.css";
 
 @layer reset, base, tokens, recipes, utilities;
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @custom-variant dark (&:is(.dark *));
 

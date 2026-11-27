@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Use the existing NDLA primitives for app UI; do not retain an unused parallel component library, to keep maintenance and dependencies small.
+- Self-host NDLA fonts (Satoshi in `public/fonts/`, Source Serif 4 and Source Code Pro via `@fontsource-variable/*`) instead of linking Google Fonts or external CDNs, so page loads make no third-party font requests.
