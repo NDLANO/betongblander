@@ -1,6 +1,5 @@
 @import "tailwindcss" source(none);
 @source "../src";
-@import "tw-animate-css";
 @import "../node_modules/@ndla/preset-panda/dist/styles.css";
 @import "../node_modules/@ndla/primitives/dist/styles.css";
 @import "../node_modules/@ndla/icons/dist/styles.css";
@@ -38,7 +37,7 @@
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.5rem; margin-top: 2rem; }
 @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
 .panel { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--colors-stroke-subtle); border-radius: var(--radii-medium); background: var(--colors-surface-default); }
-.panel h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+.panel h2 { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 700; }
 
 .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
 .tool { display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: 1rem .5rem; border: 2px solid var(--colors-stroke-subtle); border-radius: var(--radii-medium); background: var(--colors-background-default); transition: transform .15s ease, border-color .15s ease; }
@@ -87,10 +86,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .drop-in, .stirrer, .swirl, .slosh, .lump, .ripple, .shine, .pop { animation: none; }
-  .meter__pin { transition: none; }
-  .tool { transition: none; }
-  .tool:hover { transform: none; }
-  .tool:active { transform: none; }
+  .meter__pin, .tool { transition: none; }
+  .tool:hover, .tool:active { transform: none; }
 }
 
 .feedback { margin-top: 1rem; }
@@ -101,4 +98,3 @@
 .streak svg { color: var(--colors-icon-warning); width: 1.25rem; height: 1.25rem; }
 .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
 .title { margin: 0; font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; color: var(--colors-text-strong); }
-.panel h2 { font-weight: 700; }

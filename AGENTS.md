@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Use the existing NDLA primitives for app UI; do not retain an unused parallel component library, to keep maintenance and dependencies small.

@@ -57,10 +57,10 @@ function MixTrainer() {
     if (phase !== "mixing") return;
     const t = setTimeout(() => {
       setPhase("done");
-      setStreak((s) => (classify(vcRatio(water, cement)) === "ok" ? s + 1 : 0));
+      setStreak((s) => (result === "ok" ? s + 1 : 0));
     }, 2200);
     return () => clearTimeout(t);
-  }, [phase, water, cement]);
+  }, [phase, water, cement, result]);
 
   const add = (w: number, c: number) => {
     setWater((v) => Math.min(v + w, 60));
@@ -114,9 +114,9 @@ function MixTrainer() {
             </div>
 
             <div className="vc">
-              {phase === "done" && cement > 0 && <span>v/c = {water} / {cement} = <strong>{fmt(vc)}</strong></span>}
               {phase === "done" && cement > 0 && (
                 <>
+                   <span>v/c = {water} / {cement} = <strong>{fmt(vc)}</strong></span>
                   <div className="meter" aria-hidden="true"><div className="meter__pin" style={{ left: `${pin}%` }} /></div>
                   <div className="meter__scale"><span>0</span><span>0,4</span><span>0,7</span><span>1,0</span></div>
                 </>
@@ -187,6 +187,7 @@ function Tub({ water, cement, aggregate, phase, result, dropKey }: { water: numb
   const totalH = Math.cbrt(Math.min((vol + aggregate) / TUB_CAPACITY_L, 1)) * 110;
   const totalTop = 250 - totalH;
   const aggH = totalH - h;
+  const layerTop = totalTop + (phase === "done" && result === "dry" ? 15 : 0);
 
   return (
     <svg className="tub" viewBox="0 0 400 300" role="img" aria-label="Blandekar">
@@ -202,28 +203,16 @@ function Tub({ water, cement, aggregate, phase, result, dropKey }: { water: numb
             {cement > 0 && <path d={`M60 ${top} q70 -14 140 0 t140 0 v6 h-280z`} fill={C.cementLight} />}
           </g>
         )}
-        {phase === "mixing" && (
-          <g className="slosh">
-            <rect x="60" y={totalTop} width="280" height={h} fill={C.cement} />
-            <AggregateLayer y={totalTop + h} h={aggH} />
-            <g className="swirl">
+        {(phase === "mixing" || (phase === "done" && result !== "wet")) && (
+          <g key={phase} className={phase === "mixing" ? "slosh" : "pop"}>
+            <rect x="60" y={layerTop} width="280" height={h} fill={C.cement} />
+            <AggregateLayer y={layerTop + h} h={aggH} />
+            {phase === "mixing" && <g className="swirl">
               <path d="M200 195 m-70 0 a70 22 0 1 0 140 0" stroke={C.cementLight} strokeWidth="6" fill="none" />
               <path d="M200 195 m-40 0 a40 12 0 1 1 80 0" stroke={C.dark} strokeWidth="5" fill="none" />
-            </g>
-          </g>
-        )}
-        {phase === "done" && result === "ok" && (
-          <g className="pop">
-            <rect x="60" y={totalTop} width="280" height={h} fill={C.cement} />
-            <AggregateLayer y={totalTop + h} h={aggH} />
-            <ellipse className="shine" cx="170" cy={totalTop + 10} rx="70" ry="5" fill={C.shine} opacity=".5" />
-          </g>
-        )}
-        {phase === "done" && result === "dry" && (
-          <g className="pop">
-            <rect x="60" y={totalTop + 15} width="280" height={h} fill={C.cement} />
-            <AggregateLayer y={totalTop + 15 + h} h={aggH} />
-            {([[100, 0], [150, -8], [205, 2], [255, -6], [295, 4], [130, 18], [235, 16]] as [number, number][]).map(([x, dy], i) => (
+            </g>}
+            {phase === "done" && result === "ok" && <ellipse className="shine" cx="170" cy={totalTop + 10} rx="70" ry="5" fill={C.shine} opacity=".5" />}
+            {phase === "done" && result === "dry" && ([[100, 0], [150, -8], [205, 2], [255, -6], [295, 4], [130, 18], [235, 16]] as [number, number][]).map(([x, dy], i) => (
               <g key={i} className="lump" style={{ animationDelay: `${i * 0.15}s` }}>
                 <path d={`M${x - 18} ${totalTop + 20 + dy} q4 -22 20 -20 q18 -2 18 20 z`} fill={C.cementLight} stroke={C.dark} strokeWidth="2" />
                 <circle cx={x - 4} cy={totalTop + 10 + dy} r="2" fill={C.dark} />
