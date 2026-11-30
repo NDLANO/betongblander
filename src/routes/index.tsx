@@ -131,6 +131,11 @@ function MixTrainer() {
           <div className="layout">
             <section className="panel">
               <h2>1. Fyll blandekaret</h2>
+              {phase === "fill" && water === startWater && cement === 0 && (
+                <Text className="start-hint">
+                  Karet inneholder <strong>{startWater} liter vann</strong> fra før.
+                </Text>
+              )}
               <div className="tools">
                 <button className="tool" disabled={locked} onClick={() => add(BUCKET_L, 0)}>
                   <BucketArt />
@@ -216,11 +221,6 @@ function MixTrainer() {
                   dropKey={drops}
                 />
               </div>
-              {phase === "fill" && water === startWater && cement === 0 && (
-                <Text className="start-hint">
-                  Karet inneholder <strong>{startWater} liter vann</strong> fra før.
-                </Text>
-              )}
               <div role="status" aria-live="polite" aria-atomic="true">
                 {phase === "mixing" && <Text className="feedback">Blander …</Text>}
                 {phase === "done" && (

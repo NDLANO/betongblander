@@ -13,3 +13,4 @@
 - [x] Juster tilslag til grunnoppskriften og oppdater forklaring og tester
 - [x] Fjern grunnoppskrift-teksten fra appen – den skal bare ligge i utregningen
 - [x] Fjern sand/stein-fordelinga fra tilslagslinja – «stein og sand» er godt nok
+- [x] Plasser hintet om vann frå før rett under «1. Fyll blandekaret»
