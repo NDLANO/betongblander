@@ -16,6 +16,7 @@ import {
   vcRatio,
   type MixResult,
 } from "@/lib/mix";
+import { useIngredientAnnouncement } from "@/lib/use-ingredient-announcement";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -77,6 +78,7 @@ function MixTrainer() {
   const vc = vcRatio(water, cement);
   const result = classify(vc);
   const aggregate = aggregateVolume(cement);
+  const ingredientAnnouncement = useIngredientAnnouncement(water, cement);
 
   useEffect(() => {
     if (phase !== "mixing") return;
@@ -154,27 +156,26 @@ function MixTrainer() {
                 </button>
               </div>
 
-              <div className="tally">
-                <div className="tally__item tally__item--water">
+              <ul className="tally" aria-label="Ingredienser">
+                <li className="tally__item tally__item--water">
                   <span>Vann</span>
                   <b>{water} L</b> <small>= {water} kg</small>
-                </div>
-                <div className="tally__item">
+                </li>
+                <li className="tally__item">
                   <span>Sement</span>
                   <b>{cement} kg</b>{" "}
                   <small>
                     {cement / SACK_KG} {sackWord(cement / SACK_KG)}
                   </small>
-                </div>
-                <div className="tally__item tally__item--aggregate">
+                </li>
+                <li className="tally__item tally__item--aggregate">
                   <span>Tilslag (stein og sand)</span>
                   <b>{Math.round(aggregateKg(cement))} kg</b>
-                </div>
-              </div>
+                </li>
+              </ul>
 
               <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-                Vann: {water} liter, tilsvarer {water} kilogram. Sement: {cement} kilogram. Tilslag,
-                stein og sand: {Math.round(aggregateKg(cement))} kilogram.
+                {ingredientAnnouncement}
               </div>
 
               <div className="vc">

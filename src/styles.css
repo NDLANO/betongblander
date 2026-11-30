@@ -166,7 +166,9 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
-  margin-top: 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 .tally__item {
   padding: 0.9rem 1rem;
