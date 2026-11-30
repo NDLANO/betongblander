@@ -178,7 +178,7 @@
   border-radius: var(--radii-small);
   background: var(--colors-background-subtle);
 }
-.tally__item span {
+.tally__item > span {
   display: block;
   color: var(--colors-text-subtle);
   font-size: 0.8rem;
@@ -187,6 +187,10 @@
 }
 .tally__item b {
   font-size: 1.6rem;
+}
+.tally__item b,
+.tally__item small {
+  white-space: nowrap;
 }
 .tally__item--water b {
   color: var(--colors-blue-800);
