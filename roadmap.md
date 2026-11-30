@@ -28,3 +28,4 @@
 - [x] Legg til at tilslag blir lagt til automatisk av programmet som nest siste setning i innledninga
 - [x] Få «L» i vannboksen til å lesast opp som «liter» for skjermlesarar
 - [x] Bruk «og» mellom styrke og holdbarhet i skjermleserforklaringen og behold punktum til slutt på begge målformer
+- [x] Få skjermlesere til å lese «v/c-tall» og «v/c-tallet» som «vc-tall» og «vc-tallet»

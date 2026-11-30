@@ -18,7 +18,8 @@ import {
   vcRatio,
   type MixResult,
 } from "@/lib/mix";
-import { getCopy, resolveLocale, type AppCopy } from "@/lib/i18n";
+import { getCopy, resolveLocale } from "@/lib/i18n";
+import { MathText } from "@/lib/math-text";
 import {
   formatCementFillAnnouncement,
   formatToolAriaLabel,
@@ -46,31 +47,6 @@ export const Route = createFileRoute("/")({
 
 type Phase = "fill" | "mixing" | "done";
 const fmt = (n: number) => n.toFixed(2).replace(".", ",");
-
-// Keep symbols visible, but expose ordinary words in the reading order.
-function MathText({ children, math }: { children: string; math: AppCopy["math"] }) {
-  return children.split(/(v\/c|\/|=|kg|KG|\bL\b)/g).map((part, index) => {
-    const spoken =
-      part === "v/c"
-        ? math.waterCementRatio
-        : part === "/"
-          ? math.divide
-          : part === "="
-            ? math.equals
-            : part === "kg" || part === "KG"
-              ? math.kilogram
-              : part === "L"
-                ? math.liter
-                : undefined;
-    if (!spoken) return part;
-    return (
-      <span key={index}>
-        <span aria-hidden="true">{part}</span>
-        <span className="sr-only">{spoken}</span>
-      </span>
-    );
-  });
-}
 
 function MixTrainer() {
   const { lang } = Route.useSearch();
