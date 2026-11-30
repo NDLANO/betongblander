@@ -105,6 +105,17 @@ describe("språkvalg via nettadresse", () => {
     expect(nn.result.heading).toBe("3. Sjå resultatet");
   });
 
+  it("brukar same valgformer som i introteksten i all nynorsk tekst", () => {
+    const allText = JSON.stringify(getCopy("nn"));
+    for (const form of ["fylla", "blir lagt", "allerede", "blitt", "nå", "ikke"]) {
+      expect(allText).not.toContain(form);
+    }
+    expect(allText).toContain("fylle");
+    expect(allText).toContain("lagd");
+    expect(allText).toContain("allereie");
+    expect(allText).toContain("vorte");
+  });
+
   it("gjenger server-feilsiden på nynorsk med lang=nn og hjemlenke med ?lang=nn", () => {
     const html = renderErrorPage("nn");
     expect(html).toContain('<html lang="nn">');

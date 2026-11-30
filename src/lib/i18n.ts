@@ -287,7 +287,7 @@ export const COPY: Record<Locale, AppCopy> = {
     },
     notFound: {
       heading: "Sida blei ikkje funnen",
-      description: "Sida du leitar etter finst ikkje eller har blitt flytta.",
+      description: "Sida du leitar etter finst ikkje eller har vorte flytta.",
       home: "Gå til framsida",
     },
     error: {
