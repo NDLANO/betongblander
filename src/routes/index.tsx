@@ -334,6 +334,9 @@ function MixTrainer() {
                       <p>
                         <MathText math={t.math}>{feedback.text}</MathText>
                       </p>
+                      <p className="sr-only">
+                        <MathText math={t.math}>{t.result.screenReaderExplanation}</MathText>
+                      </p>
                     </div>
                   </MessageBox>
                 )}
