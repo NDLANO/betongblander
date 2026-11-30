@@ -21,3 +21,4 @@
 - [x] Presiser bøtte, litermål og sementsekk i innledningsteksten på bokmål og nynorsk
 - [x] La skjermlesere lese regnetegn som «delt på» og «er lik», uten å endre synlige tegn
 - [x] Gi skjermlesartekst til dei tre påfyllingsknappane utan å endre synleg tekst
+- [x] La skjermlesere lese «kg» som «kilo» uten å endre synlig tekst

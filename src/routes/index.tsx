@@ -41,7 +41,7 @@ const fmt = (n: number) => n.toFixed(2).replace(".", ",");
 
 // Keep symbols visible, but expose ordinary words in the reading order.
 function MathText({ children, math }: { children: string; math: AppCopy["math"] }) {
-  return children.split(/(v\/c|\/|=)/g).map((part, index) => {
+  return children.split(/(v\/c|\/|=|kg)/g).map((part, index) => {
     const spoken =
       part === "v/c"
         ? math.waterCementRatio
@@ -49,7 +49,9 @@ function MathText({ children, math }: { children: string; math: AppCopy["math"] 
           ? math.divide
           : part === "="
             ? math.equals
-            : undefined;
+            : part === "kg"
+              ? math.kilogram
+              : undefined;
     if (!spoken) return part;
     return (
       <span key={index}>
@@ -127,11 +129,15 @@ function MixTrainer() {
                 <span>
                   <MathText math={t.math}>{"v/c ="}</MathText>
                 </span>
-                <span className="formula__water">{t.header.formulaWater}</span>
+                <span className="formula__water">
+                  <MathText math={t.math}>{t.header.formulaWater}</MathText>
+                </span>
                 <span>
                   <MathText math={t.math}>{"/"}</MathText>
                 </span>
-                <span>{t.header.formulaCement}</span>
+                <span>
+                  <MathText math={t.math}>{t.header.formulaCement}</MathText>
+                </span>
               </div>
             </div>
           </div>
@@ -184,19 +190,23 @@ function MixTrainer() {
                   <span>{t.fill.waterLabel}</span>
                   <b>{water} L</b>{" "}
                   <small>
-                    <MathText math={t.math}>{"="}</MathText> {water} kg
+                    <MathText math={t.math}>{`= ${water} kg`}</MathText>
                   </small>
                 </li>
                 <li className="tally__item">
                   <span>{t.fill.cementLabel}</span>
-                  <b>{cement} kg</b>{" "}
+                  <b>
+                    <MathText math={t.math}>{`${cement} kg`}</MathText>
+                  </b>{" "}
                   <small>
                     {cement / SACK_KG} {sackWord(cement / SACK_KG, locale)}
                   </small>
                 </li>
                 <li className="tally__item tally__item--aggregate">
                   <span>{t.fill.aggregateLabel}</span>
-                  <b>{Math.round(aggregateKg(cement))} kg</b>
+                  <b>
+                    <MathText math={t.math}>{`${Math.round(aggregateKg(cement))} kg`}</MathText>
+                  </b>
                 </li>
               </ul>
 

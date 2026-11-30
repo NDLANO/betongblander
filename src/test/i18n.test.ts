@@ -38,13 +38,23 @@ describe("språkvalg via nettadresse", () => {
     const nn = getCopy("nn").fill;
     expect(nb.bucketAria).toBe("Bøtte med vann. Fyll på i blandekaret med 10 liter");
     expect(nb.measureAria).toBe("Litermål med vann. Fyll på i blandekaret med 1 liter");
-    expect(nb.sackAria).toBe("Sekk med sement. Fyll på i blandekaret med 20 kg sement");
+    expect(nb.sackAria).toBe("Sekk med sement. Fyll på i blandekaret med 20 kilo sement");
     expect(nn.bucketAria).toBe("Bøtte med vatn. Fyll på i blandekaret med 10 liter");
     expect(nn.measureAria).toBe("Litermål med vatn. Fyll på i blandekaret med 1 liter");
-    expect(nn.sackAria).toBe("Sekk med sement. Fyll på i blandekaret med 20 kg sement");
+    expect(nn.sackAria).toBe("Sekk med sement. Fyll på i blandekaret med 20 kilo sement");
     expect(nb.bucketLabel).toBe("Bøtte med vann");
     expect(nn.bucketLabel).toBe("Bøtte med vatn");
     expect(nb.bucketAria).not.toBe(nb.bucketLabel);
+  });
+
+  it("leser kg opp som kilo på begge målformer", () => {
+    for (const locale of ["nb", "nn"] as const) {
+      const copy = getCopy(locale);
+      expect(copy.math.kilogram).toBe("kilo");
+      expect(copy.fill.sackAria).toContain("20 kilo sement");
+      expect(copy.fill.sackAria).not.toContain("kg");
+    }
+    expect(getCopy("nb").header.formulaWater).toContain("kg");
   });
 
   it("gjenger server-feilsiden på nynorsk med lang=nn og hjemlenke med ?lang=nn", () => {

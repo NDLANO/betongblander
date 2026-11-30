@@ -25,6 +25,7 @@ export interface AppCopy {
   math: {
     divide: string;
     equals: string;
+    kilogram: string;
     waterCementRatio: string;
   };
   rootMeta: {
@@ -98,6 +99,7 @@ export const COPY: Record<Locale, AppCopy> = {
       divide: "delt på",
       equals: "er lik",
       waterCementRatio: "v delt på c",
+      kilogram: "kilo",
     },
     rootMeta: {
       title: "Blandeøving",
@@ -128,7 +130,7 @@ export const COPY: Record<Locale, AppCopy> = {
       measureAria: "Litermål med vann. Fyll på i blandekaret med 1 liter",
       sackLabel: "Sekk med sement",
       sackDelta: "+20 kg",
-      sackAria: "Sekk med sement. Fyll på i blandekaret med 20 kg sement",
+      sackAria: "Sekk med sement. Fyll på i blandekaret med 20 kilo sement",
       ingredientsAriaLabel: "Ingredienser",
       waterLabel: "Vann",
       cementLabel: "Sement",
@@ -180,6 +182,7 @@ export const COPY: Record<Locale, AppCopy> = {
       divide: "delt på",
       equals: "er lik",
       waterCementRatio: "v delt på c",
+      kilogram: "kilo",
     },
     rootMeta: {
       title: "Blandeøving",
@@ -210,7 +213,7 @@ export const COPY: Record<Locale, AppCopy> = {
       measureAria: "Litermål med vatn. Fyll på i blandekaret med 1 liter",
       sackLabel: "Sekk med sement",
       sackDelta: "+20 kg",
-      sackAria: "Sekk med sement. Fyll på i blandekaret med 20 kg sement",
+      sackAria: "Sekk med sement. Fyll på i blandekaret med 20 kilo sement",
       ingredientsAriaLabel: "Ingrediensar",
       waterLabel: "Vatn",
       cementLabel: "Sement",
