@@ -19,5 +19,5 @@
 - [x] Legg til støtte for både bokmål og nynorsk styrt av ?lang=nn i nettadressen
 - [x] Fjern dobbel toppavstand fra .app og PageContainer
 - [x] Presiser bøtte, litermål og sementsekk i innledningsteksten på bokmål og nynorsk
-- [x] La skjermlesere lese regnetegn som «dele på» og «er lik», uten å endre synlige tegn
+- [x] La skjermlesere lese regnetegn som «delt på» og «er lik», uten å endre synlige tegn
 - [x] Gi skjermlesartekst til dei tre påfyllingsknappane utan å endre synleg tekst

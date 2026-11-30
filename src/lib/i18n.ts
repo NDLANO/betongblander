@@ -95,9 +95,9 @@ export interface AppCopy {
 export const COPY: Record<Locale, AppCopy> = {
   nb: {
     math: {
-      divide: "dele på",
+      divide: "delt på",
       equals: "er lik",
-      waterCementRatio: "v dele på c",
+      waterCementRatio: "v delt på c",
     },
     rootMeta: {
       title: "Blandeøving",
@@ -177,9 +177,9 @@ export const COPY: Record<Locale, AppCopy> = {
   },
   nn: {
     math: {
-      divide: "dele på",
+      divide: "delt på",
       equals: "er lik",
-      waterCementRatio: "v dele på c",
+      waterCementRatio: "v delt på c",
     },
     rootMeta: {
       title: "Blandeøving",
