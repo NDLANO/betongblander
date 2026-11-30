@@ -118,7 +118,6 @@ function MixTrainer() {
   };
 
   const reset = () => {
-    const shouldFocusFillHeading = phase === "done";
     const w = randomStartWater();
     lastToolButtonRef.current = null;
     setWater(w);
@@ -127,9 +126,7 @@ function MixTrainer() {
     setPhase("fill");
     setDrops((d) => d + 1);
     announce(formatTubEmptiedAnnouncement(w, locale));
-    if (shouldFocusFillHeading) {
-      fillHeadingRef.current?.focus({ preventScroll: true });
-    }
+    fillHeadingRef.current?.focus({ preventScroll: true });
   };
   const locked = phase !== "fill";
   const pin = Math.min(vc, 1) * 100;
