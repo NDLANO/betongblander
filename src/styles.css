@@ -39,6 +39,9 @@
 }
 
 .app { min-height: 100dvh; padding-block: clamp(1.5rem, 4vw, 3.5rem) 4rem; }
+.not-found-home { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: .5rem 1rem; border-radius: var(--radii-small); background: var(--colors-surface-action); color: var(--colors-text-on-action); font-weight: 700; text-decoration: none; }
+.not-found-home:hover { background: var(--colors-surface-action-hover); }
+.not-found-home:focus-visible { outline: 3px solid var(--colors-stroke-default); outline-offset: 3px; }
 .lead { max-width: 40rem; margin-top: .75rem; font-size: 1.125rem; line-height: 1.6; }
 .formula { display: inline-flex; align-items: baseline; gap: .6rem; margin-top: 1.25rem; padding: .75rem 1.25rem; border-radius: var(--radii-medium); background: var(--colors-surface-action-brand-2); color: var(--colors-text-strong); font-family: var(--fonts-serif); font-size: 1.5rem; }
 .formula__water { color: var(--colors-blue-800); }

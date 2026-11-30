@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Button } from "@ndla/primitives";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -23,12 +24,9 @@ function NotFoundComponent() {
           Siden du leter etter finnes ikke eller har blitt flyttet.
         </p>
         <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Gå til forsiden
-          </Link>
+          <Button asChild className="not-found-home">
+            <Link to="/">Gå til forsiden</Link>
+          </Button>
         </div>
       </div>
     </main>

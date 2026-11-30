@@ -7,3 +7,6 @@
 - [x] Fiks skjermleseropplesing av tilbakemelding og oversett feilsidene til norsk
 - [x] Sett opp automatiske kontroller og mal for kodegjennomgang, og avklar historikk med «Changes»
 - [x] Legg til Creative Commons CC BY-SA 4.0-lisens i repoet
+- [x] Legg til tilgjengelige annonseringer når ingredienssummene endres
+- [x] Forbedre synlig tastaturfokus og øk trykkflaten på hjemlenken på 404-siden
+- [x] Fjern siste setning om klumper i tilbakemeldingen om for lite vann

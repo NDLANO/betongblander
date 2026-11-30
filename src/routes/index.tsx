@@ -45,7 +45,7 @@ const FEEDBACK: Record<MixResult, { title: string; text: string; variant: "succe
   {
     dry: {
       title: "Ikke optimal blanding",
-      text: "For lite vann: ikke all sementen blir utnyttet, fordi den ikke har nok vann å reagere med. Se klumpene som ligger igjen!",
+      text: "For lite vann: ikke all sementen blir utnyttet, fordi den ikke har nok vann å reagere med.",
       variant: "warning",
     },
     ok: {
@@ -166,6 +166,12 @@ function MixTrainer() {
                   <b>{Math.round(aggregateKg(water, cement))} kg</b>{" "}
                   <small>tilsettes når du blander</small>
                 </div>
+              </div>
+
+              <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+                Vann: {water} liter, tilsvarer {water} kilogram. Sement: {cement} kilogram.
+                Tilslag, stein og sand: {Math.round(aggregateKg(water, cement))} kilogram,
+                tilsettes når du blander.
               </div>
 
               <div className="vc">
