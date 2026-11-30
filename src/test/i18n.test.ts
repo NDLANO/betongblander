@@ -30,6 +30,9 @@ describe("språkvalg via nettadresse", () => {
       const lead = getCopy(locale).header.lead;
       expect(lead).toContain("(10 liter)");
       expect(lead).toContain("20 kg sement");
+      const sentences = lead.split(/(?<=\.)\s+/).filter((sentence) => sentence.trim().length > 0);
+      expect(sentences.at(-2)).toContain("Tilslag (stein og sand)");
+      expect(sentences.at(-2)).toContain("automatisk av programmet");
     }
   });
 
