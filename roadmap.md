@@ -15,3 +15,4 @@
 - [x] Fjern sand/stein-fordelinga fra tilslagslinja – «stein og sand» er godt nok
 - [x] Plasser hintet om vann frå før rett under «1. Fyll blandekaret»
 - [x] Skill vann og sement tydelig for skjermlesere og unngå utdaterte opplesinger ved raske endringer
+- [x] Annonser antall sementsekker etter påfyll uten at brukeren må navigere til sementfeltet
