@@ -16,7 +16,7 @@ import {
   vcRatio,
   type MixResult,
 } from "@/lib/mix";
-import { getCopy, resolveLocale } from "@/lib/i18n";
+import { getCopy, resolveLocale, type AppCopy } from "@/lib/i18n";
 import { useIngredientAnnouncement } from "@/lib/use-ingredient-announcement";
 
 export const Route = createFileRoute("/")({
@@ -38,6 +38,27 @@ export const Route = createFileRoute("/")({
 
 type Phase = "fill" | "mixing" | "done";
 const fmt = (n: number) => n.toFixed(2).replace(".", ",");
+
+// Keep symbols visible, but expose ordinary words in the reading order.
+function MathText({ children, math }: { children: string; math: AppCopy["math"] }) {
+  return children.split(/(v\/c|\/|=)/g).map((part, index) => {
+    const spoken =
+      part === "v/c"
+        ? math.waterCementRatio
+        : part === "/"
+          ? math.divide
+          : part === "="
+            ? math.equals
+            : undefined;
+    if (!spoken) return part;
+    return (
+      <span key={index}>
+        <span aria-hidden="true">{part}</span>
+        <span className="sr-only">{spoken}</span>
+      </span>
+    );
+  });
+}
 
 function MixTrainer() {
   const { lang } = Route.useSearch();
@@ -95,13 +116,21 @@ function MixTrainer() {
           <div className="header">
             <div>
               <Heading asChild textStyle="heading.large">
-                <h1 className="title">{t.header.title}</h1>
+                <h1 className="title">
+                  <MathText math={t.math}>{t.header.title}</MathText>
+                </h1>
               </Heading>
-              <Text className="lead">{t.header.lead}</Text>
+              <Text className="lead">
+                <MathText math={t.math}>{t.header.lead}</MathText>
+              </Text>
               <div className="formula">
-                <span>v/c =</span>
+                <span>
+                  <MathText math={t.math}>{"v/c ="}</MathText>
+                </span>
                 <span className="formula__water">{t.header.formulaWater}</span>
-                <span>/</span>
+                <span>
+                  <MathText math={t.math}>{"/"}</MathText>
+                </span>
                 <span>{t.header.formulaCement}</span>
               </div>
             </div>
@@ -138,7 +167,10 @@ function MixTrainer() {
               <ul className="tally" aria-label={t.fill.ingredientsAriaLabel}>
                 <li className="tally__item tally__item--water">
                   <span>{t.fill.waterLabel}</span>
-                  <b>{water} L</b> <small>= {water} kg</small>
+                  <b>{water} L</b>{" "}
+                  <small>
+                    <MathText math={t.math}>{"="}</MathText> {water} kg
+                  </small>
                 </li>
                 <li className="tally__item">
                   <span>{t.fill.cementLabel}</span>
@@ -161,7 +193,8 @@ function MixTrainer() {
                 {phase === "done" && cement > 0 && (
                   <>
                     <span>
-                      v/c = {water} / {cement} = <strong>{fmt(vc)}</strong>
+                      <MathText math={t.math}>{`v/c = ${water} / ${cement} = `}</MathText>
+                      <strong>{fmt(vc)}</strong>
                     </span>
                     <div className="meter" aria-hidden="true">
                       <div className="meter__pin" style={{ left: `${pin}%` }} />
@@ -214,9 +247,11 @@ function MixTrainer() {
                         ) : (
                           <ErrorWarningFill aria-hidden />
                         )}
-                        {feedback.title} (v/c {fmt(vc)})
+                        <MathText math={t.math}>{`${feedback.title} (v/c ${fmt(vc)})`}</MathText>
                       </div>
-                      <p>{feedback.text}</p>
+                      <p>
+                        <MathText math={t.math}>{feedback.text}</MathText>
+                      </p>
                     </div>
                   </MessageBox>
                 )}

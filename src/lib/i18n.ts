@@ -22,6 +22,11 @@ export function homeHref(locale: Locale): string {
 }
 
 export interface AppCopy {
+  math: {
+    divide: string;
+    equals: string;
+    waterCementRatio: string;
+  };
   rootMeta: {
     title: string;
     description: string;
@@ -86,6 +91,11 @@ export interface AppCopy {
 
 export const COPY: Record<Locale, AppCopy> = {
   nb: {
+    math: {
+      divide: "dele på",
+      equals: "er lik",
+      waterCementRatio: "v dele på c",
+    },
     rootMeta: {
       title: "Blandeøving",
       description: "Øv på v/c-tall",
@@ -160,6 +170,11 @@ export const COPY: Record<Locale, AppCopy> = {
     },
   },
   nn: {
+    math: {
+      divide: "dele på",
+      equals: "er lik",
+      waterCementRatio: "v dele på c",
+    },
     rootMeta: {
       title: "Blandeøving",
       description: "Øv på v/c-tal",

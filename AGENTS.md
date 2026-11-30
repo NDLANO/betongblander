@@ -16,3 +16,4 @@
 - Land changes through Pull Requests merged with _Squash and merge_ and a descriptive title (e.g. «Legg til tilfeldig startmengde vann»), never a bare «Changes» and never direct pushes to `main`, so the history stays readable and each change is reviewable.
 - Keep recipe scaling and sand/stone totals in `src/lib/mix.ts`; derive UI totals and illustrative loose volume from them so the diagram cannot redefine the recipe or finished concrete yield.
 - Keep all user-facing copy in `src/lib/i18n.ts` keyed by `Locale` (`nb` / `nn`), selected via the root `?lang=` search param, so Bokmål and Nynorsk stay complete and in sync.
+- Render mathematical symbols with hidden visible glyphs and localized screen-reader words in the reading order, so pronunciation does not depend on the screen reader's symbol language.
