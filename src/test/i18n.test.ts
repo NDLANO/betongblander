@@ -33,6 +33,20 @@ describe("språkvalg via nettadresse", () => {
     }
   });
 
+  it("gir skjermlesartekst til dei tre påfyllingsknappane på begge målformer", () => {
+    const nb = getCopy("nb").fill;
+    const nn = getCopy("nn").fill;
+    expect(nb.bucketAria).toBe("Bøtte med vann. Fyll på i blandekaret med 10 liter");
+    expect(nb.measureAria).toBe("Litermål med vann. Fyll på i blandekaret med 1 liter");
+    expect(nb.sackAria).toBe("Sekk med sement. Fyll på i blandekaret med 20 kg sement");
+    expect(nn.bucketAria).toBe("Bøtte med vatn. Fyll på i blandekaret med 10 liter");
+    expect(nn.measureAria).toBe("Litermål med vatn. Fyll på i blandekaret med 1 liter");
+    expect(nn.sackAria).toBe("Sekk med sement. Fyll på i blandekaret med 20 kg sement");
+    expect(nb.bucketLabel).toBe("Bøtte med vann");
+    expect(nn.bucketLabel).toBe("Bøtte med vatn");
+    expect(nb.bucketAria).not.toBe(nb.bucketLabel);
+  });
+
   it("gjenger server-feilsiden på nynorsk med lang=nn og hjemlenke med ?lang=nn", () => {
     const html = renderErrorPage("nn");
     expect(html).toContain('<html lang="nn">');

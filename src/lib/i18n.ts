@@ -49,10 +49,13 @@ export interface AppCopy {
     startHintAfter: string;
     bucketLabel: string;
     bucketDelta: string;
+    bucketAria: string;
     measureLabel: string;
     measureDelta: string;
+    measureAria: string;
     sackLabel: string;
     sackDelta: string;
+    sackAria: string;
     ingredientsAriaLabel: string;
     waterLabel: string;
     cementLabel: string;
@@ -119,10 +122,13 @@ export const COPY: Record<Locale, AppCopy> = {
       startHintAfter: " fra før.",
       bucketLabel: "Bøtte med vann",
       bucketDelta: "+10 liter",
+      bucketAria: "Bøtte med vann. Fyll på i blandekaret med 10 liter",
       measureLabel: "Litermål med vann",
       measureDelta: "+1 liter",
+      measureAria: "Litermål med vann. Fyll på i blandekaret med 1 liter",
       sackLabel: "Sekk med sement",
       sackDelta: "+20 kg",
+      sackAria: "Sekk med sement. Fyll på i blandekaret med 20 kg sement",
       ingredientsAriaLabel: "Ingredienser",
       waterLabel: "Vann",
       cementLabel: "Sement",
@@ -198,10 +204,13 @@ export const COPY: Record<Locale, AppCopy> = {
       startHintAfter: " frå før.",
       bucketLabel: "Bøtte med vatn",
       bucketDelta: "+10 liter",
+      bucketAria: "Bøtte med vatn. Fyll på i blandekaret med 10 liter",
       measureLabel: "Litermål med vatn",
       measureDelta: "+1 liter",
+      measureAria: "Litermål med vatn. Fyll på i blandekaret med 1 liter",
       sackLabel: "Sekk med sement",
       sackDelta: "+20 kg",
+      sackAria: "Sekk med sement. Fyll på i blandekaret med 20 kg sement",
       ingredientsAriaLabel: "Ingrediensar",
       waterLabel: "Vatn",
       cementLabel: "Sement",

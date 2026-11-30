@@ -147,17 +147,32 @@ function MixTrainer() {
                 </Text>
               )}
               <div className="tools">
-                <button className="tool" disabled={locked} onClick={() => add(BUCKET_L, 0)}>
+                <button
+                  className="tool"
+                  aria-label={t.fill.bucketAria}
+                  disabled={locked}
+                  onClick={() => add(BUCKET_L, 0)}
+                >
                   <BucketArt />
                   <strong>{t.fill.bucketLabel}</strong>
                   <small>{t.fill.bucketDelta}</small>
                 </button>
-                <button className="tool" disabled={locked} onClick={() => add(MEASURE_L, 0)}>
+                <button
+                  className="tool"
+                  aria-label={t.fill.measureAria}
+                  disabled={locked}
+                  onClick={() => add(MEASURE_L, 0)}
+                >
                   <MeasureArt />
                   <strong>{t.fill.measureLabel}</strong>
                   <small>{t.fill.measureDelta}</small>
                 </button>
-                <button className="tool" disabled={locked} onClick={() => add(0, SACK_KG)}>
+                <button
+                  className="tool"
+                  aria-label={t.fill.sackAria}
+                  disabled={locked}
+                  onClick={() => add(0, SACK_KG)}
+                >
                   <SackArt />
                   <strong>{t.fill.sackLabel}</strong>
                   <small>{t.fill.sackDelta}</small>
