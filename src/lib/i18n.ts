@@ -26,6 +26,7 @@ export interface AppCopy {
     divide: string;
     equals: string;
     kilogram: string;
+    liter: string;
     waterCementRatio: string;
   };
   rootMeta: {
@@ -103,6 +104,7 @@ export const COPY: Record<Locale, AppCopy> = {
       equals: "er lik",
       waterCementRatio: "v delt på c",
       kilogram: "kilo",
+      liter: "liter",
     },
     rootMeta: {
       title: "Blandeøving",
@@ -199,6 +201,7 @@ export const COPY: Record<Locale, AppCopy> = {
       equals: "er lik",
       waterCementRatio: "v delt på c",
       kilogram: "kilo",
+      liter: "liter",
     },
     rootMeta: {
       title: "Blandeøving",

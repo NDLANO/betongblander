@@ -49,7 +49,7 @@ const fmt = (n: number) => n.toFixed(2).replace(".", ",");
 
 // Keep symbols visible, but expose ordinary words in the reading order.
 function MathText({ children, math }: { children: string; math: AppCopy["math"] }) {
-  return children.split(/(v\/c|\/|=|kg)/g).map((part, index) => {
+  return children.split(/(v\/c|\/|=|kg|\bL\b)/g).map((part, index) => {
     const spoken =
       part === "v/c"
         ? math.waterCementRatio
@@ -59,7 +59,9 @@ function MathText({ children, math }: { children: string; math: AppCopy["math"] 
             ? math.equals
             : part === "kg"
               ? math.kilogram
-              : undefined;
+              : part === "L"
+                ? math.liter
+                : undefined;
     if (!spoken) return part;
     return (
       <span key={index}>
@@ -235,7 +237,9 @@ function MixTrainer() {
               <ul className="tally" aria-label={t.fill.ingredientsAriaLabel}>
                 <li className="tally__item tally__item--water">
                   <span>{t.fill.waterLabel}</span>
-                  <b>{water} L</b>{" "}
+                  <b>
+                    <MathText math={t.math}>{`${water} L`}</MathText>
+                  </b>{" "}
                   <small>
                     <MathText math={t.math}>{`= ${water} kg`}</MathText>
                   </small>

@@ -36,6 +36,12 @@ describe("språkvalg via nettadresse", () => {
     }
   });
 
+  it("har skjermlesarord for litermålinga på begge målformer", () => {
+    for (const locale of ["nb", "nn"] as const) {
+      expect(getCopy(locale).math.liter).toBe("liter");
+    }
+  });
+
   it("gir skjermlesartekst til dei tre påfyllingsknappane på begge målformer", () => {
     const nb = getCopy("nb").fill;
     const nn = getCopy("nn").fill;

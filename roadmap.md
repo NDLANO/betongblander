@@ -26,3 +26,4 @@
 - [x] Behold fokus på valgt boks ved påfyll, annonser påfylt og gjeldende mengde, og ta med mengden når brukeren flytter mellom boksene
 - [x] Legg til overskrifta «2. Hva er i karet nå?» over oversiktsboksene og nummerer resultatet som 3
 - [x] Legg til at tilslag blir lagt til automatisk av programmet som nest siste setning i innledninga
+- [x] Få «L» i vannboksen til å lesast opp som «liter» for skjermlesarar
