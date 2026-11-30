@@ -6,12 +6,15 @@ import {
   BUCKET_L,
   MEASURE_L,
   SACK_KG,
+  RECIPE_PER_M3,
   aggregateKg,
   aggregateVolume,
   cementVolume,
   classify,
   randomStartWater,
   sackWord,
+  sandKg,
+  stoneKg,
   streakWord,
   vcRatio,
   type MixResult,
@@ -76,7 +79,7 @@ function MixTrainer() {
 
   const vc = vcRatio(water, cement);
   const result = classify(vc);
-  const aggregate = aggregateVolume(water, cement);
+  const aggregate = aggregateVolume(cement);
 
   useEffect(() => {
     if (phase !== "mixing") return;
@@ -163,16 +166,27 @@ function MixTrainer() {
                 </div>
                 <div className="tally__item tally__item--aggregate">
                   <span>Tilslag (stein og sand)</span>
-                  <b>{Math.round(aggregateKg(water, cement))} kg</b>{" "}
+                  <b>{Math.round(aggregateKg(cement))} kg</b>{" "}
+                  <small>
+                    {sandKg(cement)} kg sand + {stoneKg(cement)} kg stein.{" "}
+                  </small>
                   <small>tilsettes når du blander</small>
                 </div>
               </div>
 
               <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-                Vann: {water} liter, tilsvarer {water} kilogram. Sement: {cement} kilogram.
-                Tilslag, stein og sand: {Math.round(aggregateKg(water, cement))} kilogram,
-                tilsettes når du blander.
+                Vann: {water} liter, tilsvarer {water} kilogram. Sement: {cement} kilogram. Tilslag:{" "}
+                {Math.round(aggregateKg(cement))} kilogram, fordelt på {sandKg(cement)} kilogram
+                sand og {stoneKg(cement)} kilogram stein, tilsettes når du blander.
               </div>
+
+              <Text className="start-hint">
+                Grunnoppskrift for 1 m³ betong: {RECIPE_PER_M3.sandKg} kg sand,{" "}
+                {RECIPE_PER_M3.stoneKg} kg stein, {RECIPE_PER_M3.cementKg} kg sement og{" "}
+                {RECIPE_PER_M3.waterL} liter vann (v/c = 0,5). Sand og stein skaleres etter
+                sementmengden: én sekk på 20 kg gir 45 kg sand og 45 kg stein. Vannmengden du
+                velger, endrer v/c-tallet, ikke mengden tilslag.
+              </Text>
 
               <div className="vc">
                 {phase === "done" && cement > 0 && (
@@ -263,7 +277,7 @@ const C = {
   stone: "var(--colors-grey-600)",
 };
 
-// Karet rommer 400 L: maks vatn (60 L) + sement (32 L) + tilslag (3 × 92 L) = 368 L, så det blir aldri overfylt.
+// Illustrert løst volum: maks vann (60 L) + sement (32 L) + tilslag (450 / 1,6 L) = 373,25 L.
 const TUB_CAPACITY_L = 400;
 
 function Tub({
@@ -282,12 +296,12 @@ function Tub({
   dropKey: number;
 }) {
   // fill height from total volume (cement ~0.32 L/kg).
-  // Kubisk skala: små mengder (ei bøtte + ei sekk) framstår tydeleg, fullt kar (368 L) = 110 px.
+  // Kubisk skala gjør små mengder tydelige; kartegningen er ikke en måling av ferdig betongvolum.
   const vol = water + cementVolume(cement);
   const h = Math.cbrt(Math.min(vol / TUB_CAPACITY_L, 1)) * 110;
   const top = 250 - h;
   const waterH = vol ? (water / vol) * h : 0;
-  // med tilslag (3 × vatn + sement) blir totalvolumet 4 × vol
+  // Legg til tilslagets illustrerte løse volum.
   const totalH = Math.cbrt(Math.min((vol + aggregate) / TUB_CAPACITY_L, 1)) * 110;
   const totalTop = 250 - totalH;
   const aggH = totalH - h;

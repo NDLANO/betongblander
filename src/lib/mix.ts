@@ -4,24 +4,38 @@ export const SACK_KG = 20;
 
 /** Sement tar ca. 0,32 L per kg. */
 export const CEMENT_L_PER_KG = 0.32;
-/** Tilslag (stein og sand) skal vera 3 gonger volumet av vatn + sement. */
-export const AGGREGATE_FACTOR = 3;
+/** Grunnoppskrift for 1 m³ betong. */
+export const RECIPE_PER_M3 = {
+  sandKg: 900,
+  stoneKg: 900,
+  cementKg: 400,
+  waterL: 200,
+} as const;
 
 export function cementVolume(cementKg: number): number {
   return cementKg * CEMENT_L_PER_KG;
 }
 
-/** Volum av tilslag (stein og sand) i liter: 3 × (vatn + sementvolum). */
-export function aggregateVolume(waterL: number, cementKg: number): number {
-  return AGGREGATE_FACTOR * (waterL + cementVolume(cementKg));
+/** Illustrert løst volum, ikke ferdig betongvolum: hulrom fylles ved blanding. */
+export function aggregateVolume(cementKg: number): number {
+  return aggregateKg(cementKg) / AGGREGATE_KG_PER_L;
 }
 
 /** Fast volumvekt for tilslag: 1 liter stein og sand veier ca. 1,6 kg. */
 export const AGGREGATE_KG_PER_L = 1.6;
 
-/** Vekt av tilslag (stein og sand) i kg. */
-export function aggregateKg(waterL: number, cementKg: number): number {
-  return aggregateVolume(waterL, cementKg) * AGGREGATE_KG_PER_L;
+/** Sand og stein skaleres etter sementmengden i grunnoppskriften. */
+export function sandKg(cementKg: number): number {
+  return cementKg * (RECIPE_PER_M3.sandKg / RECIPE_PER_M3.cementKg);
+}
+
+export function stoneKg(cementKg: number): number {
+  return cementKg * (RECIPE_PER_M3.stoneKg / RECIPE_PER_M3.cementKg);
+}
+
+/** Vannmengden påvirker v/c-tallet, ikke tilslagsmengden. */
+export function aggregateKg(cementKg: number): number {
+  return sandKg(cementKg) + stoneKg(cementKg);
 }
 
 /** «sekk» eller «sekker» – flertall når det er meir enn éi sekk. */

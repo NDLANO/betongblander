@@ -3,10 +3,11 @@ import {
   AGGREGATE_KG_PER_L,
   aggregateKg,
   aggregateVolume,
-  cementVolume,
   classify,
   randomStartWater,
   sackWord,
+  sandKg,
+  stoneKg,
   streakWord,
   vcRatio,
 } from "@/lib/mix";
@@ -22,11 +23,26 @@ describe("v/c-tall", () => {
 });
 
 describe("tilslag (stein og sand)", () => {
-  it("er 3 gonger volumet av vatn + sement", () => {
-    expect(aggregateVolume(10, 20)).toBe(3 * (10 + cementVolume(20)));
-    expect(aggregateVolume(10, 20)).toBeCloseTo(49.2);
+  it("gir 900 kg sand for 400 kg sement i grunnoppskriften", () => {
+    expect(sandKg(400)).toBe(900);
   });
-  it("er 0 når karet er tomt", () => expect(aggregateVolume(0, 0)).toBe(0));
+  it("gir 900 kg stein for 400 kg sement i grunnoppskriften", () => {
+    expect(stoneKg(400)).toBe(900);
+  });
+  it("gir 1800 kg tilslag og v/c 0,5 med 400 kg sement og 200 liter vann", () => {
+    expect(aggregateKg(400)).toBe(1800);
+    expect(vcRatio(200, 400)).toBe(0.5);
+  });
+  it("skalerer til 45 kg sand og 45 kg stein per sekk på 20 kg", () => {
+    expect(sandKg(20)).toBe(45);
+    expect(stoneKg(20)).toBe(45);
+    expect(aggregateKg(20)).toBe(90);
+  });
+  it("gir ikke tilslag før sement tilsettes", () => {
+    expect(sandKg(0)).toBe(0);
+    expect(stoneKg(0)).toBe(0);
+    expect(aggregateVolume(0)).toBe(0);
+  });
 });
 
 describe("startmengde vatn", () => {
@@ -42,10 +58,10 @@ describe("startmengde vatn", () => {
 
 describe("tilslag i kilo", () => {
   it("er volumet gonger 1,6 kg per liter", () => {
-    expect(aggregateKg(10, 20)).toBeCloseTo(aggregateVolume(10, 20) * AGGREGATE_KG_PER_L);
-    expect(aggregateKg(10, 20)).toBeCloseTo(78.7, 1);
+    expect(aggregateVolume(20)).toBe(56.25);
+    expect(aggregateKg(20)).toBeCloseTo(aggregateVolume(20) * AGGREGATE_KG_PER_L);
   });
-  it("er 0 når karet er tomt", () => expect(aggregateKg(0, 0)).toBe(0));
+  it("er 0 når karet er tomt", () => expect(aggregateKg(0)).toBe(0));
 });
 
 describe("sekk eller sekker", () => {

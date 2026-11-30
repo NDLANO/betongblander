@@ -10,3 +10,4 @@
 - [x] Legg til tilgjengelige annonseringer når ingredienssummene endres
 - [x] Forbedre synlig tastaturfokus og øk trykkflaten på hjemlenken på 404-siden
 - [x] Fjern siste setning om klumper i tilbakemeldingen om for lite vann
+- [x] Juster tilslag til grunnoppskriften og oppdater forklaring og tester
