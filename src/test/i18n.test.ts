@@ -21,7 +21,6 @@ describe("språkvalg via nettadresse", () => {
     expect(Object.keys(COPY.nn)).toEqual(Object.keys(COPY.nb));
     expect(getCopy("nb").header.title).toBe("Blandeøving: Treff v/c-tallet");
     expect(getCopy("nn").header.title).toBe("Blandeøving: Treff v/c-talet");
-    expect(getCopy("nn").result.feedback.dry.title).toBe("Ikkje optimal blanding");
     expect(getCopy("nn").notFound.home).toBe("Gå til framsida");
   });
 

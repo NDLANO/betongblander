@@ -155,17 +155,17 @@ export const COPY: Record<Locale, AppCopy> = {
       mixingStatus: "Blander …",
       feedback: {
         dry: {
-          title: "Ikke optimal blanding",
+          title: "Blandingsforholdet du har foreslått er ikke optimalt",
           text: "For lite vann: ikke all sementen blir utnyttet, fordi den ikke har nok vann å reagere med.",
           variant: "warning",
         },
         ok: {
-          title: "Ok blanding",
+          title: "Blandingsforholdet du har foreslått er ok",
           text: "Godt jobba! v/c-tallet ligger mellom 0,4 og 0,7.",
           variant: "success",
         },
         wet: {
-          title: "Ikke optimalt",
+          title: "Blandingsforholdet du har foreslått er ikke optimalt",
           text: "Redusert betongkvalitet, men betongen blir lettere å jobbe med fordi den blir mer flytende.",
           variant: "warning",
         },
@@ -252,17 +252,17 @@ export const COPY: Record<Locale, AppCopy> = {
       mixingStatus: "Blandar …",
       feedback: {
         dry: {
-          title: "Ikkje optimal blanding",
+          title: "Blandingsforholdet du har føreslått er ikkje optimalt",
           text: "For lite vatn: ikkje all sementen blir utnytta, fordi han ikkje har nok vatn å reagere med.",
           variant: "warning",
         },
         ok: {
-          title: "Ok blanding",
+          title: "Blandingsforholdet du har føreslått er ok",
           text: "Godt jobba! v/c-talet ligg mellom 0,4 og 0,7.",
           variant: "success",
         },
         wet: {
-          title: "Ikkje optimalt",
+          title: "Blandingsforholdet du har føreslått er ikkje optimalt",
           text: "Redusert betongkvalitet, men betongen blir lettare å jobbe med fordi han blir meir flytande.",
           variant: "warning",
         },

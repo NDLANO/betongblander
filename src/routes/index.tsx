@@ -327,7 +327,9 @@ function MixTrainer() {
                         ) : (
                           <ErrorWarningFill aria-hidden />
                         )}
-                        <MathText math={t.math}>{`${feedback.title} (v/c ${fmt(vc)})`}</MathText>
+                        <span>
+                          <MathText math={t.math}>{`${feedback.title} (v/c ${fmt(vc)})`}</MathText>
+                        </span>
                       </div>
                       <p>
                         <MathText math={t.math}>{feedback.text}</MathText>
