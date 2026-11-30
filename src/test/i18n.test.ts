@@ -24,6 +24,23 @@ describe("språkvalg via nettadresse", () => {
     expect(getCopy("nn").notFound.home).toBe("Gå til framsida");
   });
 
+  it("har nøyaktig dei same undernøklane på begge målformer", () => {
+    const keys = (value: unknown, prefix = ""): string[] =>
+      value && typeof value === "object" && !Array.isArray(value)
+        ? Object.entries(value).flatMap(([key, nested]) => keys(nested, `${prefix}${key}.`))
+        : [prefix];
+    expect(keys(COPY.nn).sort()).toEqual(keys(COPY.nb).sort());
+  });
+
+  it("brukar den nyanserte nynorskteksten i innledninga", () => {
+    const nn = getCopy("nn");
+    expect(nn.header.lead).toContain("Du kan anten fylle på med ei heil bøtte vatn (10 liter)");
+    expect(nn.header.lead).toContain("Ein sementsekk inneheld 20 kg sement");
+    expect(nn.header.lead).toContain("blir lagd til automatisk av programmet");
+    expect(nn.header.lead).not.toContain("Ei sementsekk");
+    expect(nn.result.emptyTubText).toBe("Tomt kar – start å fylle!");
+  });
+
   it("nevner bøttemengde, litermål og sekkvekt i innledninga på begge målformer", () => {
     for (const locale of ["nb", "nn"] as const) {
       const lead = getCopy(locale).header.lead;

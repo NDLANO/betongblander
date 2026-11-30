@@ -32,3 +32,4 @@
 - [x] Flytt fokus til «1. Fyll blandekaret» når brukeren velger «Prøv igjen» etter fullført oppgave
 - [x] Flytt fokus til «1. Fyll blandekaret» også når brukeren velger «Tøm karet»
 - [x] Les opptellingen før «Prøv igjen» uten å endre knappens visuelle plassering
+- [x] Kontroller nynorsken og sett inn introteksten brukaren sjølv gav
