@@ -6,7 +6,6 @@ import {
   BUCKET_L,
   MEASURE_L,
   SACK_KG,
-  RECIPE_PER_M3,
   aggregateKg,
   aggregateVolume,
   cementVolume,
@@ -179,14 +178,6 @@ function MixTrainer() {
                 {Math.round(aggregateKg(cement))} kilogram, fordelt på {sandKg(cement)} kilogram
                 sand og {stoneKg(cement)} kilogram stein, tilsettes når du blander.
               </div>
-
-              <Text className="start-hint">
-                Grunnoppskrift for 1 m³ betong: {RECIPE_PER_M3.sandKg} kg sand,{" "}
-                {RECIPE_PER_M3.stoneKg} kg stein, {RECIPE_PER_M3.cementKg} kg sement og{" "}
-                {RECIPE_PER_M3.waterL} liter vann (v/c = 0,5). Sand og stein skaleres etter
-                sementmengden: én sekk på 20 kg gir 45 kg sand og 45 kg stein. Vannmengden du
-                velger, endrer v/c-tallet, ikke mengden tilslag.
-              </Text>
 
               <div className="vc">
                 {phase === "done" && cement > 0 && (
