@@ -69,6 +69,9 @@ describe("sekk eller sekker", () => {
     expect(sackWord(1)).toBe("sekk");
     expect(sackWord(2)).toBe("sekker");
     expect(sackWord(0)).toBe("sekker");
+    expect(sackWord(1, "nn")).toBe("sekk");
+    expect(sackWord(2, "nn")).toBe("sekkar");
+    expect(sackWord(0, "nn")).toBe("sekkar");
   });
 });
 
@@ -77,5 +80,8 @@ describe("riktig eller riktige på rad", () => {
     expect(streakWord(1)).toBe("riktig");
     expect(streakWord(2)).toBe("riktige");
     expect(streakWord(0)).toBe("riktige");
+    expect(streakWord(1, "nn")).toBe("rett");
+    expect(streakWord(2, "nn")).toBe("rette");
+    expect(streakWord(0, "nn")).toBe("rette");
   });
 });

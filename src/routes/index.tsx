@@ -16,52 +16,34 @@ import {
   vcRatio,
   type MixResult,
 } from "@/lib/mix";
+import { getCopy, resolveLocale } from "@/lib/i18n";
 import { useIngredientAnnouncement } from "@/lib/use-ingredient-announcement";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Blandeøving – treff v/c-tallet" },
-      {
-        name: "description",
-        content:
-          "Bland vann og sement i blandekaret og prøv å treffe et v/c-tall mellom 0,4 og 0,7.",
-      },
-      { property: "og:title", content: "Blandeøving – treff v/c-tallet" },
-      {
-        property: "og:description",
-        content: "Bland vann og sement og se om betongen blir tørr, ok eller rennende.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: ({ match }) => {
+    const t = getCopy(resolveLocale(match.search.lang)).indexMeta;
+    return {
+      meta: [
+        { title: t.title },
+        { name: "description", content: t.description },
+        { property: "og:title", content: t.title },
+        { property: "og:description", content: t.ogDescription },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
+      ],
+    };
+  },
   component: MixTrainer,
 });
 
 type Phase = "fill" | "mixing" | "done";
 const fmt = (n: number) => n.toFixed(2).replace(".", ",");
 
-const FEEDBACK: Record<MixResult, { title: string; text: string; variant: "success" | "warning" }> =
-  {
-    dry: {
-      title: "Ikke optimal blanding",
-      text: "For lite vann: ikke all sementen blir utnyttet, fordi den ikke har nok vann å reagere med.",
-      variant: "warning",
-    },
-    ok: {
-      title: "Ok blanding",
-      text: "Godt jobba! v/c-tallet ligger mellom 0,4 og 0,7.",
-      variant: "success",
-    },
-    wet: {
-      title: "Ikke optimalt",
-      text: "Redusert betongkvalitet, men betongen blir lettere å jobbe med fordi den blir mer flytende.",
-      variant: "warning",
-    },
-  };
-
 function MixTrainer() {
+  const { lang } = Route.useSearch();
+  const locale = resolveLocale(lang);
+  const t = getCopy(locale);
+
   const [water, setWater] = useState(0);
   const [cement, setCement] = useState(0);
   const [phase, setPhase] = useState<Phase>("fill");
@@ -78,7 +60,8 @@ function MixTrainer() {
   const vc = vcRatio(water, cement);
   const result = classify(vc);
   const aggregate = aggregateVolume(cement);
-  const ingredientAnnouncement = useIngredientAnnouncement(water, cement);
+  const ingredientAnnouncement = useIngredientAnnouncement(water, cement, locale);
+  const feedback = t.result.feedback[result];
 
   useEffect(() => {
     if (phase !== "mixing") return;
@@ -112,61 +95,60 @@ function MixTrainer() {
           <div className="header">
             <div>
               <Heading asChild textStyle="heading.large">
-                <h1 className="title">Blandeøving: Treff v/c-tallet</h1>
+                <h1 className="title">{t.header.title}</h1>
               </Heading>
-              <Text className="lead">
-                Fyll på med vann og sement i blandekaret og prøv å lage rett blanding! Det er
-                allerede tilsatt litt vann.
-              </Text>
+              <Text className="lead">{t.header.lead}</Text>
               <div className="formula">
                 <span>v/c =</span>
-                <span className="formula__water">vann (kg)</span>
+                <span className="formula__water">{t.header.formulaWater}</span>
                 <span>/</span>
-                <span>sement (kg)</span>
+                <span>{t.header.formulaCement}</span>
               </div>
             </div>
           </div>
 
           <div className="layout">
             <section className="panel">
-              <h2>1. Fyll blandekaret</h2>
+              <h2>{t.fill.heading}</h2>
               {phase === "fill" && water === startWater && cement === 0 && (
                 <Text className="start-hint">
-                  Karet inneholder <strong>{startWater} liter vann</strong> fra før.
+                  {t.fill.startHintBefore}
+                  <strong>{t.fill.startHintAmount(startWater)}</strong>
+                  {t.fill.startHintAfter}
                 </Text>
               )}
               <div className="tools">
                 <button className="tool" disabled={locked} onClick={() => add(BUCKET_L, 0)}>
                   <BucketArt />
-                  <strong>Bøtte med vann</strong>
-                  <small>+10 liter</small>
+                  <strong>{t.fill.bucketLabel}</strong>
+                  <small>{t.fill.bucketDelta}</small>
                 </button>
                 <button className="tool" disabled={locked} onClick={() => add(MEASURE_L, 0)}>
                   <MeasureArt />
-                  <strong>Litermål med vann</strong>
-                  <small>+1 liter</small>
+                  <strong>{t.fill.measureLabel}</strong>
+                  <small>{t.fill.measureDelta}</small>
                 </button>
                 <button className="tool" disabled={locked} onClick={() => add(0, SACK_KG)}>
                   <SackArt />
-                  <strong>Sekk med sement</strong>
-                  <small>+20 kg</small>
+                  <strong>{t.fill.sackLabel}</strong>
+                  <small>{t.fill.sackDelta}</small>
                 </button>
               </div>
 
-              <ul className="tally" aria-label="Ingredienser">
+              <ul className="tally" aria-label={t.fill.ingredientsAriaLabel}>
                 <li className="tally__item tally__item--water">
-                  <span>Vann</span>
+                  <span>{t.fill.waterLabel}</span>
                   <b>{water} L</b> <small>= {water} kg</small>
                 </li>
                 <li className="tally__item">
-                  <span>Sement</span>
+                  <span>{t.fill.cementLabel}</span>
                   <b>{cement} kg</b>{" "}
                   <small>
-                    {cement / SACK_KG} {sackWord(cement / SACK_KG)}
+                    {cement / SACK_KG} {sackWord(cement / SACK_KG, locale)}
                   </small>
                 </li>
                 <li className="tally__item tally__item--aggregate">
-                  <span>Tilslag (stein og sand)</span>
+                  <span>{t.fill.aggregateLabel}</span>
                   <b>{Math.round(aggregateKg(cement))} kg</b>
                 </li>
               </ul>
@@ -199,16 +181,16 @@ function MixTrainer() {
                   disabled={locked || water === 0 || cement === 0}
                   onClick={() => setPhase("mixing")}
                 >
-                  <PlayFill /> Bland!
+                  <PlayFill /> {t.fill.mixButton}
                 </Button>
                 <Button variant="secondary" onClick={reset}>
-                  <ResetLeft /> {phase === "done" ? "Prøv igjen" : "Tøm karet"}
+                  <ResetLeft /> {phase === "done" ? t.fill.retryButton : t.fill.emptyTubButton}
                 </Button>
               </div>
             </section>
 
             <section className="panel">
-              <h2>2. Se resultatet</h2>
+              <h2>{t.result.heading}</h2>
               <div className="stage">
                 <Tub
                   water={water}
@@ -217,12 +199,14 @@ function MixTrainer() {
                   phase={phase}
                   result={result}
                   dropKey={drops}
+                  ariaLabel={t.result.tubAriaLabel}
+                  emptyTubText={t.result.emptyTubText}
                 />
               </div>
               <div role="status" aria-live="polite" aria-atomic="true">
-                {phase === "mixing" && <Text className="feedback">Blander …</Text>}
+                {phase === "mixing" && <Text className="feedback">{t.result.mixingStatus}</Text>}
                 {phase === "done" && (
-                  <MessageBox variant={FEEDBACK[result].variant} className="feedback pop">
+                  <MessageBox variant={feedback.variant} className="feedback pop">
                     <div>
                       <div className="feedback__title">
                         {result === "ok" ? (
@@ -230,15 +214,15 @@ function MixTrainer() {
                         ) : (
                           <ErrorWarningFill aria-hidden />
                         )}
-                        {FEEDBACK[result].title} (v/c {fmt(vc)})
+                        {feedback.title} (v/c {fmt(vc)})
                       </div>
-                      <p>{FEEDBACK[result].text}</p>
+                      <p>{feedback.text}</p>
                     </div>
                   </MessageBox>
                 )}
               </div>
               <span className="streak" role="status">
-                <StarFill aria-hidden /> Du har blandet {streak} {streakWord(streak)} på rad
+                <StarFill aria-hidden /> {t.result.streak(streak, streakWord(streak, locale))}
               </span>
             </section>
           </div>
@@ -272,6 +256,8 @@ function Tub({
   phase,
   result,
   dropKey,
+  ariaLabel,
+  emptyTubText,
 }: {
   water: number;
   cement: number;
@@ -279,6 +265,8 @@ function Tub({
   phase: Phase;
   result: MixResult;
   dropKey: number;
+  ariaLabel: string;
+  emptyTubText: string;
 }) {
   // fill height from total volume (cement ~0.32 L/kg).
   // Kubisk skala gjør små mengder tydelige; kartegningen er ikke en måling av ferdig betongvolum.
@@ -293,7 +281,7 @@ function Tub({
   const layerTop = totalTop + (phase === "done" && result === "dry" ? 15 : 0);
 
   return (
-    <svg className="tub" viewBox="0 0 400 300" role="img" aria-label="Blandekar">
+    <svg className="tub" viewBox="0 0 400 300" role="img" aria-label={ariaLabel}>
       <defs>
         <clipPath id="tub-inside">
           <path d="M70 130 L330 130 L305 250 L95 250 Z" />
@@ -426,7 +414,7 @@ function Tub({
       )}
       {phase === "fill" && vol === 0 && (
         <text x="200" y="205" textAnchor="middle" fill={C.dark} fontSize="16">
-          Tomt kar – start å fylle!
+          {emptyTubText}
         </text>
       )}
     </svg>

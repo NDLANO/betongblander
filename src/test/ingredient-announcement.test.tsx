@@ -14,6 +14,9 @@ describe("opplesing av ingredienssummer", () => {
     expect(formatIngredientAnnouncement(40, 40)).toBe(
       "Vann: 40 liter, tilsvarer 40 kilogram. Sement: 2 sekker, tilsvarer 40 kilogram. Tilslag, stein og sand: 180 kilogram.",
     );
+    expect(formatIngredientAnnouncement(40, 40, "nn")).toBe(
+      "Vatn: 40 liter, tilsvarar 40 kilogram. Sement: 2 sekkar, tilsvarar 40 kilogram. Tilslag, stein og sand: 180 kilogram.",
+    );
   });
 
   it("oppdaterer annonseringen etter ett sementpåfyll uten at fokus flyttes", () => {

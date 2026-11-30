@@ -39,12 +39,14 @@ export function aggregateKg(cementKg: number): number {
 }
 
 /** «sekk» eller «sekker» – flertall når det er meir enn éi sekk. */
-export function sackWord(sacks: number): string {
-  return sacks === 1 ? "sekk" : "sekker";
+export function sackWord(sacks: number, locale: "nb" | "nn" = "nb"): string {
+  if (sacks === 1) return "sekk";
+  return locale === "nn" ? "sekkar" : "sekker";
 }
 
 /** «riktig» ved éin rett på rad, «riktige» ved 0 eller fleire. */
-export function streakWord(streak: number): string {
+export function streakWord(streak: number, locale: "nb" | "nn" = "nb"): string {
+  if (locale === "nn") return streak === 1 ? "rett" : "rette";
   return streak === 1 ? "riktig" : "riktige";
 }
 

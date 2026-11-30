@@ -1,0 +1,240 @@
+import type { MixResult } from "@/lib/mix";
+
+export type Locale = "nb" | "nn";
+
+export function resolveLocale(raw: unknown): Locale {
+  if (typeof raw !== "string") return "nb";
+  const normalized = raw.trim().toLowerCase();
+  if (normalized === "nn" || normalized.startsWith("nn-")) return "nn";
+  return "nb";
+}
+
+export function localeFromUrl(url: string): Locale {
+  try {
+    return resolveLocale(new URL(url).searchParams.get("lang"));
+  } catch {
+    return "nb";
+  }
+}
+
+export function homeHref(locale: Locale): string {
+  return locale === "nn" ? "/?lang=nn" : "/";
+}
+
+export interface AppCopy {
+  rootMeta: {
+    title: string;
+    description: string;
+  };
+  indexMeta: {
+    title: string;
+    description: string;
+    ogDescription: string;
+  };
+  header: {
+    title: string;
+    lead: string;
+    formulaWater: string;
+    formulaCement: string;
+  };
+  fill: {
+    heading: string;
+    startHintBefore: string;
+    startHintAmount: (liters: number) => string;
+    startHintAfter: string;
+    bucketLabel: string;
+    bucketDelta: string;
+    measureLabel: string;
+    measureDelta: string;
+    sackLabel: string;
+    sackDelta: string;
+    ingredientsAriaLabel: string;
+    waterLabel: string;
+    cementLabel: string;
+    aggregateLabel: string;
+    mixButton: string;
+    retryButton: string;
+    emptyTubButton: string;
+  };
+  result: {
+    heading: string;
+    tubAriaLabel: string;
+    emptyTubText: string;
+    mixingStatus: string;
+    feedback: Record<MixResult, { title: string; text: string; variant: "success" | "warning" }>;
+    streak: (count: number, word: string) => string;
+  };
+  announcement: (
+    water: number,
+    sacks: number,
+    sackLabel: string,
+    cement: number,
+    aggregate: number,
+  ) => string;
+  notFound: {
+    heading: string;
+    description: string;
+    home: string;
+  };
+  error: {
+    title: string;
+    description: string;
+    retry: string;
+    home: string;
+  };
+}
+
+export const COPY: Record<Locale, AppCopy> = {
+  nb: {
+    rootMeta: {
+      title: "Blandeøving",
+      description: "Øv på v/c-tall",
+    },
+    indexMeta: {
+      title: "Blandeøving – treff v/c-tallet",
+      description:
+        "Bland vann og sement i blandekaret og prøv å treffe et v/c-tall mellom 0,4 og 0,7.",
+      ogDescription: "Bland vann og sement og se om betongen blir tørr, ok eller rennende.",
+    },
+    header: {
+      title: "Blandeøving: Treff v/c-tallet",
+      lead: "Fyll på med vann og sement i blandekaret og prøv å lage rett blanding! Det er allerede tilsatt litt vann.",
+      formulaWater: "vann (kg)",
+      formulaCement: "sement (kg)",
+    },
+    fill: {
+      heading: "1. Fyll blandekaret",
+      startHintBefore: "Karet inneholder ",
+      startHintAmount: (liters) => `${liters} liter vann`,
+      startHintAfter: " fra før.",
+      bucketLabel: "Bøtte med vann",
+      bucketDelta: "+10 liter",
+      measureLabel: "Litermål med vann",
+      measureDelta: "+1 liter",
+      sackLabel: "Sekk med sement",
+      sackDelta: "+20 kg",
+      ingredientsAriaLabel: "Ingredienser",
+      waterLabel: "Vann",
+      cementLabel: "Sement",
+      aggregateLabel: "Tilslag (stein og sand)",
+      mixButton: "Bland!",
+      retryButton: "Prøv igjen",
+      emptyTubButton: "Tøm karet",
+    },
+    result: {
+      heading: "2. Se resultatet",
+      tubAriaLabel: "Blandekar",
+      emptyTubText: "Tomt kar – start å fylle!",
+      mixingStatus: "Blander …",
+      feedback: {
+        dry: {
+          title: "Ikke optimal blanding",
+          text: "For lite vann: ikke all sementen blir utnyttet, fordi den ikke har nok vann å reagere med.",
+          variant: "warning",
+        },
+        ok: {
+          title: "Ok blanding",
+          text: "Godt jobba! v/c-tallet ligger mellom 0,4 og 0,7.",
+          variant: "success",
+        },
+        wet: {
+          title: "Ikke optimalt",
+          text: "Redusert betongkvalitet, men betongen blir lettere å jobbe med fordi den blir mer flytende.",
+          variant: "warning",
+        },
+      },
+      streak: (count, word) => `Du har blandet ${count} ${word} på rad`,
+    },
+    announcement: (water, sacks, sackLabel, cement, aggregate) =>
+      `Vann: ${water} liter, tilsvarer ${water} kilogram. Sement: ${sacks} ${sackLabel}, tilsvarer ${cement} kilogram. Tilslag, stein og sand: ${aggregate} kilogram.`,
+    notFound: {
+      heading: "Siden ble ikke funnet",
+      description: "Siden du leter etter finnes ikke eller har blitt flyttet.",
+      home: "Gå til forsiden",
+    },
+    error: {
+      title: "Siden kunne ikke lastes",
+      description: "Noe gikk galt hos oss. Du kan prøve på nytt eller gå til forsiden.",
+      retry: "Prøv igjen",
+      home: "Gå til forsiden",
+    },
+  },
+  nn: {
+    rootMeta: {
+      title: "Blandeøving",
+      description: "Øv på v/c-tal",
+    },
+    indexMeta: {
+      title: "Blandeøving – treff v/c-talet",
+      description:
+        "Bland vatn og sement i blandekaret og prøv å treffe eit v/c-tal mellom 0,4 og 0,7.",
+      ogDescription: "Bland vatn og sement og sjå om betongen blir tørr, ok eller rennande.",
+    },
+    header: {
+      title: "Blandeøving: Treff v/c-talet",
+      lead: "Fyll på med vatn og sement i blandekaret og prøv å lage rett blanding! Det er allereie tilsett litt vatn.",
+      formulaWater: "vatn (kg)",
+      formulaCement: "sement (kg)",
+    },
+    fill: {
+      heading: "1. Fyll blandekaret",
+      startHintBefore: "Karet inneheld ",
+      startHintAmount: (liters) => `${liters} liter vatn`,
+      startHintAfter: " frå før.",
+      bucketLabel: "Bøtte med vatn",
+      bucketDelta: "+10 liter",
+      measureLabel: "Litermål med vatn",
+      measureDelta: "+1 liter",
+      sackLabel: "Sekk med sement",
+      sackDelta: "+20 kg",
+      ingredientsAriaLabel: "Ingrediensar",
+      waterLabel: "Vatn",
+      cementLabel: "Sement",
+      aggregateLabel: "Tilslag (stein og sand)",
+      mixButton: "Bland!",
+      retryButton: "Prøv igjen",
+      emptyTubButton: "Tøm karet",
+    },
+    result: {
+      heading: "2. Sjå resultatet",
+      tubAriaLabel: "Blandekar",
+      emptyTubText: "Tomt kar – start å fylle!",
+      mixingStatus: "Blandar …",
+      feedback: {
+        dry: {
+          title: "Ikkje optimal blanding",
+          text: "For lite vatn: ikkje all sementen blir utnytta, fordi han ikkje har nok vatn å reagere med.",
+          variant: "warning",
+        },
+        ok: {
+          title: "Ok blanding",
+          text: "Godt jobba! v/c-talet ligg mellom 0,4 og 0,7.",
+          variant: "success",
+        },
+        wet: {
+          title: "Ikkje optimalt",
+          text: "Redusert betongkvalitet, men betongen blir lettare å jobbe med fordi han blir meir flytande.",
+          variant: "warning",
+        },
+      },
+      streak: (count, word) => `Du har blanda ${count} ${word} på rad`,
+    },
+    announcement: (water, sacks, sackLabel, cement, aggregate) =>
+      `Vatn: ${water} liter, tilsvarar ${water} kilogram. Sement: ${sacks} ${sackLabel}, tilsvarar ${cement} kilogram. Tilslag, stein og sand: ${aggregate} kilogram.`,
+    notFound: {
+      heading: "Sida blei ikkje funnen",
+      description: "Sida du leitar etter finst ikkje eller har blitt flytta.",
+      home: "Gå til framsida",
+    },
+    error: {
+      title: "Sida kunne ikkje lastast",
+      description: "Noko gjekk gale hos oss. Du kan prøve på nytt eller gå til framsida.",
+      retry: "Prøv igjen",
+      home: "Gå til framsida",
+    },
+  },
+};
+
+export function getCopy(locale: Locale): AppCopy {
+  return COPY[locale];
+}

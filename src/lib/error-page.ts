@@ -1,9 +1,13 @@
-export function renderErrorPage(): string {
+import { getCopy, homeHref, type Locale } from "./i18n";
+
+export function renderErrorPage(locale: Locale = "nb"): string {
+  const t = getCopy(locale).error;
+  const home = homeHref(locale);
   return `<!doctype html>
-<html lang="no">
+<html lang="${locale}">
   <head>
     <meta charset="utf-8" />
-    <title>Siden kunne ikke lastes</title>
+    <title>${t.title}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>
       body { font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #fafafa; color: #111; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
@@ -18,11 +22,11 @@ export function renderErrorPage(): string {
   </head>
   <body>
     <main class="card">
-      <h1>Siden kunne ikke lastes</h1>
-      <p>Noe gikk galt hos oss. Du kan prøve på nytt eller gå til forsiden.</p>
+      <h1>${t.title}</h1>
+      <p>${t.description}</p>
       <div class="actions">
-        <button class="primary" onclick="location.reload()">Prøv igjen</button>
-        <a class="secondary" href="/">Gå til forsiden</a>
+        <button class="primary" onclick="location.reload()">${t.retry}</button>
+        <a class="secondary" href="${home}">${t.home}</a>
       </div>
     </main>
   </body>

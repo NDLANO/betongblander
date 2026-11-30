@@ -1,0 +1,34 @@
+import { describe, expect, it } from "vitest";
+import { renderErrorPage } from "@/lib/error-page";
+import { COPY, getCopy, localeFromUrl, resolveLocale } from "@/lib/i18n";
+
+describe("språkvalg via nettadresse", () => {
+  it("velger nynorsk for nn og nn-NO uavhengig av store/små bokstaver", () => {
+    expect(resolveLocale("nn")).toBe("nn");
+    expect(resolveLocale("NN")).toBe("nn");
+    expect(resolveLocale("nn-NO")).toBe("nn");
+    expect(localeFromUrl("https://example.org/?lang=nn")).toBe("nn");
+  });
+
+  it("faller tilbake til bokmål når lang mangler eller er ukjent", () => {
+    expect(resolveLocale(undefined)).toBe("nb");
+    expect(resolveLocale("nb")).toBe("nb");
+    expect(resolveLocale("en")).toBe("nb");
+    expect(localeFromUrl("https://example.org/")).toBe("nb");
+  });
+
+  it("har alle tekstgrupper på både bokmål og nynorsk", () => {
+    expect(Object.keys(COPY.nn)).toEqual(Object.keys(COPY.nb));
+    expect(getCopy("nb").header.title).toBe("Blandeøving: Treff v/c-tallet");
+    expect(getCopy("nn").header.title).toBe("Blandeøving: Treff v/c-talet");
+    expect(getCopy("nn").result.feedback.dry.title).toBe("Ikkje optimal blanding");
+    expect(getCopy("nn").notFound.home).toBe("Gå til framsida");
+  });
+
+  it("gjenger server-feilsiden på nynorsk med lang=nn og hjemlenke med ?lang=nn", () => {
+    const html = renderErrorPage("nn");
+    expect(html).toContain('<html lang="nn">');
+    expect(html).toContain("Sida kunne ikkje lastast");
+    expect(html).toContain('href="/?lang=nn"');
+  });
+});
