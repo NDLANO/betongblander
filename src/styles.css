@@ -54,7 +54,7 @@
 
 .app {
   min-height: 100dvh;
-  padding-block: clamp(1.5rem, 4vw, 3.5rem) 4rem;
+  padding-block: 1.5rem 2.5rem;
 }
 .not-found-home {
   display: inline-flex;

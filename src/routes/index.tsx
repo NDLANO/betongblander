@@ -90,7 +90,7 @@ function MixTrainer() {
 
   return (
     <div className="app">
-      <PageContainer>
+      <PageContainer padding="none">
         <main>
           <div className="header">
             <div>
