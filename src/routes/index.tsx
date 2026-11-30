@@ -231,6 +231,7 @@ function MixTrainer() {
                 </button>
               </div>
 
+              <h2 className="panel__subheading">{t.fill.tallyHeading}</h2>
               <ul className="tally" aria-label={t.fill.ingredientsAriaLabel}>
                 <li className="tally__item tally__item--water">
                   <span>{t.fill.waterLabel}</span>

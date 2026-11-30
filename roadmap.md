@@ -24,3 +24,4 @@
 - [x] La skjermlesere lese «kg» som «kilo» uten å endre synlig tekst
 - [x] Stav ut tallverdiane i skjermlesartekstane til påfyllingsboksene som «ti», «en» og «tjue»
 - [x] Behold fokus på valgt boks ved påfyll, annonser påfylt og gjeldende mengde, og ta med mengden når brukeren flytter mellom boksene
+- [x] Legg til overskrifta «2. Hva er i karet nå?» over oversiktsboksene og nummerer resultatet som 3

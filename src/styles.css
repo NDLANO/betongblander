@@ -120,6 +120,9 @@
   font-size: 1.25rem;
   font-weight: 700;
 }
+.panel h2.panel__subheading {
+  margin-top: 1.75rem;
+}
 
 .tools {
   display: grid;

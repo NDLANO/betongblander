@@ -69,6 +69,17 @@ describe("språkvalg via nettadresse", () => {
     }
   });
 
+  it("nummerer overskriftene 1–3 og har ei overskrift over oversiktsboksene på begge målformer", () => {
+    const nb = getCopy("nb");
+    const nn = getCopy("nn");
+    expect(nb.fill.heading).toBe("1. Fyll blandekaret");
+    expect(nb.fill.tallyHeading).toBe("2. Hva er i karet nå?");
+    expect(nb.result.heading).toBe("3. Se resultatet");
+    expect(nn.fill.heading).toBe("1. Fyll blandekaret");
+    expect(nn.fill.tallyHeading).toBe("2. Kva er i karet no?");
+    expect(nn.result.heading).toBe("3. Sjå resultatet");
+  });
+
   it("gjenger server-feilsiden på nynorsk med lang=nn og hjemlenke med ?lang=nn", () => {
     const html = renderErrorPage("nn");
     expect(html).toContain('<html lang="nn">');

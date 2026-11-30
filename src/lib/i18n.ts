@@ -45,6 +45,7 @@ export interface AppCopy {
   };
   fill: {
     heading: string;
+    tallyHeading: string;
     startHintBefore: string;
     startHintAmount: (liters: number) => string;
     startHintAfter: string;
@@ -121,6 +122,7 @@ export const COPY: Record<Locale, AppCopy> = {
     },
     fill: {
       heading: "1. Fyll blandekaret",
+      tallyHeading: "2. Hva er i karet nå?",
       startHintBefore: "Karet inneholder ",
       startHintAmount: (liters) => `${liters} liter vann`,
       startHintAfter: " fra før.",
@@ -145,7 +147,7 @@ export const COPY: Record<Locale, AppCopy> = {
       emptyTubButton: "Tøm karet",
     },
     result: {
-      heading: "2. Se resultatet",
+      heading: "3. Se resultatet",
       tubAriaLabel: "Blandekar",
       emptyTubText: "Tomt kar – start å fylle!",
       mixingStatus: "Blander …",
@@ -216,6 +218,7 @@ export const COPY: Record<Locale, AppCopy> = {
     },
     fill: {
       heading: "1. Fyll blandekaret",
+      tallyHeading: "2. Kva er i karet no?",
       startHintBefore: "Karet inneheld ",
       startHintAmount: (liters) => `${liters} liter vatn`,
       startHintAfter: " frå før.",
@@ -240,7 +243,7 @@ export const COPY: Record<Locale, AppCopy> = {
       emptyTubButton: "Tøm karet",
     },
     result: {
-      heading: "2. Sjå resultatet",
+      heading: "3. Sjå resultatet",
       tubAriaLabel: "Blandekar",
       emptyTubText: "Tomt kar – start å fylle!",
       mixingStatus: "Blandar …",
