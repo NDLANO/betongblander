@@ -36,12 +36,12 @@ describe("språkvalg via nettadresse", () => {
   it("gir skjermlesartekst til dei tre påfyllingsknappane på begge målformer", () => {
     const nb = getCopy("nb").fill;
     const nn = getCopy("nn").fill;
-    expect(nb.bucketAria).toBe("Bøtte med vann. Fyll på i blandekaret med 10 liter");
-    expect(nb.measureAria).toBe("Litermål med vann. Fyll på i blandekaret med 1 liter");
-    expect(nb.sackAria).toBe("Sekk med sement. Fyll på i blandekaret med 20 kilo sement");
-    expect(nn.bucketAria).toBe("Bøtte med vatn. Fyll på i blandekaret med 10 liter");
-    expect(nn.measureAria).toBe("Litermål med vatn. Fyll på i blandekaret med 1 liter");
-    expect(nn.sackAria).toBe("Sekk med sement. Fyll på i blandekaret med 20 kilo sement");
+    expect(nb.bucketAria).toBe("Bøtte med vann. Fyll på i blandekaret med ti liter");
+    expect(nb.measureAria).toBe("Litermål med vann. Fyll på i blandekaret med en liter");
+    expect(nb.sackAria).toBe("Sekk med sement. Fyll på i blandekaret med tjue kilo sement");
+    expect(nn.bucketAria).toBe("Bøtte med vatn. Fyll på i blandekaret med ti liter");
+    expect(nn.measureAria).toBe("Litermål med vatn. Fyll på i blandekaret med éin liter");
+    expect(nn.sackAria).toBe("Sekk med sement. Fyll på i blandekaret med tjue kilo sement");
     expect(nb.bucketLabel).toBe("Bøtte med vann");
     expect(nn.bucketLabel).toBe("Bøtte med vatn");
     expect(nb.bucketAria).not.toBe(nb.bucketLabel);
@@ -51,10 +51,22 @@ describe("språkvalg via nettadresse", () => {
     for (const locale of ["nb", "nn"] as const) {
       const copy = getCopy(locale);
       expect(copy.math.kilogram).toBe("kilo");
-      expect(copy.fill.sackAria).toContain("20 kilo sement");
+      expect(copy.fill.sackAria).toContain("tjue kilo sement");
       expect(copy.fill.sackAria).not.toContain("kg");
     }
     expect(getCopy("nb").header.formulaWater).toContain("kg");
+  });
+
+  it("staver tallverdiane i skjermlesartekstane til boksene ut i bokstavar", () => {
+    for (const locale of ["nb", "nn"] as const) {
+      const fill = getCopy(locale).fill;
+      for (const aria of [fill.bucketAria, fill.measureAria, fill.sackAria]) {
+        expect(aria).not.toMatch(/\d/);
+      }
+      expect(fill.bucketAria).toContain("ti liter");
+      expect(fill.measureAria).toMatch(/(en|éin) liter/);
+      expect(fill.sackAria).toContain("tjue kilo");
+    }
   });
 
   it("gjenger server-feilsiden på nynorsk med lang=nn og hjemlenke med ?lang=nn", () => {
