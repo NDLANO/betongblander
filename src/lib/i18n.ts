@@ -98,7 +98,7 @@ export const COPY: Record<Locale, AppCopy> = {
     },
     header: {
       title: "Blandeøving: Treff v/c-tallet",
-      lead: "Fyll på med vann og sement i blandekaret og prøv å lage rett blanding! Det er allerede tilsatt litt vann.",
+      lead: "Fyll på med vann og sement i blandekaret og prøv å lage rett blanding! Du kan enten fylle på med ei hel bøtte vann (10 liter) eller med et litermål med vann. En sementsekk inneholder 20 kg sement. Det er allerede tilsatt litt vann.",
       formulaWater: "vann (kg)",
       formulaCement: "sement (kg)",
     },
@@ -172,7 +172,7 @@ export const COPY: Record<Locale, AppCopy> = {
     },
     header: {
       title: "Blandeøving: Treff v/c-talet",
-      lead: "Fyll på med vatn og sement i blandekaret og prøv å lage rett blanding! Det er allereie tilsett litt vatn.",
+      lead: "Fyll på med vatn og sement i blandekaret og prøv å lage rett blanding! Du kan anten fylla på med ei heil bøtte vatn (10 liter) eller med eit litermål med vatn. Ei sementsekk inneheld 20 kg sement. Det er allereie tilsett litt vatn.",
       formulaWater: "vatn (kg)",
       formulaCement: "sement (kg)",
     },

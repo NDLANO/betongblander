@@ -25,6 +25,14 @@ describe("språkvalg via nettadresse", () => {
     expect(getCopy("nn").notFound.home).toBe("Gå til framsida");
   });
 
+  it("nevner bøttemengde, litermål og sekkvekt i innledninga på begge målformer", () => {
+    for (const locale of ["nb", "nn"] as const) {
+      const lead = getCopy(locale).header.lead;
+      expect(lead).toContain("(10 liter)");
+      expect(lead).toContain("20 kg sement");
+    }
+  });
+
   it("gjenger server-feilsiden på nynorsk med lang=nn og hjemlenke med ?lang=nn", () => {
     const html = renderErrorPage("nn");
     expect(html).toContain('<html lang="nn">');

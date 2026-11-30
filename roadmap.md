@@ -18,3 +18,4 @@
 - [x] Annonser antall sementsekker etter påfyll uten at brukeren må navigere til sementfeltet
 - [x] Legg til støtte for både bokmål og nynorsk styrt av ?lang=nn i nettadressen
 - [x] Fjern dobbel toppavstand fra .app og PageContainer
+- [x] Presiser bøtte, litermål og sementsekk i innledningsteksten på bokmål og nynorsk
