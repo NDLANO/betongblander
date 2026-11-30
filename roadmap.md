@@ -31,3 +31,4 @@
 - [x] Få skjermlesere til å lese «v/c-tall» og «v/c-tallet» som «vc-tall» og «vc-tallet»
 - [x] Flytt fokus til «1. Fyll blandekaret» når brukeren velger «Prøv igjen» etter fullført oppgave
 - [x] Flytt fokus til «1. Fyll blandekaret» også når brukeren velger «Tøm karet»
+- [x] Les opptellingen før «Prøv igjen» uten å endre knappens visuelle plassering

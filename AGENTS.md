@@ -18,3 +18,4 @@
 - Keep all user-facing copy in `src/lib/i18n.ts` keyed by `Locale` (`nb` / `nn`), selected via the root `?lang=` search param, so Bokmål and Nynorsk stay complete and in sync.
 - Render mathematical symbols with hidden visible glyphs and localized screen-reader words in the reading order, so pronunciation does not depend on the screen reader's symbol language.
 - Keep fill announcements in a persistent live region before the main content and expire its messages; this preserves automatic feedback without leaving duplicate ingredient text in the reading path after the tally.
+- After completion, expose the streak once to screen readers immediately before the retry button via visually hidden text; hide its visual duplicate from accessibility without moving either visible element.

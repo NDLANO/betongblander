@@ -279,6 +279,11 @@ function MixTrainer() {
                 >
                   <PlayFill /> {t.fill.mixButton}
                 </Button>
+                {phase === "done" && (
+                  <p className="sr-only" role="status">
+                    {t.result.streak(streak, streakWord(streak, locale))}
+                  </p>
+                )}
                 <Button variant="secondary" onClick={reset}>
                   <ResetLeft /> {phase === "done" ? t.fill.retryButton : t.fill.emptyTubButton}
                 </Button>
@@ -326,7 +331,7 @@ function MixTrainer() {
                   </MessageBox>
                 )}
               </div>
-              <span className="streak" role="status">
+              <span className="streak" role="status" aria-hidden={phase === "done"}>
                 <StarFill aria-hidden /> {t.result.streak(streak, streakWord(streak, locale))}
               </span>
             </section>
