@@ -4,6 +4,7 @@ import { SACK_KG, sackWord } from "@/lib/mix";
 
 export type FillTool = "bucket" | "measure" | "sack";
 export const REPEAT_ANNOUNCEMENT_DELAY_MS = 50;
+export const ANNOUNCEMENT_LIFETIME_MS = 10000;
 
 export function formatWaterFillAnnouncement(
   added: number,
@@ -57,11 +58,16 @@ export function useLiveAnnouncement() {
   const [announcement, setAnnouncement] = useState("");
   const lastTextRef = useRef("");
   const timerRef = useRef<number | undefined>(undefined);
+  const expiryTimerRef = useRef<number | undefined>(undefined);
 
   const clearTimer = useCallback(() => {
     if (timerRef.current !== undefined) {
       window.clearTimeout(timerRef.current);
       timerRef.current = undefined;
+    }
+    if (expiryTimerRef.current !== undefined) {
+      window.clearTimeout(expiryTimerRef.current);
+      expiryTimerRef.current = undefined;
     }
   }, []);
 
@@ -70,17 +76,24 @@ export function useLiveAnnouncement() {
   const announce = useCallback(
     (text: string) => {
       clearTimer();
+      const publish = () => {
+        lastTextRef.current = text;
+        setAnnouncement(text);
+        expiryTimerRef.current = window.setTimeout(() => {
+          setAnnouncement("");
+          lastTextRef.current = "";
+          expiryTimerRef.current = undefined;
+        }, ANNOUNCEMENT_LIFETIME_MS);
+      };
       if (text === lastTextRef.current) {
         setAnnouncement("");
         timerRef.current = window.setTimeout(() => {
-          lastTextRef.current = text;
-          setAnnouncement(text);
+          publish();
           timerRef.current = undefined;
         }, REPEAT_ANNOUNCEMENT_DELAY_MS);
         return;
       }
-      lastTextRef.current = text;
-      setAnnouncement(text);
+      publish();
     },
     [clearTimer],
   );

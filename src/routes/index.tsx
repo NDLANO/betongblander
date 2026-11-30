@@ -158,6 +158,15 @@ function MixTrainer() {
 
   return (
     <div className="app">
+      <div
+        className="sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        aria-relevant="additions text"
+      >
+        {fillAnnouncement}
+      </div>
       <PageContainer padding="none">
         <main>
           <div className="header">
@@ -262,29 +271,23 @@ function MixTrainer() {
                 </li>
               </ul>
 
-              <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-                {fillAnnouncement}
-              </div>
-
-              <div className="vc">
-                {phase === "done" && cement > 0 && (
-                  <>
-                    <span>
-                      <MathText math={t.math}>{`v/c = ${water} / ${cement} = `}</MathText>
-                      <strong>{fmt(vc)}</strong>
-                    </span>
-                    <div className="meter" aria-hidden="true">
-                      <div className="meter__pin" style={{ left: `${pin}%` }} />
-                    </div>
-                    <div className="meter__scale">
-                      <span>0</span>
-                      <span>0,4</span>
-                      <span>0,7</span>
-                      <span>1,0</span>
-                    </div>
-                  </>
-                )}
-              </div>
+              {phase === "done" && cement > 0 && (
+                <div className="vc">
+                  <span>
+                    <MathText math={t.math}>{`v/c = ${water} / ${cement} = `}</MathText>
+                    <strong>{fmt(vc)}</strong>
+                  </span>
+                  <div className="meter" aria-hidden="true">
+                    <div className="meter__pin" style={{ left: `${pin}%` }} />
+                  </div>
+                  <div className="meter__scale">
+                    <span>0</span>
+                    <span>0,4</span>
+                    <span>0,7</span>
+                    <span>1,0</span>
+                  </div>
+                </div>
+              )}
 
               <div className="actions">
                 <Button
@@ -328,7 +331,9 @@ function MixTrainer() {
                           <ErrorWarningFill aria-hidden />
                         )}
                         <span>
-                          <MathText math={t.math}>{`${feedback.title} (v/c = ${fmt(vc)})`}</MathText>
+                          <MathText
+                            math={t.math}
+                          >{`${feedback.title} (v/c = ${fmt(vc)})`}</MathText>
                         </span>
                       </div>
                       <p>

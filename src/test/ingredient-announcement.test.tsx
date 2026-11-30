@@ -1,6 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  ANNOUNCEMENT_LIFETIME_MS,
   REPEAT_ANNOUNCEMENT_DELAY_MS,
   formatCementFillAnnouncement,
   formatToolAriaLabel,
@@ -84,5 +85,19 @@ describe("skjermleseropplesing ved påfyll og navigering mellom boksene", () => 
 
     act(() => vi.advanceTimersByTime(REPEAT_ANNOUNCEMENT_DELAY_MS));
     expect(result.current.announcement).toBe(maxMsg);
+  });
+
+  it("tømmer gamle meldinger og lar nye meldinger få sin egen levetid", () => {
+    const { result } = renderHook(() => useLiveAnnouncement());
+    act(() => result.current.announce("first"));
+    act(() => vi.advanceTimersByTime(ANNOUNCEMENT_LIFETIME_MS - 1));
+    expect(result.current.announcement).toBe("first");
+    act(() => result.current.announce("second"));
+    act(() => vi.advanceTimersByTime(1));
+    expect(result.current.announcement).toBe("second");
+    act(() => vi.advanceTimersByTime(ANNOUNCEMENT_LIFETIME_MS - 1));
+    expect(result.current.announcement).toBe("");
+    act(() => result.current.announce("second"));
+    expect(result.current.announcement).toBe("second");
   });
 });
