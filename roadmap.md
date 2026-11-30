@@ -29,3 +29,4 @@
 - [x] Få «L» i vannboksen til å lesast opp som «liter» for skjermlesarar
 - [x] Bruk «og» mellom styrke og holdbarhet i skjermleserforklaringen og behold punktum til slutt på begge målformer
 - [x] Få skjermlesere til å lese «v/c-tall» og «v/c-tallet» som «vc-tall» og «vc-tallet»
+- [x] Flytt fokus til «1. Fyll blandekaret» når brukeren velger «Prøv igjen» etter fullført oppgave

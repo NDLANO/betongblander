@@ -60,6 +60,7 @@ function MixTrainer() {
   const [streak, setStreak] = useState(0);
   const [startWater, setStartWater] = useState(0);
   const lastToolButtonRef = useRef<HTMLButtonElement | null>(null);
+  const fillHeadingRef = useRef<HTMLHeadingElement | null>(null);
 
   useEffect(() => {
     const w = randomStartWater();
@@ -117,6 +118,7 @@ function MixTrainer() {
   };
 
   const reset = () => {
+    const shouldFocusFillHeading = phase === "done";
     const w = randomStartWater();
     lastToolButtonRef.current = null;
     setWater(w);
@@ -125,6 +127,9 @@ function MixTrainer() {
     setPhase("fill");
     setDrops((d) => d + 1);
     announce(formatTubEmptiedAnnouncement(w, locale));
+    if (shouldFocusFillHeading) {
+      fillHeadingRef.current?.focus({ preventScroll: true });
+    }
   };
   const locked = phase !== "fill";
   const pin = Math.min(vc, 1) * 100;
@@ -174,7 +179,9 @@ function MixTrainer() {
 
           <div className="layout">
             <section className="panel">
-              <h2>{t.fill.heading}</h2>
+              <h2 ref={fillHeadingRef} tabIndex={-1}>
+                {t.fill.heading}
+              </h2>
               {phase === "fill" && !hasFilled && (
                 <Text className="start-hint">
                   {t.fill.startHintBefore}
