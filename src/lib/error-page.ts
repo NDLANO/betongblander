@@ -1,9 +1,9 @@
 export function renderErrorPage(): string {
   return `<!doctype html>
-<html lang="en">
+<html lang="no">
   <head>
     <meta charset="utf-8" />
-    <title>This page didn't load</title>
+    <title>Siden kunne ikke lastes</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>
       body { font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #fafafa; color: #111; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
@@ -17,14 +17,14 @@ export function renderErrorPage(): string {
     </style>
   </head>
   <body>
-    <div class="card">
-      <h1>This page didn't load</h1>
-      <p>Something went wrong on our end. You can try refreshing or head back home.</p>
+    <main class="card">
+      <h1>Siden kunne ikke lastes</h1>
+      <p>Noe gikk galt hos oss. Du kan prøve på nytt eller gå til forsiden.</p>
       <div class="actions">
-        <button class="primary" onclick="location.reload()">Try again</button>
-        <a class="secondary" href="/">Go home</a>
+        <button class="primary" onclick="location.reload()">Prøv igjen</button>
+        <a class="secondary" href="/">Gå til forsiden</a>
       </div>
-    </div>
+    </main>
   </body>
 </html>`;
 }

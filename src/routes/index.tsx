@@ -138,18 +138,20 @@ function MixTrainer() {
             {phase === "fill" && water === startWater && cement === 0 && (
               <Text className="start-hint">Karet inneholder <strong>{startWater} liter vann</strong> fra før.</Text>
             )}
-            {phase === "mixing" && <Text className="feedback" role="status">Blander …</Text>}
-            {phase === "done" && (
-              <MessageBox variant={FEEDBACK[result].variant} className="feedback pop" aria-live="polite">
-                <div>
-                  <div className="feedback__title">
-                    {result === "ok" ? <CheckboxCircleFill aria-hidden /> : <ErrorWarningFill aria-hidden />}
-                    {FEEDBACK[result].title} (v/c {fmt(vc)})
+            <div role="status" aria-live="polite" aria-atomic="true">
+              {phase === "mixing" && <Text className="feedback">Blander …</Text>}
+              {phase === "done" && (
+                <MessageBox variant={FEEDBACK[result].variant} className="feedback pop">
+                  <div>
+                    <div className="feedback__title">
+                      {result === "ok" ? <CheckboxCircleFill aria-hidden /> : <ErrorWarningFill aria-hidden />}
+                      {FEEDBACK[result].title} (v/c {fmt(vc)})
+                    </div>
+                    <p>{FEEDBACK[result].text}</p>
                   </div>
-                  <p>{FEEDBACK[result].text}</p>
-                </div>
-              </MessageBox>
-            )}
+                </MessageBox>
+              )}
+            </div>
           </section>
         </div>
         </main>
