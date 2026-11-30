@@ -155,7 +155,7 @@ export const COPY: Record<Locale, AppCopy> = {
       emptyTubText: "Tomt kar – start å fylle!",
       mixingStatus: "Blander …",
       screenReaderExplanation:
-        "Betong med v/c-tall under 0,4 har svært høy styrke, men er krevende å støpe. Betong med v/c-tall over 0,7 har lav styrke, dårlig holdbarhet, men er lett å støpe.",
+        "Betong med v/c-tall under 0,4 har svært høy styrke, men er krevende å støpe. Betong med v/c-tall over 0,7 har lav styrke og dårlig holdbarhet, men er lett å støpe.",
       feedback: {
         dry: {
           title: "Blandingsforholdet du har foreslått er ikke optimalt",
@@ -254,7 +254,7 @@ export const COPY: Record<Locale, AppCopy> = {
       emptyTubText: "Tomt kar – start å fylle!",
       mixingStatus: "Blandar …",
       screenReaderExplanation:
-        "Betong med v/c-tal under 0,4 har svært høg styrke, men er krevjande å støype. Betong med v/c-tal over 0,7 har låg styrke, dårleg haldbarheit, men er lett å støype.",
+        "Betong med v/c-tal under 0,4 har svært høg styrke, men er krevjande å støype. Betong med v/c-tal over 0,7 har låg styrke og dårleg haldbarheit, men er lett å støype.",
       feedback: {
         dry: {
           title: "Blandingsforholdet du har føreslått er ikkje optimalt",
