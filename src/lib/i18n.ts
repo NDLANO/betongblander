@@ -57,6 +57,8 @@ export interface AppCopy {
     sackLabel: string;
     sackDelta: string;
     sackAria: string;
+    waterInTub: (water: number) => string;
+    cementInTub: (cement: number, sacks: number, sackLabel: string) => string;
     ingredientsAriaLabel: string;
     waterLabel: string;
     cementLabel: string;
@@ -73,13 +75,13 @@ export interface AppCopy {
     feedback: Record<MixResult, { title: string; text: string; variant: "success" | "warning" }>;
     streak: (count: number, word: string) => string;
   };
-  announcement: (
-    water: number,
-    sacks: number,
-    sackLabel: string,
-    cement: number,
-    aggregate: number,
-  ) => string;
+  announcement: {
+    waterFilled: (added: number, total: number) => string;
+    waterFull: (total: number) => string;
+    cementFilled: (added: number, total: number, sacks: number, sackLabel: string) => string;
+    cementFull: (total: number, sacks: number, sackLabel: string) => string;
+    tubEmptied: (water: number) => string;
+  };
   notFound: {
     heading: string;
     description: string;
@@ -131,6 +133,9 @@ export const COPY: Record<Locale, AppCopy> = {
       sackLabel: "Sekk med sement",
       sackDelta: "+20 kg",
       sackAria: "Sekk med sement. Fyll på i blandekaret med tjue kilo sement",
+      waterInTub: (water) => `Det er nå ${water} liter vann i blandekaret.`,
+      cementInTub: (cement, sacks, sackLabel) =>
+        `Det er nå ${cement} kilo sement, ${sacks} ${sackLabel}, i blandekaret.`,
       ingredientsAriaLabel: "Ingredienser",
       waterLabel: "Vann",
       cementLabel: "Sement",
@@ -163,8 +168,17 @@ export const COPY: Record<Locale, AppCopy> = {
       },
       streak: (count, word) => `Du har blandet ${count} ${word} på rad`,
     },
-    announcement: (water, sacks, sackLabel, cement, aggregate) =>
-      `Vann: ${water} liter, tilsvarer ${water} kilogram. Sement: ${sacks} ${sackLabel}, tilsvarer ${cement} kilogram. Tilslag, stein og sand: ${aggregate} kilogram.`,
+    announcement: {
+      waterFilled: (added, total) =>
+        `Du har fylt på med ${added} liter vann. Det er nå ${total} liter vann i blandekaret.`,
+      waterFull: (total) =>
+        `Blandekaret har allerede maks mengde vann. Det er nå ${total} liter vann i blandekaret.`,
+      cementFilled: (added, total, sacks, sackLabel) =>
+        `Du har fylt på med ${added} kilo sement. Det er nå ${total} kilo sement, ${sacks} ${sackLabel}, i blandekaret.`,
+      cementFull: (total, sacks, sackLabel) =>
+        `Blandekaret har allerede maks mengde sement. Det er nå ${total} kilo sement, ${sacks} ${sackLabel}, i blandekaret.`,
+      tubEmptied: (water) => `Karet er tømt. Det er nå ${water} liter vann i blandekaret.`,
+    },
     notFound: {
       heading: "Siden ble ikke funnet",
       description: "Siden du leter etter finnes ikke eller har blitt flyttet.",
@@ -214,6 +228,9 @@ export const COPY: Record<Locale, AppCopy> = {
       sackLabel: "Sekk med sement",
       sackDelta: "+20 kg",
       sackAria: "Sekk med sement. Fyll på i blandekaret med tjue kilo sement",
+      waterInTub: (water) => `Det er no ${water} liter vatn i blandekaret.`,
+      cementInTub: (cement, sacks, sackLabel) =>
+        `Det er no ${cement} kilo sement, ${sacks} ${sackLabel}, i blandekaret.`,
       ingredientsAriaLabel: "Ingrediensar",
       waterLabel: "Vatn",
       cementLabel: "Sement",
@@ -246,8 +263,17 @@ export const COPY: Record<Locale, AppCopy> = {
       },
       streak: (count, word) => `Du har blanda ${count} ${word} på rad`,
     },
-    announcement: (water, sacks, sackLabel, cement, aggregate) =>
-      `Vatn: ${water} liter, tilsvarar ${water} kilogram. Sement: ${sacks} ${sackLabel}, tilsvarar ${cement} kilogram. Tilslag, stein og sand: ${aggregate} kilogram.`,
+    announcement: {
+      waterFilled: (added, total) =>
+        `Du har fylt på med ${added} liter vatn. Det er no ${total} liter vatn i blandekaret.`,
+      waterFull: (total) =>
+        `Blandekaret har allereie maks mengd vatn. Det er no ${total} liter vatn i blandekaret.`,
+      cementFilled: (added, total, sacks, sackLabel) =>
+        `Du har fylt på med ${added} kilo sement. Det er no ${total} kilo sement, ${sacks} ${sackLabel}, i blandekaret.`,
+      cementFull: (total, sacks, sackLabel) =>
+        `Blandekaret har allereie maks mengd sement. Det er no ${total} kilo sement, ${sacks} ${sackLabel}, i blandekaret.`,
+      tubEmptied: (water) => `Karet er tømt. Det er no ${water} liter vatn i blandekaret.`,
+    },
     notFound: {
       heading: "Sida blei ikkje funnen",
       description: "Sida du leitar etter finst ikkje eller har blitt flytta.",

@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Button, Heading, MessageBox, PageContainer, Text } from "@ndla/primitives";
 import { CheckboxCircleFill, ErrorWarningFill, ResetLeft, PlayFill, StarFill } from "@ndla/icons";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BUCKET_L,
+  MAX_CEMENT_KG,
+  MAX_WATER_L,
   MEASURE_L,
   SACK_KG,
   aggregateKg,
@@ -17,7 +19,13 @@ import {
   type MixResult,
 } from "@/lib/mix";
 import { getCopy, resolveLocale, type AppCopy } from "@/lib/i18n";
-import { useIngredientAnnouncement } from "@/lib/use-ingredient-announcement";
+import {
+  formatCementFillAnnouncement,
+  formatToolAriaLabel,
+  formatTubEmptiedAnnouncement,
+  formatWaterFillAnnouncement,
+  useLiveAnnouncement,
+} from "@/lib/use-ingredient-announcement";
 
 export const Route = createFileRoute("/")({
   head: ({ match }) => {
@@ -73,6 +81,7 @@ function MixTrainer() {
   const [drops, setDrops] = useState(0);
   const [streak, setStreak] = useState(0);
   const [startWater, setStartWater] = useState(0);
+  const lastToolButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const w = randomStartWater();
@@ -83,8 +92,9 @@ function MixTrainer() {
   const vc = vcRatio(water, cement);
   const result = classify(vc);
   const aggregate = aggregateVolume(cement);
-  const ingredientAnnouncement = useIngredientAnnouncement(water, cement, locale);
+  const { announcement: fillAnnouncement, announce } = useLiveAnnouncement();
   const feedback = t.result.feedback[result];
+  const hasFilled = water !== startWater || cement > 0;
 
   useEffect(() => {
     if (phase !== "mixing") return;
@@ -95,21 +105,54 @@ function MixTrainer() {
     return () => clearTimeout(t);
   }, [phase, water, cement, result]);
 
-  const add = (w: number, c: number) => {
-    setWater((v) => Math.min(v + w, 60));
-    setCement((v) => Math.min(v + c, 100));
+  // Hold fokus på valgt boks etter at start-hintet fjernes fra DOM ved første påfyll.
+  useEffect(() => {
+    const button = lastToolButtonRef.current;
+    if (!button || phase !== "fill") return;
+    if (document.activeElement !== button) {
+      button.focus({ preventScroll: true });
+    }
+  }, [drops, phase]);
+
+  const addWater = (amount: number, button: HTMLButtonElement) => {
+    const nextWater = Math.min(water + amount, MAX_WATER_L);
+    const added = nextWater - water;
+    lastToolButtonRef.current = button;
+    if (document.activeElement !== button) {
+      button.focus({ preventScroll: true });
+    }
+    setWater(nextWater);
     setDrops((d) => d + 1);
+    announce(formatWaterFillAnnouncement(added, nextWater, locale));
   };
+
+  const addCement = (amount: number, button: HTMLButtonElement) => {
+    const nextCement = Math.min(cement + amount, MAX_CEMENT_KG);
+    const added = nextCement - cement;
+    lastToolButtonRef.current = button;
+    if (document.activeElement !== button) {
+      button.focus({ preventScroll: true });
+    }
+    setCement(nextCement);
+    setDrops((d) => d + 1);
+    announce(formatCementFillAnnouncement(added, nextCement, locale));
+  };
+
   const reset = () => {
     const w = randomStartWater();
+    lastToolButtonRef.current = null;
     setWater(w);
     setStartWater(w);
     setCement(0);
     setPhase("fill");
     setDrops((d) => d + 1);
+    announce(formatTubEmptiedAnnouncement(w, locale));
   };
   const locked = phase !== "fill";
   const pin = Math.min(vc, 1) * 100;
+  const bucketAria = formatToolAriaLabel("bucket", { water, cement, hasFilled, locale });
+  const measureAria = formatToolAriaLabel("measure", { water, cement, hasFilled, locale });
+  const sackAria = formatToolAriaLabel("sack", { water, cement, hasFilled, locale });
 
   return (
     <div className="app">
@@ -145,7 +188,7 @@ function MixTrainer() {
           <div className="layout">
             <section className="panel">
               <h2>{t.fill.heading}</h2>
-              {phase === "fill" && water === startWater && cement === 0 && (
+              {phase === "fill" && !hasFilled && (
                 <Text className="start-hint">
                   {t.fill.startHintBefore}
                   <strong>{t.fill.startHintAmount(startWater)}</strong>
@@ -154,30 +197,33 @@ function MixTrainer() {
               )}
               <div className="tools">
                 <button
+                  type="button"
                   className="tool"
-                  aria-label={t.fill.bucketAria}
+                  aria-label={bucketAria}
                   disabled={locked}
-                  onClick={() => add(BUCKET_L, 0)}
+                  onClick={(event) => addWater(BUCKET_L, event.currentTarget)}
                 >
                   <BucketArt />
                   <strong>{t.fill.bucketLabel}</strong>
                   <small>{t.fill.bucketDelta}</small>
                 </button>
                 <button
+                  type="button"
                   className="tool"
-                  aria-label={t.fill.measureAria}
+                  aria-label={measureAria}
                   disabled={locked}
-                  onClick={() => add(MEASURE_L, 0)}
+                  onClick={(event) => addWater(MEASURE_L, event.currentTarget)}
                 >
                   <MeasureArt />
                   <strong>{t.fill.measureLabel}</strong>
                   <small>{t.fill.measureDelta}</small>
                 </button>
                 <button
+                  type="button"
                   className="tool"
-                  aria-label={t.fill.sackAria}
+                  aria-label={sackAria}
                   disabled={locked}
-                  onClick={() => add(0, SACK_KG)}
+                  onClick={(event) => addCement(SACK_KG, event.currentTarget)}
                 >
                   <SackArt />
                   <strong>{t.fill.sackLabel}</strong>
@@ -211,7 +257,7 @@ function MixTrainer() {
               </ul>
 
               <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-                {ingredientAnnouncement}
+                {fillAnnouncement}
               </div>
 
               <div className="vc">
@@ -237,7 +283,10 @@ function MixTrainer() {
               <div className="actions">
                 <Button
                   disabled={locked || water === 0 || cement === 0}
-                  onClick={() => setPhase("mixing")}
+                  onClick={() => {
+                    lastToolButtonRef.current = null;
+                    setPhase("mixing");
+                  }}
                 >
                   <PlayFill /> {t.fill.mixButton}
                 </Button>

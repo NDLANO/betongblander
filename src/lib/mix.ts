@@ -1,6 +1,8 @@
 export const BUCKET_L = 10;
 export const MEASURE_L = 1;
 export const SACK_KG = 20;
+export const MAX_WATER_L = 60;
+export const MAX_CEMENT_KG = 100;
 
 /** Sement tar ca. 0,32 L per kg. */
 export const CEMENT_L_PER_KG = 0.32;

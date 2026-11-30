@@ -1,39 +1,89 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getCopy, type Locale } from "@/lib/i18n";
-import { SACK_KG, aggregateKg, sackWord } from "@/lib/mix";
+import { SACK_KG, sackWord } from "@/lib/mix";
 
-export const INGREDIENT_ANNOUNCEMENT_DELAY_MS = 500;
+export type FillTool = "bucket" | "measure" | "sack";
+export const REPEAT_ANNOUNCEMENT_DELAY_MS = 50;
 
-export function formatIngredientAnnouncement(
-  water: number,
-  cement: number,
+export function formatWaterFillAnnouncement(
+  added: number,
+  total: number,
   locale: Locale = "nb",
 ): string {
-  const sacks = cement / SACK_KG;
-  return getCopy(locale).announcement(
-    water,
-    sacks,
-    sackWord(sacks, locale),
-    cement,
-    Math.round(aggregateKg(cement)),
-  );
+  const copy = getCopy(locale).announcement;
+  return added > 0 ? copy.waterFilled(added, total) : copy.waterFull(total);
 }
 
-/** Vent til påfyllingen roer seg, slik at skjermleseren ikke får en kø med utdaterte summer. */
-export function useIngredientAnnouncement(
-  water: number,
-  cement: number,
+export function formatCementFillAnnouncement(
+  added: number,
+  total: number,
   locale: Locale = "nb",
 ): string {
+  const sacks = total / SACK_KG;
+  const label = sackWord(sacks, locale);
+  const copy = getCopy(locale).announcement;
+  return added > 0
+    ? copy.cementFilled(added, total, sacks, label)
+    : copy.cementFull(total, sacks, label);
+}
+
+export function formatTubEmptiedAnnouncement(water: number, locale: Locale = "nb"): string {
+  return getCopy(locale).announcement.tubEmptied(water);
+}
+
+export function formatToolAriaLabel(
+  tool: FillTool,
+  {
+    water,
+    cement,
+    hasFilled,
+    locale = "nb",
+  }: { water: number; cement: number; hasFilled: boolean; locale?: Locale },
+): string {
+  const fill = getCopy(locale).fill;
+  const base =
+    tool === "bucket" ? fill.bucketAria : tool === "measure" ? fill.measureAria : fill.sackAria;
+  if (!hasFilled) return base;
+  if (tool === "sack") {
+    if (cement <= 0) return base;
+    const sacks = cement / SACK_KG;
+    return `${base}. ${fill.cementInTub(cement, sacks, sackWord(sacks, locale))}`;
+  }
+  return water > 0 ? `${base}. ${fill.waterInTub(water)}` : base;
+}
+
+/** Oppdaterer live-regionen ved brukerhandlinger, og tvinger ny opplesing ved identisk melding. */
+export function useLiveAnnouncement() {
   const [announcement, setAnnouncement] = useState("");
+  const lastTextRef = useRef("");
+  const timerRef = useRef<number | undefined>(undefined);
 
-  useEffect(() => {
-    const timeout = window.setTimeout(() => {
-      setAnnouncement(formatIngredientAnnouncement(water, cement, locale));
-    }, INGREDIENT_ANNOUNCEMENT_DELAY_MS);
+  const clearTimer = useCallback(() => {
+    if (timerRef.current !== undefined) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = undefined;
+    }
+  }, []);
 
-    return () => window.clearTimeout(timeout);
-  }, [water, cement, locale]);
+  useEffect(() => clearTimer, [clearTimer]);
 
-  return announcement;
+  const announce = useCallback(
+    (text: string) => {
+      clearTimer();
+      if (text === lastTextRef.current) {
+        setAnnouncement("");
+        timerRef.current = window.setTimeout(() => {
+          lastTextRef.current = text;
+          setAnnouncement(text);
+          timerRef.current = undefined;
+        }, REPEAT_ANNOUNCEMENT_DELAY_MS);
+        return;
+      }
+      lastTextRef.current = text;
+      setAnnouncement(text);
+    },
+    [clearTimer],
+  );
+
+  return { announcement, announce };
 }

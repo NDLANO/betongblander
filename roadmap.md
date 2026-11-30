@@ -23,3 +23,4 @@
 - [x] Gi skjermlesartekst til dei tre påfyllingsknappane utan å endre synleg tekst
 - [x] La skjermlesere lese «kg» som «kilo» uten å endre synlig tekst
 - [x] Stav ut tallverdiane i skjermlesartekstane til påfyllingsboksene som «ti», «en» og «tjue»
+- [x] Behold fokus på valgt boks ved påfyll, annonser påfylt og gjeldende mengde, og ta med mengden når brukeren flytter mellom boksene
