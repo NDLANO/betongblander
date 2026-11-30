@@ -12,8 +12,6 @@ import {
   classify,
   randomStartWater,
   sackWord,
-  sandKg,
-  stoneKg,
   streakWord,
   vcRatio,
   type MixResult,
@@ -165,18 +163,13 @@ function MixTrainer() {
                 </div>
                 <div className="tally__item tally__item--aggregate">
                   <span>Tilslag (stein og sand)</span>
-                  <b>{Math.round(aggregateKg(cement))} kg</b>{" "}
-                  <small>
-                    {sandKg(cement)} kg sand + {stoneKg(cement)} kg stein.{" "}
-                  </small>
-                  <small>tilsettes når du blander</small>
+                  <b>{Math.round(aggregateKg(cement))} kg</b>
                 </div>
               </div>
 
               <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-                Vann: {water} liter, tilsvarer {water} kilogram. Sement: {cement} kilogram. Tilslag:{" "}
-                {Math.round(aggregateKg(cement))} kilogram, fordelt på {sandKg(cement)} kilogram
-                sand og {stoneKg(cement)} kilogram stein, tilsettes når du blander.
+                Vann: {water} liter, tilsvarer {water} kilogram. Sement: {cement} kilogram. Tilslag,
+                stein og sand: {Math.round(aggregateKg(cement))} kilogram.
               </div>
 
               <div className="vc">

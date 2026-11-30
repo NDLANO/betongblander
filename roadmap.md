@@ -12,3 +12,4 @@
 - [x] Fjern siste setning om klumper i tilbakemeldingen om for lite vann
 - [x] Juster tilslag til grunnoppskriften og oppdater forklaring og tester
 - [x] Fjern grunnoppskrift-teksten fra appen – den skal bare ligge i utregningen
+- [x] Fjern sand/stein-fordelinga fra tilslagslinja – «stein og sand» er godt nok
