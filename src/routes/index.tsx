@@ -49,7 +49,7 @@ const fmt = (n: number) => n.toFixed(2).replace(".", ",");
 
 // Keep symbols visible, but expose ordinary words in the reading order.
 function MathText({ children, math }: { children: string; math: AppCopy["math"] }) {
-  return children.split(/(v\/c|\/|=|kg|\bL\b)/g).map((part, index) => {
+  return children.split(/(v\/c|\/|=|kg|KG|\bL\b)/g).map((part, index) => {
     const spoken =
       part === "v/c"
         ? math.waterCementRatio
@@ -57,7 +57,7 @@ function MathText({ children, math }: { children: string; math: AppCopy["math"] 
           ? math.divide
           : part === "="
             ? math.equals
-            : part === "kg"
+            : part === "kg" || part === "KG"
               ? math.kilogram
               : part === "L"
                 ? math.liter
@@ -241,22 +241,23 @@ function MixTrainer() {
                     <MathText math={t.math}>{`${water} L`}</MathText>
                   </b>{" "}
                   <small>
-                    <MathText math={t.math}>{`= ${water} kg`}</MathText>
+                    <MathText math={t.math}>{`= ${water} KG`}</MathText>
                   </small>
                 </li>
                 <li className="tally__item">
                   <span>{t.fill.cementLabel}</span>
                   <b>
-                    <MathText math={t.math}>{`${cement} kg`}</MathText>
+                    <MathText math={t.math}>{`${cement} KG`}</MathText>
                   </b>{" "}
                   <small>
+                    <MathText math={t.math}>{"= "}</MathText>
                     {cement / SACK_KG} {sackWord(cement / SACK_KG, locale)}
                   </small>
                 </li>
                 <li className="tally__item tally__item--aggregate">
                   <span>{t.fill.aggregateLabel}</span>
                   <b>
-                    <MathText math={t.math}>{`${Math.round(aggregateKg(cement))} kg`}</MathText>
+                    <MathText math={t.math}>{`${Math.round(aggregateKg(cement))} KG`}</MathText>
                   </b>
                 </li>
               </ul>
