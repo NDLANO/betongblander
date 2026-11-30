@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { AGGREGATE_KG_PER_L, aggregateKg, aggregateVolume, cementVolume, classify, randomStartWater, sackWord, streakWord, vcRatio } from "@/lib/mix";
+import {
+  AGGREGATE_KG_PER_L,
+  aggregateKg,
+  aggregateVolume,
+  cementVolume,
+  classify,
+  randomStartWater,
+  sackWord,
+  streakWord,
+  vcRatio,
+} from "@/lib/mix";
 
 describe("v/c-tall", () => {
   it("under 0,4 er for tørt", () => expect(classify(vcRatio(7, 20))).toBe("dry"));

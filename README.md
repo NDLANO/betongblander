@@ -64,3 +64,7 @@ All faglogikk (v/c-beregning, tilslagsmengder, klassifisering av blandingen) lig
 ## Utviklet med Lovable
 
 Prosjektet er koblet til [Lovable](https://lovable.dev). Endringer som pushes til `main` synkroniseres tilbake til [Lovable-editoren](https://lovable.dev/projects/a6782d1c-87ea-46fc-bbf6-71dc698fc6db), og omvendt.
+
+## Lisens
+
+Prosjektet er lisensiert under [Creative Commons Navngivelse-DelPåSammeVilkår 4.0 Internasjonal (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.no). Se [LICENSE](./LICENSE) for fullstendig lisenstekst.
