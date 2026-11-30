@@ -125,9 +125,6 @@ function MixTrainer() {
                 <span>sement (kg)</span>
               </div>
             </div>
-            <span className="streak" role="status">
-              <StarFill aria-hidden /> {streak} {streakWord(streak)} på rad
-            </span>
           </div>
 
           <div className="layout">
@@ -240,6 +237,9 @@ function MixTrainer() {
                   </MessageBox>
                 )}
               </div>
+              <span className="streak" role="status">
+                <StarFill aria-hidden /> {streak} {streakWord(streak)} på rad
+              </span>
             </section>
           </div>
         </main>

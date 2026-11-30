@@ -394,6 +394,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+  margin-top: 0.75rem;
   color: var(--colors-text-subtle);
 }
 .streak svg {
