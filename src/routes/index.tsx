@@ -238,7 +238,7 @@ function MixTrainer() {
                 )}
               </div>
               <span className="streak" role="status">
-                <StarFill aria-hidden /> {streak} {streakWord(streak)} på rad
+                <StarFill aria-hidden /> Du har blandet {streak} {streakWord(streak)} på rad
               </span>
             </section>
           </div>
