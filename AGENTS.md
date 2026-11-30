@@ -11,3 +11,4 @@
 
 - Use the existing NDLA primitives for app UI; do not retain an unused parallel component library, to keep maintenance and dependencies small.
 - Self-host NDLA fonts (Satoshi in `public/fonts/`, Source Serif 4 and Source Code Pro via `@fontsource-variable/*`) instead of linking Google Fonts or external CDNs, so page loads make no third-party font requests.
+- Land changes through Pull Requests merged with *Squash and merge* and a descriptive title (e.g. «Legg til tilfeldig startmengde vann»), never a bare «Changes» and never direct pushes to `main`, so the history stays readable and each change is reviewable.

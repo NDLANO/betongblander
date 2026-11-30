@@ -61,6 +61,10 @@ src/
 
 All faglogikk (v/c-beregning, tilslagsmengder, klassifisering av blandingen) ligger i `src/lib/mix.ts` og er dekket av tester i `src/test/mix.test.ts`.
 
+## Slik jobber vi
+
+Endringer lands gjennom Pull Requests og blir slått saman med *Squash and merge*, slik at hver endring blir ett commit på `main`. Pull Request-tittelen blir commit-meldinga og må beskrive endringa, til dømes «Legg til tilfeldig startmengde vann» – ikkje «Changes». Dei automatiske kontrollane (lint, typer, tester og bygg) må vere grøne, og koden må gjennomgåast av ein annan før sammenslåing.
+
 ## Utviklet med Lovable
 
 Prosjektet er koblet til [Lovable](https://lovable.dev). Endringer som pushes til `main` synkroniseres tilbake til [Lovable-editoren](https://lovable.dev/projects/a6782d1c-87ea-46fc-bbf6-71dc698fc6db), og omvendt.
