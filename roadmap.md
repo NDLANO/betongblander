@@ -38,3 +38,5 @@
 - [x] Set komma etter «Blandingsforholdet du har foreslått» i tilbakemeldingstittelen
 - [x] Rett tilbakemeldinga om for lite vatn på bokmål og nynorsk: stor forbokstav etter kolon, utan komma og med «siden»/«sidan»
 - [x] Utelatt «på rad» ved første riktige blandinger: «Du har blandet 1 riktig.»
+- [x] Bruk «foreslått» i staden for «føreslått» i alle nynorsktekstane
+- [x] Bruk «blir lagt til» i staden for «blir lagd til» i nynorsk-introen

@@ -221,7 +221,7 @@ export const COPY: Record<Locale, AppCopy> = {
     },
     header: {
       title: "Blandeøving: Treff v/c-talet",
-      lead: "Fyll på med vatn og sement i blandekaret og prøv å lage rett blanding! Du kan anten fylle på med ei heil bøtte vatn (10 liter) eller med eit litermål med vatn. Ein sementsekk inneheld 20 kg sement. Tilslag (stein og sand) blir lagd til automatisk av programmet. Det er allereie tilsett litt vatn.",
+      lead: "Fyll på med vatn og sement i blandekaret og prøv å lage rett blanding! Du kan anten fylle på med ei heil bøtte vatn (10 liter) eller med eit litermål med vatn. Ein sementsekk inneheld 20 kg sement. Tilslag (stein og sand) blir lagt til automatisk av programmet. Det er allereie tilsett litt vatn.",
       formulaWater: "vatn (kg)",
       formulaCement: "sement (kg)",
     },
@@ -260,17 +260,17 @@ export const COPY: Record<Locale, AppCopy> = {
         "Betong med v/c-tal under 0,4 har svært høg styrke, men er krevjande å støype. Betong med v/c-tal over 0,7 har låg styrke og dårleg haldbarheit, men er lett å støype.",
       feedback: {
         dry: {
-          title: "Blandingsforholdet du har føreslått, er ikkje optimalt",
+          title: "Blandingsforholdet du har foreslått, er ikkje optimalt",
           text: "For lite vatn: Ikkje all sementen blir utnytta sidan han ikkje har nok vatn å reagere med.",
           variant: "warning",
         },
         ok: {
-          title: "Blandingsforholdet du har føreslått, er ok",
+          title: "Blandingsforholdet du har foreslått, er ok",
           text: "Godt jobba! v/c-talet ligg mellom 0,4 og 0,7.",
           variant: "success",
         },
         wet: {
-          title: "Blandingsforholdet du har føreslått, er ikkje optimalt",
+          title: "Blandingsforholdet du har foreslått, er ikkje optimalt",
           text: "Redusert betongkvalitet, men betongen blir lettare å jobbe med fordi han blir meir flytande.",
           variant: "warning",
         },

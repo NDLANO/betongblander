@@ -41,7 +41,7 @@ describe("punktum etter v/c-tallet i tilbakemeldinga", () => {
   it("nynorsk: tittelen starter med Blandingsforholdet og slutter med punktum etter v/c-talet", async () => {
     const title = await feedbackTitle("/?lang=nn");
     expect(title).toMatch(
-      /^Blandingsforholdet du har føreslått, er (ok|ikkje optimalt) \(v\/c = \d,\d{2}\)\.$/,
+      /^Blandingsforholdet du har foreslått, er (ok|ikkje optimalt) \(v\/c = \d,\d{2}\)\.$/,
     );
   });
 });

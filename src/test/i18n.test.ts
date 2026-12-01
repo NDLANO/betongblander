@@ -36,7 +36,7 @@ describe("språkvalg via nettadresse", () => {
     const nn = getCopy("nn");
     expect(nn.header.lead).toContain("Du kan anten fylle på med ei heil bøtte vatn (10 liter)");
     expect(nn.header.lead).toContain("Ein sementsekk inneheld 20 kg sement");
-    expect(nn.header.lead).toContain("blir lagd til automatisk av programmet");
+    expect(nn.header.lead).toContain("blir lagt til automatisk av programmet");
     expect(nn.header.lead).not.toContain("Ei sementsekk");
     expect(nn.result.emptyTubText).toBe("Tomt kar – start å fylle!");
   });
@@ -118,11 +118,11 @@ describe("språkvalg via nettadresse", () => {
 
   it("brukar same valgformer som i introteksten i all nynorsk tekst", () => {
     const allText = JSON.stringify(getCopy("nn"));
-    for (const form of ["fylla", "blir lagt", "allerede", "blitt", "nå", "ikke"]) {
+    for (const form of ["fylla", "lagd", "allerede", "blitt", "nå", "ikke"]) {
       expect(allText).not.toContain(form);
     }
     expect(allText).toContain("fylle");
-    expect(allText).toContain("lagd");
+    expect(allText).toContain("lagt");
     expect(allText).toContain("allereie");
     expect(allText).toContain("vorte");
   });
