@@ -22,8 +22,8 @@ En interaktiv øving for byggfag vg1 der elevene blander vann og sement i et bla
 Appen har to komplette målformer. Bokmål er standard, og nynorsk velges ved å legge til `?lang=nn` bakerst i nettadressen:
 
 ```text
-https://lag-project-home.lovable.app/           # bokmål
-https://lag-project-home.lovable.app/?lang=nn   # nynorsk
+https://betongblander.lovable.app/           # bokmål
+https://betongblander.lovable.app/?lang=nn   # nynorsk
 ```
 
 Valget følger med videre når brukeren navigerer, og det påvirker alt fra overskrifter og knapper til skjermleseropplesingen, sidetittelen og 404-/feilsidene. Alle tekstene ligger samlet i `src/lib/i18n.ts`, så begge målformene holdes i takt.
