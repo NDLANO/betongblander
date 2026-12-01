@@ -2,8 +2,8 @@
 
 En interaktiv øving for byggfag vg1 der elevene blander vann og sement i et blandekar og prøver å treffe et v/c-tall mellom 0,4 og 0,7. Karet starter med en tilfeldig mengde vann (1–20 liter), og elevene fyller på med bøtter (10 L), litermål (1 L) og sementsekker (20 kg). Når blandingen røres om, tilsettes tilslag automatisk etter sementmengden. Grunnoppskriften for 1 m³ er 900 kg sand, 900 kg stein, 400 kg sement og 200 liter vann. Én sekk på 20 kg gir dermed 45 kg sand og 45 kg stein; ekstra vann endrer v/c-tallet, ikke tilslagsmengden. Kartegningen bruker et illustrert løst volum, ikke en måling av ferdig betongvolum. Resultatet vises som tørr, ok eller rennende betong, med tilbakemelding og en teller for riktige blandinger på rad.
 
-**Live app**: https://lag-project-home.lovable.app
-**Nynorsk**: https://lag-project-home.lovable.app/?lang=nn
+**Live app**: https://betongblander.lovable.app
+**Nynorsk**: https://betongblander.lovable.app/?lang=nn
 
 ## Funksjoner
 
