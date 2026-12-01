@@ -105,6 +105,13 @@ describe("språkvalg via nettadresse", () => {
     expect(nn.result.heading).toBe("3. Sjå resultatet");
   });
 
+  it("leser opptellinga med punktum til slutt og «riktige» på begge målformer", () => {
+    expect(getCopy("nb").result.streak(0, "riktige")).toBe("Du har blandet 0 riktige på rad.");
+    expect(getCopy("nn").result.streak(0, "riktige")).toBe("Du har blanda 0 riktige på rad.");
+    expect(getCopy("nb").result.streak(1, "riktig")).toBe("Du har blandet 1 riktig på rad.");
+    expect(getCopy("nn").result.streak(1, "riktig")).toBe("Du har blanda 1 riktig på rad.");
+  });
+
   it("brukar same valgformer som i introteksten i all nynorsk tekst", () => {
     const allText = JSON.stringify(getCopy("nn"));
     for (const form of ["fylla", "blir lagt", "allerede", "blitt", "nå", "ikke"]) {

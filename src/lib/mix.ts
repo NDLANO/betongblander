@@ -46,9 +46,8 @@ export function sackWord(sacks: number, locale: "nb" | "nn" = "nb"): string {
   return locale === "nn" ? "sekkar" : "sekker";
 }
 
-/** «riktig» ved éin rett på rad, «riktige» ved 0 eller fleire. */
+/** «riktig» ved éin på rad, «riktige» ved 0 eller fleire – same form på bokmål og nynorsk. */
 export function streakWord(streak: number, locale: "nb" | "nn" = "nb"): string {
-  if (locale === "nn") return streak === 1 ? "rett" : "rette";
   return streak === 1 ? "riktig" : "riktige";
 }
 

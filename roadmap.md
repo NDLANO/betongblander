@@ -34,3 +34,4 @@
 - [x] Les opptellingen før «Prøv igjen» uten å endre knappens visuelle plassering
 - [x] Kontroller nynorsken og sett inn introteksten brukaren sjølv gav
 - [x] Set punktum til slutt i tilbakemeldingene som sluttar med v/c-talet
+- [x] Bruk «riktige» på nynorsk og set punktum til slutt i opptellinga «Du har blandet … på rad»

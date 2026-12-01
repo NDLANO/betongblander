@@ -173,7 +173,7 @@ export const COPY: Record<Locale, AppCopy> = {
           variant: "warning",
         },
       },
-      streak: (count, word) => `Du har blandet ${count} ${word} på rad`,
+      streak: (count, word) => `Du har blandet ${count} ${word} på rad.`,
     },
     announcement: {
       waterFilled: (added, total) =>
@@ -272,7 +272,7 @@ export const COPY: Record<Locale, AppCopy> = {
           variant: "warning",
         },
       },
-      streak: (count, word) => `Du har blanda ${count} ${word} på rad`,
+      streak: (count, word) => `Du har blanda ${count} ${word} på rad.`,
     },
     announcement: {
       waterFilled: (added, total) =>
