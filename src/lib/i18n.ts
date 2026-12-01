@@ -159,7 +159,7 @@ export const COPY: Record<Locale, AppCopy> = {
       feedback: {
         dry: {
           title: "Blandingsforholdet du har foreslått, er ikke optimalt",
-          text: "For lite vann: ikke all sementen blir utnyttet, fordi den ikke har nok vann å reagere med.",
+          text: "For lite vann: Ikke all sementen blir utnyttet siden den ikke har nok vann å reagere med.",
           variant: "warning",
         },
         ok: {
@@ -258,7 +258,7 @@ export const COPY: Record<Locale, AppCopy> = {
       feedback: {
         dry: {
           title: "Blandingsforholdet du har føreslått, er ikkje optimalt",
-          text: "For lite vatn: ikkje all sementen blir utnytta, fordi han ikkje har nok vatn å reagere med.",
+          text: "For lite vatn: Ikkje all sementen blir utnytta sidan han ikkje har nok vatn å reagere med.",
           variant: "warning",
         },
         ok: {
