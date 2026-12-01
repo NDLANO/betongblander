@@ -158,17 +158,17 @@ export const COPY: Record<Locale, AppCopy> = {
         "Betong med v/c-tall under 0,4 har svært høy styrke, men er krevende å støpe. Betong med v/c-tall over 0,7 har lav styrke og dårlig holdbarhet, men er lett å støpe.",
       feedback: {
         dry: {
-          title: "Blandingsforholdet du har foreslått er ikke optimalt",
+          title: "Blandingsforholdet du har foreslått, er ikke optimalt",
           text: "For lite vann: ikke all sementen blir utnyttet, fordi den ikke har nok vann å reagere med.",
           variant: "warning",
         },
         ok: {
-          title: "Blandingsforholdet du har foreslått er ok",
+          title: "Blandingsforholdet du har foreslått, er ok",
           text: "Godt jobba! v/c-tallet ligger mellom 0,4 og 0,7.",
           variant: "success",
         },
         wet: {
-          title: "Blandingsforholdet du har foreslått er ikke optimalt",
+          title: "Blandingsforholdet du har foreslått, er ikke optimalt",
           text: "Redusert betongkvalitet, men betongen blir lettere å jobbe med fordi den blir mer flytende.",
           variant: "warning",
         },
@@ -257,17 +257,17 @@ export const COPY: Record<Locale, AppCopy> = {
         "Betong med v/c-tal under 0,4 har svært høg styrke, men er krevjande å støype. Betong med v/c-tal over 0,7 har låg styrke og dårleg haldbarheit, men er lett å støype.",
       feedback: {
         dry: {
-          title: "Blandingsforholdet du har føreslått er ikkje optimalt",
+          title: "Blandingsforholdet du har føreslått, er ikkje optimalt",
           text: "For lite vatn: ikkje all sementen blir utnytta, fordi han ikkje har nok vatn å reagere med.",
           variant: "warning",
         },
         ok: {
-          title: "Blandingsforholdet du har føreslått er ok",
+          title: "Blandingsforholdet du har føreslått, er ok",
           text: "Godt jobba! v/c-talet ligg mellom 0,4 og 0,7.",
           variant: "success",
         },
         wet: {
-          title: "Blandingsforholdet du har føreslått er ikkje optimalt",
+          title: "Blandingsforholdet du har føreslått, er ikkje optimalt",
           text: "Redusert betongkvalitet, men betongen blir lettare å jobbe med fordi han blir meir flytande.",
           variant: "warning",
         },

@@ -34,14 +34,14 @@ describe("punktum etter v/c-tallet i tilbakemeldinga", () => {
   it("bokmål: tittelen starter med Blandingsforholdet og slutter med punktum etter v/c-tallet", async () => {
     const title = await feedbackTitle("/");
     expect(title).toMatch(
-      /^Blandingsforholdet du har foreslått er (ok|ikke optimalt) \(v\/c = \d,\d{2}\)\.$/,
+      /^Blandingsforholdet du har foreslått, er (ok|ikke optimalt) \(v\/c = \d,\d{2}\)\.$/,
     );
   });
 
   it("nynorsk: tittelen starter med Blandingsforholdet og slutter med punktum etter v/c-talet", async () => {
     const title = await feedbackTitle("/?lang=nn");
     expect(title).toMatch(
-      /^Blandingsforholdet du har føreslått er (ok|ikkje optimalt) \(v\/c = \d,\d{2}\)\.$/,
+      /^Blandingsforholdet du har føreslått, er (ok|ikkje optimalt) \(v\/c = \d,\d{2}\)\.$/,
     );
   });
 });
