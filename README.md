@@ -3,23 +3,50 @@
 En interaktiv øving for byggfag vg1 der elevene blander vann og sement i et blandekar og prøver å treffe et v/c-tall mellom 0,4 og 0,7. Karet starter med en tilfeldig mengde vann (1–20 liter), og elevene fyller på med bøtter (10 L), litermål (1 L) og sementsekker (20 kg). Når blandingen røres om, tilsettes tilslag automatisk etter sementmengden. Grunnoppskriften for 1 m³ er 900 kg sand, 900 kg stein, 400 kg sement og 200 liter vann. Én sekk på 20 kg gir dermed 45 kg sand og 45 kg stein; ekstra vann endrer v/c-tallet, ikke tilslagsmengden. Kartegningen bruker et illustrert løst volum, ikke en måling av ferdig betongvolum. Resultatet vises som tørr, ok eller rennende betong, med tilbakemelding og en teller for riktige blandinger på rad.
 
 **Live app**: https://lag-project-home.lovable.app
+**Nynorsk**: https://lag-project-home.lovable.app/?lang=nn
 
 ## Funksjoner
 
-- Tilfeldig startmengde vann ved hver ny runde
+- Tilfeldig startmengde vann ved hver ny runde (1–20 liter)
 - Tre verktøy for påfylling: bøtte (10 L), litermål (1 L) og sementsekk (20 kg)
+- Maks 60 liter vann og 100 kg sement i karet
 - Automatisk beregning av tilslag (stein og sand) i volum og vekt
 - Animert blandekar som viser fylling, blanding og sluttresultat (tørr / ok / rennende)
 - v/c-måler med målområdet 0,4–0,7
 - Teller for riktige blandinger på rad
-- Tilgjengelighetsstøtte: skjermleservennlig, respekterer «reduser bevegelse», full tastaturnavigasjon
+- Bokmål og nynorsk, valgt via nettadressen
+- Tilbakemeldingstekstene leses opp av skjermlesere og følger samme språkvalg
+
+## Språk: bokmål og nynorsk
+
+Appen har to komplette målformer. Bokmål er standard, og nynorsk velges ved å legge til `?lang=nn` bakerst i nettadressen:
+
+```text
+https://lag-project-home.lovable.app/           # bokmål
+https://lag-project-home.lovable.app/?lang=nn   # nynorsk
+```
+
+Valget følger med videre når brukeren navigerer, og det påvirker alt fra overskrifter og knapper til skjermleseropplesingen, sidetittelen og 404-/feilsidene. Alle tekstene ligger samlet i `src/lib/i18n.ts`, så begge målformene holdes i takt.
+
+## Tilgjengelighet
+
+- Full tastaturnavigasjon med synlig fokus
+- Skjermleseropplesing av påfyll, ingrediensmengder, resultat og opptelling via et fast statusområde
+- Regnetegn som `/` og `=` leses opp som «delt på» og «er lik», og `kg`/`L` som «kilo»/«liter», uten at den synlige teksten endres
+- «v/c-tall» og «v/c-tallet» leses som «vc-tall» og «vc-tallet»
+- Fokus flyttes til overskriften «1. Fyll blandekaret» ved «Prøv igjen» og «Tøm karet»
+- Respekterer «reduser bevegelse» i styresystemet
+- Sidene er sperret for søkemotorer (`public/robots.txt` og `X-Robots-Tag`), og sporingsverktøy er ikke tatt i bruk
 
 ## Teknologi
 
 - [React 19](https://react.dev) med [TanStack Start](https://tanstack.com/start) (SSR, filbasert ruting)
 - [Tailwind CSS 4](https://tailwindcss.com) med [NDLAs designsystem](https://design.ndla.no) (`@ndla/primitives`, `@ndla/preset-panda`, `@ndla/icons`)
-- [Vitest](https://vitest.dev) for enhetstester
+- [Vitest](https://vitest.dev) og [Testing Library](https://testing-library.com) for enhetstester
+- [ESLint](https://eslint.org) og [Prettier](https://prettier.io) for kodekontroll og formatering
+- [GitHub Actions](https://github.com/features/actions) med automatiske kontroller ved push og Pull Request
 - [Vite](https://vite.dev) som byggverktøy
+- Alle fonter laster lokalt (Satoshi fra `public/fonts/`, Source Serif 4 og Source Code Pro via `@fontsource-variable/*`)
 
 ## Kom i gang
 
@@ -36,34 +63,52 @@ Appen kjører nå på http://localhost:8080.
 
 ## Scripts
 
-| Kommando | Beskrivelse |
-| --- | --- |
-| `bun dev` | Starter utviklingsserveren |
-| `bun run build` | Bygger for produksjon |
-| `bun run preview` | Forhåndsviser produksjonsbygget |
-| `bun test` | Kjører testene |
-| `bun run lint` | Sjekker koden med ESLint |
-| `bun run format` | Formaterer koden med Prettier |
+| Kommando             | Beskrivelse                     |
+| -------------------- | ------------------------------- |
+| `bun dev`            | Starter utviklingsserveren      |
+| `bun run build`      | Bygger for produksjon           |
+| `bun run preview`    | Forhåndsviser produksjonsbygget |
+| `bun test`           | Kjører testene                  |
+| `bun run test:watch` | Kjører testene ved hver endring |
+| `bun run lint`       | Sjekker koden med ESLint        |
+| `bun run format`     | Formaterer koden med Prettier   |
 
 ## Prosjektstruktur
 
 ```text
 src/
 ├── routes/
-│   ├── __root.tsx      # App-shell, feil- og 404-sider
+│   ├── __root.tsx      # App-shell, språkvalg, feil- og 404-sider
 │   └── index.tsx       # Selve blandingsøvingen
 ├── lib/
-│   └── mix.ts          # Blandingslogikk: v/c-tall, tilslag, klassifisering
+│   ├── mix.ts          # Blandingslogikk: v/c-tall, tilslag, klassifisering
+│   ├── i18n.ts         # All tekst på bokmål og nynorsk
+│   ├── math-text.tsx   # Opplesing av regnetegn for skjermlesere
+│   ├── use-ingredient-announcement.ts  # Statusmeldinger ved påfyll og tømming
+│   ├── error-page.ts   # Norsk innhold på feilsider
+│   ├── error-capture.ts
+│   └── lovable-error-reporting.ts
 ├── test/
-│   └── mix.test.ts     # Tester for blandingslogikken
+│   ├── mix.test.ts     # Blandingslogikk
+│   ├── i18n.test.ts    # Språktekster og språkformer
+│   ├── math-text.test.tsx
+│   ├── ingredient-announcement.test.tsx
+│   ├── feedback-title.test.tsx
+│   ├── retry-focus.test.tsx
+│   ├── app-routing.test.tsx
+│   └── setup.ts
 └── styles.css          # Design-tokens og animasjoner
 ```
 
-All faglogikk (v/c-beregning, tilslagsmengder, klassifisering av blandingen) ligger i `src/lib/mix.ts` og er dekket av tester i `src/test/mix.test.ts`.
+All faglogikk (v/c-beregning, tilslagsmengder, klassifisering av blandingen) ligger i `src/lib/mix.ts` og er dekket av tester i `src/test/mix.test.ts`. All tekst ligger i `src/lib/i18n.ts`, og en test sjekker at bokmål og nynorsk har nøyaktig de samme tekstnøklene.
+
+## Automatiske kontroller
+
+`.github/workflows/ci.yml` kjører ESLint, TypeScript-typer, tester og produksjonsbygg ved hver endring. Se sjekklisten i `.github/pull_request_template.md` før kodegjennomgang.
 
 ## Slik jobber vi
 
-Endringer lands gjennom Pull Requests og blir slått saman med *Squash and merge*, slik at hver endring blir ett commit på `main`. Pull Request-tittelen blir commit-meldinga og må beskrive endringa, til dømes «Legg til tilfeldig startmengde vann» – ikkje «Changes». Dei automatiske kontrollane (lint, typer, tester og bygg) må vere grøne, og koden må gjennomgåast av ein annan før sammenslåing.
+Endringer lands gjennom Pull Requests og blir slått saman med _Squash and merge_, slik at hver endring blir ett commit på `main`. Pull Request-tittelen blir commit-meldinga og må beskrive endringa, til dømes «Legg til tilfeldig startmengde vann» – ikkje «Changes». Dei automatiske kontrollane (lint, typer, tester og bygg) må vere grøne, og koden må gjennomgåast av ein annan før sammenslåing.
 
 ## Utviklet med Lovable
 
