@@ -276,9 +276,7 @@ export const COPY: Record<Locale, AppCopy> = {
         },
       },
       streak: (count, word) =>
-        count === 1
-          ? `Du har blanda ${count} ${word}.`
-          : `Du har blanda ${count} ${word} på rad.`,
+        count === 1 ? `Du har blanda ${count} ${word}.` : `Du har blanda ${count} ${word} på rad.`,
     },
     announcement: {
       waterFilled: (added, total) =>

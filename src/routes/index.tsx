@@ -77,12 +77,12 @@ function MixTrainer() {
 
   useEffect(() => {
     if (phase !== "mixing") return;
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       setPhase("done");
       setStreak((s) => (result === "ok" ? s + 1 : 0));
     }, 2200);
-    return () => clearTimeout(t);
-  }, [phase, water, cement, result]);
+    return () => clearTimeout(timer);
+  }, [phase, result]);
 
   // Hold fokus på valgt boks etter at start-hintet fjernes fra DOM ved første påfyll.
   useEffect(() => {
@@ -93,28 +93,25 @@ function MixTrainer() {
     }
   }, [drops, phase]);
 
-  const addWater = (amount: number, button: HTMLButtonElement) => {
-    const nextWater = Math.min(water + amount, MAX_WATER_L);
-    const added = nextWater - water;
+  const recordFill = (button: HTMLButtonElement, message: string) => {
     lastToolButtonRef.current = button;
     if (document.activeElement !== button) {
       button.focus({ preventScroll: true });
     }
-    setWater(nextWater);
     setDrops((d) => d + 1);
-    announce(formatWaterFillAnnouncement(added, nextWater, locale));
+    announce(message);
+  };
+
+  const addWater = (amount: number, button: HTMLButtonElement) => {
+    const nextWater = Math.min(water + amount, MAX_WATER_L);
+    setWater(nextWater);
+    recordFill(button, formatWaterFillAnnouncement(nextWater - water, nextWater, locale));
   };
 
   const addCement = (amount: number, button: HTMLButtonElement) => {
     const nextCement = Math.min(cement + amount, MAX_CEMENT_KG);
-    const added = nextCement - cement;
-    lastToolButtonRef.current = button;
-    if (document.activeElement !== button) {
-      button.focus({ preventScroll: true });
-    }
     setCement(nextCement);
-    setDrops((d) => d + 1);
-    announce(formatCementFillAnnouncement(added, nextCement, locale));
+    recordFill(button, formatCementFillAnnouncement(nextCement - cement, nextCement, locale));
   };
 
   const reset = () => {
@@ -130,6 +127,8 @@ function MixTrainer() {
   };
   const locked = phase !== "fill";
   const pin = Math.min(vc, 1) * 100;
+  const sacks = cement / SACK_KG;
+  const streakText = t.result.streak(streak, streakWord(streak));
   const bucketAria = formatToolAriaLabel("bucket", { water, cement, hasFilled, locale });
   const measureAria = formatToolAriaLabel("measure", { water, cement, hasFilled, locale });
   const sackAria = formatToolAriaLabel("sack", { water, cement, hasFilled, locale });
@@ -147,32 +146,30 @@ function MixTrainer() {
       </div>
       <PageContainer padding="none">
         <main>
-          <div className="header">
-            <div>
-              <Heading asChild textStyle="heading.large">
-                <h1 className="title">
-                  <MathText math={t.math}>{t.header.title}</MathText>
-                </h1>
-              </Heading>
-              <Text className="lead">
-                <MathText math={t.math}>{t.header.lead}</MathText>
-              </Text>
-              <div className="formula">
-                <span>
-                  <MathText math={t.math}>{"v/c ="}</MathText>
-                </span>
-                <span className="formula__water">
-                  <MathText math={t.math}>{t.header.formulaWater}</MathText>
-                </span>
-                <span>
-                  <MathText math={t.math}>{"/"}</MathText>
-                </span>
-                <span>
-                  <MathText math={t.math}>{t.header.formulaCement}</MathText>
-                </span>
-              </div>
+          <header>
+            <Heading asChild textStyle="heading.large">
+              <h1 className="title">
+                <MathText math={t.math}>{t.header.title}</MathText>
+              </h1>
+            </Heading>
+            <Text className="lead">
+              <MathText math={t.math}>{t.header.lead}</MathText>
+            </Text>
+            <div className="formula">
+              <span>
+                <MathText math={t.math}>{"v/c ="}</MathText>
+              </span>
+              <span className="formula__water">
+                <MathText math={t.math}>{t.header.formulaWater}</MathText>
+              </span>
+              <span>
+                <MathText math={t.math}>{"/"}</MathText>
+              </span>
+              <span>
+                <MathText math={t.math}>{t.header.formulaCement}</MathText>
+              </span>
             </div>
-          </div>
+          </header>
 
           <div className="layout">
             <section className="panel">
@@ -240,7 +237,7 @@ function MixTrainer() {
                   </b>{" "}
                   <small>
                     <MathText math={t.math}>{"= "}</MathText>
-                    {cement / SACK_KG} {sackWord(cement / SACK_KG, locale)}
+                    {sacks} {sackWord(sacks, locale)}
                   </small>
                 </li>
                 <li className="tally__item tally__item--aggregate">
@@ -281,7 +278,7 @@ function MixTrainer() {
                 </Button>
                 {phase === "done" && (
                   <p className="sr-only" role="status">
-                    {t.result.streak(streak, streakWord(streak, locale))}
+                    {streakText}
                   </p>
                 )}
                 <Button variant="secondary" onClick={reset}>
@@ -332,7 +329,7 @@ function MixTrainer() {
                 )}
               </div>
               <span className="streak" role="status" aria-hidden={phase === "done"}>
-                <StarFill aria-hidden /> {t.result.streak(streak, streakWord(streak, locale))}
+                <StarFill aria-hidden /> {streakText}
               </span>
             </section>
           </div>

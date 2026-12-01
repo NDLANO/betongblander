@@ -40,3 +40,4 @@
 - [x] Utelatt «på rad» ved første riktige blandinger: «Du har blandet 1 riktig.»
 - [x] Bruk «foreslått» i staden for «føreslått» i alle nynorsktekstane
 - [x] Bruk «blir lagt til» i staden for «blir lagd til» i nynorsk-introen
+- [x] Ekstra opprydding: fjern ubrukt konfigurasjon, ubrukte pakker, ubrukt parameter, ubrukte CSS-regler og duplisering

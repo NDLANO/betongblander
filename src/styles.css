@@ -16,19 +16,12 @@
   font-display: swap;
 }
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
-  --font-sans: var(--fonts-sans);
-  --font-serif: var(--fonts-serif);
   --color-background: var(--colors-background-default);
   --color-foreground: var(--colors-text-default);
-  --color-card: var(--colors-surface-default);
   --color-primary: var(--colors-surface-action);
   --color-primary-foreground: var(--colors-text-on-action);
-  --color-muted: var(--colors-background-subtle);
   --color-muted-foreground: var(--colors-text-subtle);
-  --color-border: var(--colors-stroke-subtle);
 }
 
 @layer base {
@@ -250,7 +243,6 @@
 }
 
 .stage {
-  position: relative;
   display: grid;
   place-items: center;
   min-height: 22rem;
@@ -408,13 +400,6 @@
   color: var(--colors-icon-warning);
   width: 1.25rem;
   height: 1.25rem;
-}
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  flex-wrap: wrap;
 }
 .title {
   margin: 0;

@@ -80,8 +80,5 @@ describe("riktig eller riktige på rad", () => {
     expect(streakWord(1)).toBe("riktig");
     expect(streakWord(2)).toBe("riktige");
     expect(streakWord(0)).toBe("riktige");
-    expect(streakWord(1, "nn")).toBe("riktig");
-    expect(streakWord(2, "nn")).toBe("riktige");
-    expect(streakWord(0, "nn")).toBe("riktige");
   });
 });
