@@ -37,3 +37,4 @@
 - [x] Bruk «riktige» på nynorsk og set punktum til slutt i opptellinga «Du har blandet … på rad»
 - [x] Set komma etter «Blandingsforholdet du har foreslått» i tilbakemeldingstittelen
 - [x] Rett tilbakemeldinga om for lite vatn på bokmål og nynorsk: stor forbokstav etter kolon, utan komma og med «siden»/«sidan»
+- [x] Utelatt «på rad» ved første riktige blandinger: «Du har blandet 1 riktig.»

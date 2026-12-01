@@ -108,8 +108,12 @@ describe("språkvalg via nettadresse", () => {
   it("leser opptellinga med punktum til slutt og «riktige» på begge målformer", () => {
     expect(getCopy("nb").result.streak(0, "riktige")).toBe("Du har blandet 0 riktige på rad.");
     expect(getCopy("nn").result.streak(0, "riktige")).toBe("Du har blanda 0 riktige på rad.");
-    expect(getCopy("nb").result.streak(1, "riktig")).toBe("Du har blandet 1 riktig på rad.");
-    expect(getCopy("nn").result.streak(1, "riktig")).toBe("Du har blanda 1 riktig på rad.");
+    expect(getCopy("nb").result.streak(1, "riktig")).toBe("Du har blandet 1 riktig.");
+    expect(getCopy("nn").result.streak(1, "riktig")).toBe("Du har blanda 1 riktig.");
+    expect(getCopy("nb").result.streak(2, "riktige")).toBe("Du har blandet 2 riktige på rad.");
+    expect(getCopy("nn").result.streak(2, "riktige")).toBe("Du har blanda 2 riktige på rad.");
+    expect(getCopy("nb").result.streak(3, "riktige")).toBe("Du har blandet 3 riktige på rad.");
+    expect(getCopy("nn").result.streak(3, "riktige")).toBe("Du har blanda 3 riktige på rad.");
   });
 
   it("brukar same valgformer som i introteksten i all nynorsk tekst", () => {
