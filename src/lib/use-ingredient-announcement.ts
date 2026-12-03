@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getCopy, type Locale } from "@/lib/i18n";
 import { SACK_KG, sackWord } from "@/lib/mix";
 
-export type FillTool = "bucket" | "measure" | "sack";
+type FillTool = "bucket" | "measure" | "sack";
 export const REPEAT_ANNOUNCEMENT_DELAY_MS = 50;
 export const ANNOUNCEMENT_LIFETIME_MS = 10000;
 

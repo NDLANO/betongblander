@@ -7,20 +7,17 @@ import type { AppCopy } from "@/lib/i18n";
 const MATH_PARTS = /(v\/c-[a-zæøå]+|v\/c|\/|=|kg|KG|\bL\b)/g;
 
 export function MathText({ children, math }: { children: string; math: AppCopy["math"] }) {
+  const spokenBySymbol: Record<string, string> = {
+    "v/c": math.waterCementRatio,
+    "/": math.divide,
+    "=": math.equals,
+    kg: math.kilogram,
+    KG: math.kilogram,
+    L: math.liter,
+  };
+
   return children.split(MATH_PARTS).map((part, index) => {
-    const spoken = /^v\/c-[a-zæøå]+$/.test(part)
-      ? part.replace("/", "")
-      : part === "v/c"
-        ? math.waterCementRatio
-        : part === "/"
-          ? math.divide
-          : part === "="
-            ? math.equals
-            : part === "kg" || part === "KG"
-              ? math.kilogram
-              : part === "L"
-                ? math.liter
-                : undefined;
+    const spoken = /^v\/c-[a-zæøå]+$/.test(part) ? part.replace("/", "") : spokenBySymbol[part];
     if (!spoken) return part;
     return (
       <span key={index}>

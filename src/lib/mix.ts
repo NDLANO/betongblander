@@ -5,9 +5,9 @@ export const MAX_WATER_L = 60;
 export const MAX_CEMENT_KG = 100;
 
 /** Sement tar ca. 0,32 L per kg. */
-export const CEMENT_L_PER_KG = 0.32;
+const CEMENT_L_PER_KG = 0.32;
 /** Grunnoppskrift for 1 m³ betong. */
-export const RECIPE_PER_M3 = {
+const RECIPE_PER_M3 = {
   sandKg: 900,
   stoneKg: 900,
   cementKg: 400,

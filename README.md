@@ -83,14 +83,19 @@ Appen trenger ingen Node-server. Kjør `bun run build:static` for å bygge en re
 
 ```text
 src/
+├── assets/fonts/       # Lokal Satoshi-font (pakkes med relative stier)
+├── components/
+│   ├── MixTrainer.tsx  # Selve blandingsøvingen (delt mellom TanStack Start og statisk S3-bygg)
+│   └── MixArt.tsx      # SVG-grafikk for blandekar og verktøy
 ├── routes/
 │   ├── __root.tsx      # App-shell, språkvalg, feil- og 404-sider
-│   └── index.tsx       # Selve blandingsøvingen
+│   └── index.tsx       # Rute som kobler URL-språk til MixTrainer
 ├── lib/
 │   ├── mix.ts          # Blandingslogikk: v/c-tall, tilslag, klassifisering
 │   ├── i18n.ts         # All tekst på bokmål og nynorsk
 │   ├── math-text.tsx   # Opplesing av regnetegn for skjermlesere
 │   ├── use-ingredient-announcement.ts  # Statusmeldinger ved påfyll og tømming
+│   ├── static-document.ts  # Språk og metadata i statisk S3-bygg
 │   ├── error-page.ts   # Norsk innhold på feilsider
 │   ├── error-capture.ts
 │   └── lovable-error-reporting.ts
@@ -101,9 +106,14 @@ src/
 │   ├── ingredient-announcement.test.tsx
 │   ├── feedback-title.test.tsx
 │   ├── retry-focus.test.tsx
+│   ├── static-document.test.ts
 │   ├── app-routing.test.tsx
 │   └── setup.ts
 └── styles.css          # Design-tokens og animasjoner
+static/
+├── index.html          # HTML-inngang for statisk S3-bygg
+└── main.tsx            # Klientoppstart for statisk S3-bygg
+vite.static.config.ts   # Vite-oppsett for bun run build:static (dist-static/)
 ```
 
 All faglogikk (v/c-beregning, tilslagsmengder, klassifisering av blandingen) ligger i `src/lib/mix.ts` og er dekket av tester i `src/test/mix.test.ts`. All tekst ligger i `src/lib/i18n.ts`, og en test sjekker at bokmål og nynorsk har nøyaktig de samme tekstnøklene.
