@@ -1,0 +1,23 @@
+name: Release
+on:
+  push:
+    branches:
+      - main
+env:
+  AWS_ACCESS_KEY_ID: ${{ secrets.STATISK_TEST_S3_CLIENT_ID }}
+  AWS_DEFAULT_REGION: "eu-west-1"
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.STATISK_TEST_S3_CLIENT_SECRET }}
+  COMPONENT: ${{ github.event.repository.name }}
+jobs:
+  release:
+    name: "Build and push to bucket"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: "Install"
+        run: bun install --frozen-lockfile
+      - name: "Build"
+        run: bun run build:static
+      - name: "Release"
+        run: aws s3 cp dist-static s3://statisk.test.ndla.no/simulering/$COMPONENT/ --recursive
