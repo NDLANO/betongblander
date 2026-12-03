@@ -46,7 +46,7 @@ Valget følger med videre når brukeren navigerer, og det påvirker alt fra over
 - [ESLint](https://eslint.org) og [Prettier](https://prettier.io) for kodekontroll og formatering
 - [GitHub Actions](https://github.com/features/actions) med automatiske kontroller ved push og Pull Request
 - [Vite](https://vite.dev) som byggverktøy
-- Alle fonter laster lokalt (Satoshi fra `public/fonts/`, Source Serif 4 og Source Code Pro via `@fontsource-variable/*`)
+- Alle fonter laster lokalt (Satoshi fra `src/assets/fonts/`, Source Serif 4 og Source Code Pro via `@fontsource-variable/*`)
 
 ## Kom i gang
 
@@ -63,15 +63,21 @@ Appen kjører nå på http://localhost:8080.
 
 ## Scripts
 
-| Kommando             | Beskrivelse                     |
-| -------------------- | ------------------------------- |
-| `bun dev`            | Starter utviklingsserveren      |
-| `bun run build`      | Bygger for produksjon           |
-| `bun run preview`    | Forhåndsviser produksjonsbygget |
-| `bun test`           | Kjører testene                  |
-| `bun run test:watch` | Kjører testene ved hver endring |
-| `bun run lint`       | Sjekker koden med ESLint        |
-| `bun run format`     | Formaterer koden med Prettier   |
+| Kommando                 | Beskrivelse                                        |
+| ------------------------ | -------------------------------------------------- |
+| `bun dev`                | Starter utviklingsserveren                         |
+| `bun run build`          | Bygger fullversjon for TanStack Start / Lovable    |
+| `bun run build:static`   | Bygger rene statiske filer til `dist-static/` (S3) |
+| `bun run preview`        | Forhåndsviser produksjonsbygget                    |
+| `bun run preview:static` | Forhåndsviser det statiske S3-bygget               |
+| `bun test`               | Kjører testene                                     |
+| `bun run test:watch`     | Kjører testene ved hver endring                    |
+| `bun run lint`           | Sjekker koden med ESLint                           |
+| `bun run format`         | Formaterer koden med Prettier                      |
+
+## Statisk publisering (S3 / NDLA static-disk)
+
+Appen trenger ingen Node-server. Kjør `bun run build:static` for å bygge en ren statisk mappe i `dist-static/` med relative filstier (`./`). Last opp hele innholdet i `dist-static/` til ønsket mappe på S3 eller static-disk — appen fungerer både på roten av et domene og i en undermappe, og støtter `?lang=nn` for nynorsk. Merk at `X-Robots-Tag`-headeren fra `src/server.ts` krever server- eller CDN-oppsett, men `<meta name="robots" content="noindex, ...">` og `robots.txt` følger med i de statiske filene.
 
 ## Prosjektstruktur
 

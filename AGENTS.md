@@ -12,7 +12,8 @@
 <!-- LOVABLE:END -->
 
 - Use the existing NDLA primitives for app UI; do not retain an unused parallel component library, to keep maintenance and dependencies small.
-- Self-host NDLA fonts (Satoshi in `public/fonts/`, Source Serif 4 and Source Code Pro via `@fontsource-variable/*`) instead of linking Google Fonts or external CDNs, so page loads make no third-party font requests.
+- Self-host NDLA fonts (Satoshi in `src/assets/fonts/`, Source Serif 4 and Source Code Pro via `@fontsource-variable/*`) instead of linking Google Fonts or external CDNs, so page loads make no third-party font requests and fonts bundle with relative paths for static hosting.
+- Keep the shared `MixTrainer` UI in `src/components/MixTrainer.tsx` so both the TanStack Start route (`src/routes/index.tsx`) and the S3 static build (`vite.static.config.ts` → `dist-static/` with `base: "./"`) render identical app code without duplicating logic or breaking Lovable preview.
 - Land changes through Pull Requests merged with _Squash and merge_ and a descriptive title (e.g. «Legg til tilfeldig startmengde vann»), never a bare «Changes» and never direct pushes to `main`, so the history stays readable and each change is reviewable.
 - Keep recipe scaling and sand/stone totals in `src/lib/mix.ts`; derive UI totals and illustrative loose volume from them so the diagram cannot redefine the recipe or finished concrete yield.
 - Keep all user-facing copy in `src/lib/i18n.ts` keyed by `Locale` (`nb` / `nn`), selected via the root `?lang=` search param, so Bokmål and Nynorsk stay complete and in sync.
