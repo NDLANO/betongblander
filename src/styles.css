@@ -49,6 +49,10 @@
   min-height: 100dvh;
   padding-block: 1.5rem 2.5rem;
 }
+/* Plass til opphavsrettsknappen i øvre høgre hjørne */
+.title {
+  padding-inline-end: 3.5rem;
+}
 .not-found-home {
   display: inline-flex;
   align-items: center;
@@ -406,4 +410,28 @@
   font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 800;
   color: var(--colors-text-strong);
+}
+
+.about {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 30;
+}
+.about__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--colors-stroke-subtle);
+  border-radius: 999px;
+  background: var(--colors-surface-default);
+  color: var(--colors-text-default);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.about__button:hover {
+  border-color: var(--colors-stroke-hover);
+  background: var(--colors-surface-action-subtle-hover);
 }

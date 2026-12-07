@@ -85,6 +85,13 @@ export interface AppCopy {
     cementFull: (total: number, sacks: number, sackLabel: string) => string;
     tubEmptied: (water: number) => string;
   };
+  about: {
+    buttonAria: string;
+    heading: string;
+    text: string;
+    code: string;
+    close: string;
+  };
   notFound: {
     heading: string;
     description: string;
@@ -189,6 +196,13 @@ export const COPY: Record<Locale, AppCopy> = {
         `Blandekaret har allerede maks mengde sement. Det er nå ${total} kilo sement, ${sacks} ${sackLabel}, i blandekaret.`,
       tubEmptied: (water) => `Karet er tømt. Det er nå ${water} liter vann i blandekaret.`,
     },
+    about: {
+      buttonAria: "Vis informasjon om opphavsrett",
+      heading: "Opphavsrett",
+      text: "Tekst og design: CC BY-SA 4.0 Johannes Nag.",
+      code: "Kildekode: GPL-3.0.",
+      close: "Lukk",
+    },
     notFound: {
       heading: "Siden ble ikke funnet",
       description: "Siden du leter etter finnes ikke eller har blitt flyttet.",
@@ -288,6 +302,13 @@ export const COPY: Record<Locale, AppCopy> = {
       cementFull: (total, sacks, sackLabel) =>
         `Blandekaret har allereie maks mengd sement. Det er no ${total} kilo sement, ${sacks} ${sackLabel}, i blandekaret.`,
       tubEmptied: (water) => `Karet er tømt. Det er no ${water} liter vatn i blandekaret.`,
+    },
+    about: {
+      buttonAria: "Vis informasjon om opphavsrett",
+      heading: "Opphavsrett",
+      text: "Tekst og design: CC BY-SA 4.0 Johannes Nag.",
+      code: "Kildekode: GPL-3.0.",
+      close: "Lukk",
     },
     notFound: {
       heading: "Sida blei ikkje funnen",

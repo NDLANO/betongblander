@@ -1,4 +1,19 @@
-import { Button, Heading, MessageBox, PageContainer, Text } from "@ndla/primitives";
+import {
+  Button,
+  DialogBody,
+  DialogCloseTrigger,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogRoot,
+  DialogTitle,
+  DialogTrigger,
+  Heading,
+  MessageBox,
+  PageContainer,
+  Text,
+} from "@ndla/primitives";
 import { CheckboxCircleFill, ErrorWarningFill, ResetLeft, PlayFill, StarFill } from "@ndla/icons";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -311,6 +326,30 @@ export function MixTrainer({ locale }: { locale: Locale }) {
               </span>
             </section>
           </div>
+
+          <DialogRoot size="small">
+            <div className="about">
+              <DialogTrigger asChild>
+                <button type="button" className="about__button" aria-label={t.about.buttonAria}>
+                  <span aria-hidden="true">©</span>
+                </button>
+              </DialogTrigger>
+            </div>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>{t.about.heading}</DialogTitle>
+              </DialogHeader>
+              <DialogBody>
+                <DialogDescription>{t.about.text}</DialogDescription>
+                <Text>{t.about.code}</Text>
+              </DialogBody>
+              <DialogFooter>
+                <DialogCloseTrigger asChild>
+                  <Button variant="secondary">{t.about.close}</Button>
+                </DialogCloseTrigger>
+              </DialogFooter>
+            </DialogContent>
+          </DialogRoot>
         </main>
       </PageContainer>
     </div>
