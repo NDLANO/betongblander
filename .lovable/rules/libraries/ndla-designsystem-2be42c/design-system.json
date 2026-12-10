@@ -1,0 +1,515 @@
+{
+  "meta": {
+    "name": "NDLA Designsystem",
+    "package": "@ws-6f9f20752129081a5f5a/c8f35919-474f-4562-bbc6-aaadcb311635",
+    "version": "1.0.0",
+    "framework": "react",
+    "css_framework": "tailwind",
+    "starter_template": "custom_design_system_tailwind",
+    "theme_files": [
+      "src/styles.css"
+    ],
+    "source_type": "local",
+    "source_manifest": {
+      "#enrichment": "bbda04078684cb95591f609e0a443411edfd34446a1ba2f33db2b1c2b346ff7e",
+      ".gitignore": "6d9e901a692b46a83707c245fb03bc91",
+      ".lovable/project.json": "0da9fa3cb3fd7e5bd4e7ab4a8e280f50",
+      ".prettierignore": "7279a476f196a2da5f7edd18db568dc6",
+      ".prettierrc": "185ef0234746ab738ac1ab6cec5e2bd9",
+      "AGENTS.md": "cd4aaddd7e9daf0229324e68aa944cd7",
+      "DESIGNMANUAL.md": "6312c91e51447ad8f68a3e1175cf1640",
+      "README.md": "15ccc2c959c0bff2136261ce044c418f",
+      "bunfig.toml": "02c11aa7752f7340eb381baf51963668",
+      "components.json": "30d3d035361ce807021f5c54620962e9",
+      "eslint.config.js": "653b9933038bf5dcf6fcfd0889774f99",
+      "package.json": "03430f9b512796ad5c48aebfdd6fdca8",
+      "public/favicon.ico": "9f504444f85a5af2eef9264b02ae40be",
+      "public/fonts/satoshi-400.woff2": "71a6023c087c936859024eb16ec7a519",
+      "public/fonts/satoshi-500.woff2": "cd790237ed63c56b30aa8fb9d99a7563",
+      "public/fonts/satoshi-700.woff2": "d4db658f4dd63bc2d0d84f325a341e29",
+      "public/robots.txt": "f9dff89adf98833e676de2205921996a",
+      "roadmap.md": "cb96b5020b2e246017505a04f70a92e1",
+      "src/components/kviss/fullscreen-button.test.tsx": "ac244e76ef8b8c9ffbe8c8bb3bc5d6bd",
+      "src/components/kviss/fullscreen-button.tsx": "c65c65daaec0c7941affb8831c546a15",
+      "src/components/ui/accordion.tsx": "55f9dda62b4e3913c9b23e5015a86aef",
+      "src/components/ui/alert-dialog.tsx": "96350e949e9b7b674545430a410ab89c",
+      "src/components/ui/alert.tsx": "ef0df752019372e0a5172493ae10d0a5",
+      "src/components/ui/aspect-ratio.tsx": "c5c364545e1b25a94e9e752cd67ad048",
+      "src/components/ui/avatar.tsx": "72989cd32f72c4122802540ef32525a5",
+      "src/components/ui/badge.tsx": "6cd45b455bbecc070bb4c6eac02a24dc",
+      "src/components/ui/breadcrumb.tsx": "bb9ac254f12662b20d5d50b84308bf3a",
+      "src/components/ui/button.tsx": "1d25540606249c01612ac153a3a0ce01",
+      "src/components/ui/calendar.tsx": "d849cc610e2683271f3f1c47d093cf30",
+      "src/components/ui/card.tsx": "470cc7a428ba72117458fe15447cd663",
+      "src/components/ui/carousel.tsx": "e324c68ae00cd5aed49317638abd429a",
+      "src/components/ui/chart.tsx": "6a3baf94f2e89f1f97d4d7a28f3622d2",
+      "src/components/ui/checkbox.tsx": "194cfc24f261a360a368013686d889ba",
+      "src/components/ui/collapsible.tsx": "767631bbc344945c236f185f4078d71d",
+      "src/components/ui/command.tsx": "c42a6ac896b5860f42f8298037765116",
+      "src/components/ui/context-menu.tsx": "a692df58406b9aa71aff121f68d96599",
+      "src/components/ui/dialog.tsx": "ec895c0bf1b53d1b8e76c9cc1bf0e81e",
+      "src/components/ui/drawer.tsx": "8be333e8fd8e42576b1b5f72f07f4337",
+      "src/components/ui/dropdown-menu.tsx": "3c286e93b89b08f550f8f432af80b47d",
+      "src/components/ui/form.tsx": "1b0aa6302b9017ea2a1307c22a1d2983",
+      "src/components/ui/hover-card.tsx": "1442794c5ca2a78d69e4e613b315ed3d",
+      "src/components/ui/input-otp.tsx": "65625f2f1c4d731a760aeed7b54459d1",
+      "src/components/ui/input.tsx": "1042c1a23e5fb676d43ef86249d4d9e9",
+      "src/components/ui/label.tsx": "7e35df4ca8edd0835efd97ca7937ef92",
+      "src/components/ui/menubar.tsx": "74a363e7d773316636fb24360615cfde",
+      "src/components/ui/navigation-menu.tsx": "d2952eadfd7445701d8d3f478dc182bc",
+      "src/components/ui/pagination.tsx": "fac6cdbb4bbf78b273d85cd36d6cbb49",
+      "src/components/ui/popover.tsx": "f18aa1da2144f25ee60795c539c51bcd",
+      "src/components/ui/progress.tsx": "ebe3a8b6485582579ec4e0f12f9a3c49",
+      "src/components/ui/radio-group.tsx": "9e3c6405c4a88fb06dede38dcc9147d8",
+      "src/components/ui/resizable.tsx": "d0ae9b14ae44c958026a0ed9e82d274b",
+      "src/components/ui/scroll-area.tsx": "87b65d3eb26f2b02ff35a7acea585ba5",
+      "src/components/ui/select.tsx": "f4f95962bfb3a6205569a07a0e20910c",
+      "src/components/ui/separator.tsx": "433d163c4ffa00b59398a0c293198b5e",
+      "src/components/ui/sheet.tsx": "8dfbd53d3a4ae284822f42a1b3e64a00",
+      "src/components/ui/sidebar.tsx": "94beaf664df9c3474a2be5f737615dc5",
+      "src/components/ui/skeleton.tsx": "41b182e6e2fc3805960d41e767d4a972",
+      "src/components/ui/slider.tsx": "28f204588846892836d194dcd14b5ae7",
+      "src/components/ui/sonner.tsx": "97f59f60be3413196d095fcbf7383216",
+      "src/components/ui/switch.tsx": "49262f9379e7e03ed93709f4ca4f91e7",
+      "src/components/ui/table.tsx": "7cc889989d53894b659903c73aded96e",
+      "src/components/ui/tabs.tsx": "0aa7741370aa05096f0c7ca7bcd1d4af",
+      "src/components/ui/textarea.tsx": "b3b9706d2311a20694c7da418b87b298",
+      "src/components/ui/toggle-group.tsx": "ac26383acf721d116ca8e3ab5c5355d5",
+      "src/components/ui/toggle.tsx": "1033d783f674b408dd3d1e15a637c07b",
+      "src/components/ui/tooltip.tsx": "67d71db5a1ab935695d1def497f5b8a6",
+      "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
+      "src/hooks/use-presentation-mode.test.tsx": "40ee20e8ecee645979f8537889135394",
+      "src/hooks/use-presentation-mode.ts": "8b7d2e3f715ec31d093d6a52443042c1",
+      "src/lib/error-capture.ts": "f630d9686a9a989170f22eff4de7b30d",
+      "src/lib/error-page.ts": "8da0ddd7569bac2676b9a5c8edff8a36",
+      "src/lib/lovable-error-reporting.ts": "920280997099588d609de792663bcbf0",
+      "src/lib/utils.ts": "d9837f38cc05303254571985e3164050",
+      "src/routeTree.gen.ts": "6c278a80c7c7d379a9edc475e4c8309f",
+      "src/router.tsx": "d448cb947dcf9afe7d0cf849cd6ad7f0",
+      "src/routes/README.md": "b3a2f259b66fd1a11f54b6d5ac83bf57",
+      "src/routes/__root.tsx": "605b9496822f6164538f1d4961e67a78",
+      "src/routes/index.tsx": "6bd26cf95335fd7600b09947fc2522b5",
+      "src/server.ts": "91c9b724fb9ad417dc7702ca0fb39157",
+      "src/start.ts": "9030f90d3c25adb1524fe659ea1eb42b",
+      "src/styles.css": "d9e583a31adc17069f161213d210b7ee",
+      "src/test/app-routing.test.tsx": "dda0393c89450a1e5b7874b424dca80d",
+      "src/test/setup.ts": "ef5807c07db57482ab718e40246688a2",
+      "tsconfig.json": "3d34aff71739a382bec105bad1c6948f",
+      "vite.config.ts": "180b60beec140d99f0bb7ed91fbaa4b4",
+      "vitest.config.ts": "cdf9aff9538e6bc3eb92842264b030a9"
+    },
+    "pipeline_version": 8
+  },
+  "tokens": {
+    "color": [
+      {
+        "name": "--background",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--foreground",
+        "raw": "oklch(0.21 0.006 286)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--card",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--card-foreground",
+        "raw": "oklch(0.21 0.006 286)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--popover",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--popover-foreground",
+        "raw": "oklch(0.21 0.006 286)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary",
+        "raw": "oklch(0.27 0.11 286)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary-strong",
+        "raw": "oklch(0.21 0.09 286)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary-foreground",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--on-bright",
+        "raw": "oklch(0.27 0.11 286)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--secondary",
+        "raw": "oklch(0.94 0.04 305)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--secondary-foreground",
+        "raw": "oklch(0.27 0.11 286)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted",
+        "raw": "oklch(0.965 0.01 300)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted-foreground",
+        "raw": "oklch(0.45 0.03 286)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--accent",
+        "raw": "oklch(0.93 0.05 305)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--accent-foreground",
+        "raw": "oklch(0.27 0.11 286)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--destructive",
+        "raw": "oklch(0.52 0.18 12)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--destructive-foreground",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--success",
+        "raw": "oklch(0.5 0.13 152)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--success-foreground",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--border",
+        "raw": "oklch(0.9 0.02 295)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--input",
+        "raw": "oklch(0.84 0.03 295)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--ring",
+        "raw": "oklch(0.27 0.11 286)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--motivasjon",
+        "raw": "oklch(0.77 0.13 305)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--nyskapende",
+        "raw": "oklch(0.86 0.18 152)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--kvalitet",
+        "raw": "oklch(0.75 0.12 225)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--inspirerende",
+        "raw": "oklch(0.72 0.15 10)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--leken",
+        "raw": "oklch(0.93 0.14 100)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar",
+        "raw": "oklch(0.965 0.01 300)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--chart-1",
+        "raw": "oklch(0.77 0.13 305)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--chart-2",
+        "raw": "oklch(0.86 0.18 152)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--chart-3",
+        "raw": "oklch(0.75 0.12 225)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--chart-4",
+        "raw": "oklch(0.72 0.15 10)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--chart-5",
+        "raw": "oklch(0.93 0.14 100)",
+        "source": "src/styles.css"
+      }
+    ],
+    "typography": [
+      {
+        "name": "--font-sans",
+        "raw": "\"Satoshi\", Arial, sans-serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--font-display",
+        "raw": "\"Satoshi\", Arial, sans-serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--font-serif",
+        "raw": "\"Source Serif 4\", \"Source Serif Pro\", serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--font-mono",
+        "raw": "\"Source Code Pro\", monospace",
+        "source": "src/styles.css"
+      }
+    ],
+    "radius": [
+      {
+        "name": "--radius-sm",
+        "raw": "calc(var(--radius) - 2px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-lg",
+        "raw": "calc(var(--radius) + 2px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-xl",
+        "raw": "calc(var(--radius) + 6px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-2xl",
+        "raw": "calc(var(--radius) + 10px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-3xl",
+        "raw": "calc(var(--radius) + 14px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-4xl",
+        "raw": "calc(var(--radius) + 18px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius",
+        "raw": "0.25rem",
+        "source": "src/styles.css"
+      }
+    ],
+    "shadow": [
+      {
+        "name": "--shadow-hard",
+        "raw": "0 1px 2px oklch(0.27 0.11 286 / 0.08),\n    0 2px 8px oklch(0.27 0.11 286 / 0.06)",
+        "source": "src/styles.css"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "FullscreenButton",
+      "file": "src/components/kviss/fullscreen-button",
+      "import_path": "",
+      "props": [
+        {
+          "name": "embeddedLabel",
+          "type": "string",
+          "default": "Åpne i eget vindu"
+        },
+        {
+          "name": "fullscreenLabel",
+          "type": "string",
+          "default": "Åpne i fullskjerm"
+        },
+        {
+          "name": "exitLabel",
+          "type": "string",
+          "default": "Gå ut av fullskjerm"
+        }
+      ]
+    },
+    {
+      "name": "Alert",
+      "file": "src/components/ui/alert",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "default",
+            "destructive",
+            "success"
+          ],
+          "default": "default"
+        }
+      ]
+    },
+    {
+      "name": "AlertTitle",
+      "file": "src/components/ui/alert",
+      "import_path": ""
+    },
+    {
+      "name": "AlertDescription",
+      "file": "src/components/ui/alert",
+      "import_path": ""
+    },
+    {
+      "name": "Badge",
+      "file": "src/components/ui/badge",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "default",
+            "secondary",
+            "destructive",
+            "success",
+            "outline",
+            "motivasjon",
+            "nyskapende",
+            "kvalitet",
+            "inspirerende",
+            "leken"
+          ],
+          "default": "default"
+        }
+      ]
+    },
+    {
+      "name": "Button",
+      "file": "src/components/ui/button",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "default",
+            "destructive",
+            "outline",
+            "secondary",
+            "success",
+            "ghost",
+            "link"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "default",
+            "sm",
+            "lg",
+            "icon"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "Card",
+      "file": "src/components/ui/card",
+      "import_path": ""
+    },
+    {
+      "name": "CardHeader",
+      "file": "src/components/ui/card",
+      "import_path": ""
+    },
+    {
+      "name": "CardFooter",
+      "file": "src/components/ui/card",
+      "import_path": ""
+    },
+    {
+      "name": "CardTitle",
+      "file": "src/components/ui/card",
+      "import_path": ""
+    },
+    {
+      "name": "CardDescription",
+      "file": "src/components/ui/card",
+      "import_path": ""
+    },
+    {
+      "name": "CardContent",
+      "file": "src/components/ui/card",
+      "import_path": ""
+    },
+    {
+      "name": "Checkbox",
+      "file": "src/components/ui/checkbox",
+      "import_path": ""
+    },
+    {
+      "name": "Input",
+      "file": "src/components/ui/input",
+      "import_path": ""
+    },
+    {
+      "name": "Progress",
+      "file": "src/components/ui/progress",
+      "import_path": ""
+    },
+    {
+      "name": "RadioGroup",
+      "file": "src/components/ui/radio-group",
+      "import_path": ""
+    },
+    {
+      "name": "RadioGroupItem",
+      "file": "src/components/ui/radio-group",
+      "import_path": ""
+    },
+    {
+      "name": "Textarea",
+      "file": "src/components/ui/textarea",
+      "import_path": ""
+    }
+  ]
+}

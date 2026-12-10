@@ -1,0 +1,59 @@
+import { Maximize2, Minimize2 } from "lucide-react";
+import { useEffect, useState } from "react";
+
+import { Button, type ButtonProps } from "@/design-system/ndla-designsystem-2be42c/components/ui/button";
+
+export interface FullscreenButtonProps
+  extends Omit<ButtonProps, "children" | "onClick" | "size" | "variant"> {
+  embeddedLabel?: string;
+  fullscreenLabel?: string;
+  exitLabel?: string;
+}
+
+export function FullscreenButton({
+  embeddedLabel = "Åpne i eget vindu",
+  fullscreenLabel = "Åpne i fullskjerm",
+  exitLabel = "Gå ut av fullskjerm",
+  type = "button",
+  ...props
+}: FullscreenButtonProps) {
+  const [embedded, setEmbedded] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
+
+  useEffect(() => {
+    const update = () => {
+      setEmbedded(window.self !== window.top);
+      setFullscreen(document.fullscreenElement !== null);
+    };
+    update();
+    document.addEventListener("fullscreenchange", update);
+    return () => document.removeEventListener("fullscreenchange", update);
+  }, []);
+
+  const label = embedded ? embeddedLabel : fullscreen ? exitLabel : fullscreenLabel;
+  const Icon = fullscreen ? Minimize2 : Maximize2;
+
+  return (
+    <Button
+      type={type}
+      variant="outline"
+      size="icon"
+      aria-label={label}
+      title={label}
+      onClick={() => {
+        // Nettleseren kan ikke alltid gi en innbygd iframe fullskjerm direkte.
+        // Åpne derfor samme visning i eget vindu først, med samme brukerklikk.
+        if (window.self !== window.top) {
+          window.open(window.location.href, "_blank", "noopener");
+        } else if (!document.fullscreenElement) {
+          void document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          void document.exitFullscreen?.().catch(() => {});
+        }
+      }}
+      {...props}
+    >
+      <Icon aria-hidden="true" />
+    </Button>
+  );
+}
