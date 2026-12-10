@@ -43,12 +43,12 @@ Valget følger med videre når brukeren navigerer, og det påvirker alt fra over
 ## Teknologi
 
 - [React 19](https://react.dev) med [TanStack Start](https://tanstack.com/start) (SSR, filbasert ruting)
-- [Tailwind CSS 4](https://tailwindcss.com) med [NDLAs designsystem](https://design.ndla.no) (`@ndla/primitives`, `@ndla/preset-panda`, `@ndla/icons`)
+- [Tailwind CSS 4](https://tailwindcss.com) med [NDLAs designsystem](https://design.ndla.no) (lokal kopi i `src/design-system/ndla-designsystem-2be42c/`)
 - [Vitest](https://vitest.dev) og [Testing Library](https://testing-library.com) for enhetstester
 - [ESLint](https://eslint.org) og [Prettier](https://prettier.io) for kodekontroll og formatering
 - [GitHub Actions](https://github.com/features/actions) med automatiske kontroller ved push og Pull Request
 - [Vite](https://vite.dev) som byggverktøy
-- Alle fonter laster lokalt (Satoshi fra `src/assets/fonts/`, Source Serif 4 og Source Code Pro via `@fontsource-variable/*`)
+- Alle fonter laster lokalt (Satoshi fra `src/assets/fonts/`, Source Serif 4 og Source Code Pro via `@fontsource/*`)
 
 ## Kom i gang
 
@@ -86,6 +86,7 @@ Appen trenger ingen Node-server. Kjør `bun run build:static` for å bygge en re
 ```text
 src/
 ├── assets/fonts/       # Lokal Satoshi-font (pakkes med relative stier)
+├── design-system/       # Tilkoblet NDLA-designsystem (leverandørkode)
 ├── components/
 │   ├── MixTrainer.tsx  # Selve blandingsøvingen (delt mellom TanStack Start og statisk S3-bygg)
 │   └── MixArt.tsx      # SVG-grafikk for blandekar og verktøy
@@ -135,3 +136,9 @@ Prosjektet er koblet til [Lovable](https://lovable.dev). Endringer som pushes ti
 ## Lisens
 
 Tekst og design er lisensiert under [Creative Commons Navngivelse-DelPåSammeVilkår 4.0 Internasjonal (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.no). Se [LICENSE](./LICENSE) for fullstendig lisenstekst. Kildekoden er lisensiert under [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html). Opphavsinformasjonen vises også i appen via ©-knappen i nedre høyre hjørne.
+
+## Tilkoblet designsystem
+
+Appen bruker knapper, tilbakemeldinger og tema fra det tilkoblede NDLA-designsystemet. Leverandørfilene endres ikke lokalt. Opphavsrett vises i en innebygd HTML-dialog med Escape og fokusretur. Appens fontdefinisjoner peker temaets Satoshi-filer til den eksisterende lokale fonten, slik at også det statiske bygget har relative fontstier.
+
+Nye pakker er bare designsystemets nødvendige Radix-komponenter (MIT), klasseverktøy (MIT), Lucide-ikoner (ISC), animasjonsstil (MIT) og Fontsource-fontpakker (SIL OFL). De erstatter de tidligere NDLA-pakkene; ingen nye eksterne kjøretidstjenester er innført.

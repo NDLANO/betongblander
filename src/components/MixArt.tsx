@@ -3,17 +3,17 @@ import { cementVolume, type MixResult } from "@/lib/mix";
 export type Phase = "fill" | "mixing" | "done";
 
 const C = {
-  water: "var(--colors-blue-500)",
-  waterLight: "var(--colors-blue-200)",
-  cement: "var(--colors-grey-500)",
-  cementLight: "var(--colors-grey-300)",
-  dark: "var(--colors-grey-700)",
-  tub: "var(--colors-grey-800)",
-  wet: "var(--colors-grey-400)",
-  shine: "var(--colors-grey-100)",
-  wood: "var(--colors-grey-500)",
-  sand: "var(--colors-grey-300)",
-  stone: "var(--colors-grey-600)",
+  water: "var(--kvalitet)",
+  waterLight: "var(--secondary)",
+  cement: "var(--muted-foreground)",
+  cementLight: "var(--border)",
+  dark: "var(--foreground)",
+  tub: "var(--primary)",
+  wet: "var(--input)",
+  shine: "var(--card)",
+  wood: "var(--muted-foreground)",
+  sand: "var(--border)",
+  stone: "var(--muted-foreground)",
 };
 
 // Illustrert løst volum: maks vann (60 L) + sement (32 L) + tilslag (450 / 1,6 L) = 373,25 L.

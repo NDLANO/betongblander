@@ -27,4 +27,14 @@ describe("opphavsrettsknapp", () => {
       expect(about.close).toBe("Lukk");
     }
   });
+
+  it("lukker dialogen og returnerer fokus til opphavsrettsknappen", async () => {
+    render(<MixTrainer locale="nb" />);
+    const trigger = screen.getByRole("button", { name: "Vis informasjon om opphavsrett" });
+    fireEvent.click(trigger);
+    await screen.findByRole("dialog");
+    fireEvent.click(screen.getByRole("button", { name: "Lukk" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
 });

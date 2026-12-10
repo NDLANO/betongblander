@@ -348,7 +348,7 @@ Behandler appen personopplysninger?   Nei
 Godkjent KI-tjeneste (hvis noen): Ingen – appen bruker ikke KI
 Avvik fra standarden (begrunnelse og hvem som godkjente):
   - Bun og bun.lock i stedet for npm/package-lock.json (prosjektoppsett fra Lovable) – TODO godkjenning
-  - Tailwind CSS 4 og TanStack Start (Lovable-mal) ved siden av @ndla/primitives – TODO godkjenning
+  - Tailwind CSS 4 og TanStack Start (Lovable-mal) – TODO godkjenning
   - Tekst i src/lib/i18n.ts i stedet for nb.json/nn.json; en test sjekker like nøkler
   - Mappestruktur components/ og lib/ i stedet for features/ (appen er liten)
 Andre kommandoer: bun run build:static, bun run preview:static
@@ -356,8 +356,9 @@ Andre kommandoer: bun run build:static, bun run preview:static
 
 ### Tekniske regler for dette repoet
 
-- Use the existing NDLA primitives for app UI; do not retain an unused parallel component library, to keep maintenance and dependencies small.
-- Self-host NDLA fonts (Satoshi in `src/assets/fonts/`, Source Serif 4 and Source Code Pro via `@fontsource-variable/*`) instead of linking Google Fonts or external CDNs, so page loads make no third-party font requests and fonts bundle with relative paths for static hosting.
+- Use the attached local NDLA design-system components and theme; keep vendor files untouched and exclude them from app lint, so managed updates remain safe.
+- Use a native HTML dialog for copyright because the attached library has no dialog; preserve Escape, focus return, and the last-position copyright trigger.
+- Override Satoshi font sources with the relative local font and keep static URL aliases; bundle Fontsource locally to avoid external font requests.
 - Keep the shared `MixTrainer` UI in `src/components/MixTrainer.tsx` so both the TanStack Start route (`src/routes/index.tsx`) and the S3 static build (`vite.static.config.ts` → `dist-static/` with `base: "./"`) render identical app code without duplicating logic or breaking Lovable preview.
 - Land changes through Pull Requests merged with _Squash and merge_ and a descriptive title (e.g. «Legg til tilfeldig startmengde vann»), never a bare «Changes» and never direct pushes to `main`, so the history stays readable and each change is reviewable.
 - Keep recipe scaling and sand/stone totals in `src/lib/mix.ts`; derive UI totals and illustrative loose volume from them so the diagram cannot redefine the recipe or finished concrete yield.

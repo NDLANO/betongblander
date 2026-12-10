@@ -1,20 +1,11 @@
+import { Alert, Button } from "@/design-system/ndla-designsystem-2be42c";
 import {
-  Button,
-  DialogBody,
-  DialogCloseTrigger,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogRoot,
-  DialogTitle,
-  DialogTrigger,
-  Heading,
-  MessageBox,
-  PageContainer,
-  Text,
-} from "@ndla/primitives";
-import { CheckboxCircleFill, ErrorWarningFill, ResetLeft, PlayFill, StarFill } from "@ndla/icons";
+  CircleCheck as CheckboxCircleFill,
+  TriangleAlert as ErrorWarningFill,
+  RotateCcw as ResetLeft,
+  Play as PlayFill,
+  Star as StarFill,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
   BUCKET_L,
@@ -54,6 +45,8 @@ export function MixTrainer({ locale }: { locale: Locale }) {
   const [startWater, setStartWater] = useState(0);
   const lastToolButtonRef = useRef<HTMLButtonElement | null>(null);
   const fillHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const aboutDialogRef = useRef<HTMLDialogElement | null>(null);
+  const aboutButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const w = randomStartWater();
@@ -137,17 +130,15 @@ export function MixTrainer({ locale }: { locale: Locale }) {
       >
         {fillAnnouncement}
       </div>
-      <PageContainer padding="none">
+      <div className="app-container">
         <main>
           <header>
-            <Heading asChild textStyle="heading.large">
-              <h1 className="title">
-                <MathText math={t.math}>{t.header.title}</MathText>
-              </h1>
-            </Heading>
-            <Text className="lead">
+            <h1 className="title">
+              <MathText math={t.math}>{t.header.title}</MathText>
+            </h1>
+            <p className="lead">
               <MathText math={t.math}>{t.header.lead}</MathText>
-            </Text>
+            </p>
             <div className="formula">
               <span>
                 <MathText math={t.math}>{"v/c ="}</MathText>
@@ -170,46 +161,49 @@ export function MixTrainer({ locale }: { locale: Locale }) {
                 {t.fill.heading}
               </h2>
               {phase === "fill" && !hasFilled && (
-                <Text className="start-hint">
+                <p className="start-hint">
                   {t.fill.startHintBefore}
                   <strong>{t.fill.startHintAmount(startWater)}</strong>
                   {t.fill.startHintAfter}
-                </Text>
+                </p>
               )}
               <div className="tools">
-                <button
-                  type="button"
-                  className="tool"
-                  aria-label={bucketAria}
-                  disabled={locked}
-                  onClick={(event) => addWater(BUCKET_L, event.currentTarget)}
-                >
+                <div className="tool-item">
                   <BucketArt />
-                  <strong>{t.fill.bucketLabel}</strong>
+                  <Button
+                    type="button"
+                    aria-label={bucketAria}
+                    disabled={locked}
+                    onClick={(event) => addWater(BUCKET_L, event.currentTarget)}
+                  >
+                    <strong>{t.fill.bucketLabel}</strong>
+                  </Button>
                   <small>{t.fill.bucketDelta}</small>
-                </button>
-                <button
-                  type="button"
-                  className="tool"
-                  aria-label={measureAria}
-                  disabled={locked}
-                  onClick={(event) => addWater(MEASURE_L, event.currentTarget)}
-                >
+                </div>
+                <div className="tool-item">
                   <MeasureArt />
-                  <strong>{t.fill.measureLabel}</strong>
+                  <Button
+                    type="button"
+                    aria-label={measureAria}
+                    disabled={locked}
+                    onClick={(event) => addWater(MEASURE_L, event.currentTarget)}
+                  >
+                    <strong>{t.fill.measureLabel}</strong>
+                  </Button>
                   <small>{t.fill.measureDelta}</small>
-                </button>
-                <button
-                  type="button"
-                  className="tool"
-                  aria-label={sackAria}
-                  disabled={locked}
-                  onClick={(event) => addCement(SACK_KG, event.currentTarget)}
-                >
+                </div>
+                <div className="tool-item">
                   <SackArt />
-                  <strong>{t.fill.sackLabel}</strong>
+                  <Button
+                    type="button"
+                    aria-label={sackAria}
+                    disabled={locked}
+                    onClick={(event) => addCement(SACK_KG, event.currentTarget)}
+                  >
+                    <strong>{t.fill.sackLabel}</strong>
+                  </Button>
                   <small>{t.fill.sackDelta}</small>
-                </button>
+                </div>
               </div>
 
               <h2 className="panel__subheading">{t.fill.tallyHeading}</h2>
@@ -247,9 +241,16 @@ export function MixTrainer({ locale }: { locale: Locale }) {
                     <MathText math={t.math}>{`v/c = ${water} / ${cement} = `}</MathText>
                     <strong>{fmt(vc)}</strong>
                   </span>
-                  <div className="meter" aria-hidden="true">
-                    <div className="meter__pin" style={{ left: `${pin}%` }} />
-                  </div>
+                  <svg
+                    className="meter"
+                    viewBox="0 0 100 10"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <rect width="100" height="10" fill="var(--muted)" />
+                    <rect x="40" width="30" height="10" fill="var(--nyskapende)" />
+                    <line x1={pin} x2={pin} y1="0" y2="10" stroke="var(--primary)" />
+                  </svg>
                   <div className="meter__scale">
                     <span>0</span>
                     <span>0,4</span>
@@ -274,7 +275,7 @@ export function MixTrainer({ locale }: { locale: Locale }) {
                     {streakText}
                   </p>
                 )}
-                <Button variant="secondary" onClick={reset}>
+                <Button variant="outline" onClick={reset}>
                   <ResetLeft /> {phase === "done" ? t.fill.retryButton : t.fill.emptyTubButton}
                 </Button>
               </div>
@@ -295,9 +296,13 @@ export function MixTrainer({ locale }: { locale: Locale }) {
                 />
               </div>
               <div role="status" aria-live="polite" aria-atomic="true">
-                {phase === "mixing" && <Text className="feedback">{t.result.mixingStatus}</Text>}
+                {phase === "mixing" && <p className="feedback">{t.result.mixingStatus}</p>}
                 {phase === "done" && (
-                  <MessageBox variant={feedback.variant} className="feedback pop">
+                  <Alert
+                    role="status"
+                    variant={feedback.variant === "success" ? "success" : "default"}
+                    className="feedback pop"
+                  >
                     <div>
                       <div className="feedback__title">
                         {result === "ok" ? (
@@ -318,7 +323,7 @@ export function MixTrainer({ locale }: { locale: Locale }) {
                         <MathText math={t.math}>{t.result.screenReaderExplanation}</MathText>
                       </p>
                     </div>
-                  </MessageBox>
+                  </Alert>
                 )}
               </div>
               <span className="streak" role="status" aria-hidden={phase === "done"}>
@@ -327,31 +332,38 @@ export function MixTrainer({ locale }: { locale: Locale }) {
             </section>
           </div>
 
-          <DialogRoot size="small">
-            <div className="about">
-              <DialogTrigger asChild>
-                <button type="button" className="about__button" aria-label={t.about.buttonAria}>
-                  <span aria-hidden="true">©</span>
-                </button>
-              </DialogTrigger>
+          <dialog
+            ref={aboutDialogRef}
+            className="about-dialog"
+            aria-labelledby="about-title"
+            aria-describedby="about-description"
+            onClose={() => aboutButtonRef.current?.focus()}
+          >
+            <h2 id="about-title" className="about-dialog__title">
+              {t.about.heading}
+            </h2>
+            <p id="about-description">{t.about.text}</p>
+            <p>{t.about.code}</p>
+            <div className="about-dialog__actions">
+              <Button variant="outline" onClick={() => aboutDialogRef.current?.close()}>
+                {t.about.close}
+              </Button>
             </div>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>{t.about.heading}</DialogTitle>
-              </DialogHeader>
-              <DialogBody>
-                <DialogDescription>{t.about.text}</DialogDescription>
-                <Text>{t.about.code}</Text>
-              </DialogBody>
-              <DialogFooter>
-                <DialogCloseTrigger asChild>
-                  <Button variant="secondary">{t.about.close}</Button>
-                </DialogCloseTrigger>
-              </DialogFooter>
-            </DialogContent>
-          </DialogRoot>
+          </dialog>
+          <div className="about">
+            <Button
+              ref={aboutButtonRef}
+              type="button"
+              variant="outline"
+              size="icon"
+              aria-label={t.about.buttonAria}
+              onClick={() => aboutDialogRef.current?.showModal()}
+            >
+              <span aria-hidden="true">©</span>
+            </Button>
+          </div>
         </main>
-      </PageContainer>
+      </div>
     </div>
   );
 }

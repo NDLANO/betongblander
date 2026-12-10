@@ -17,6 +17,7 @@ export default tseslint.config(
       ".tanstack",
       ".nitro",
       "src/routeTree.gen.ts",
+      "src/design-system/**",
     ],
   },
   {

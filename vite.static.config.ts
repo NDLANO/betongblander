@@ -14,6 +14,18 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(projectRoot, "src"),
+      "/fonts/satoshi-400.woff2": path.resolve(
+        projectRoot,
+        "src/assets/fonts/Satoshi-Variable.woff2",
+      ),
+      "/fonts/satoshi-500.woff2": path.resolve(
+        projectRoot,
+        "src/assets/fonts/Satoshi-Variable.woff2",
+      ),
+      "/fonts/satoshi-700.woff2": path.resolve(
+        projectRoot,
+        "src/assets/fonts/Satoshi-Variable.woff2",
+      ),
     },
   },
   css: {
