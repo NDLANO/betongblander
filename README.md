@@ -15,7 +15,7 @@ En interaktiv øving for byggfag vg1 der elevene blander vann og sement i et bla
 - v/c-måler med målområdet 0,4–0,7
 - Teller for riktige blandinger på rad
 - Bokmål og nynorsk, valgt via nettadressen
-- ©-knapp i øvre høyre hjørne som viser opphavsinformasjonen
+- ©-knapp i nedre høyre hjørne som viser opphavsinformasjonen
 - Tilbakemeldingstekstene leses opp av skjermlesere og følger samme språkvalg
 
 ## Språk: bokmål og nynorsk
@@ -134,4 +134,4 @@ Prosjektet er koblet til [Lovable](https://lovable.dev). Endringer som pushes ti
 
 ## Lisens
 
-Tekst og design er lisensiert under [Creative Commons Navngivelse-DelPåSammeVilkår 4.0 Internasjonal (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.no). Se [LICENSE](./LICENSE) for fullstendig lisenstekst. Kildekoden er lisensiert under [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html). Opphavsinformasjonen vises også i appen via ©-knappen i øvre høyre hjørne.
+Tekst og design er lisensiert under [Creative Commons Navngivelse-DelPåSammeVilkår 4.0 Internasjonal (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.no). Se [LICENSE](./LICENSE) for fullstendig lisenstekst. Kildekoden er lisensiert under [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html). Opphavsinformasjonen vises også i appen via ©-knappen i nedre høyre hjørne.
