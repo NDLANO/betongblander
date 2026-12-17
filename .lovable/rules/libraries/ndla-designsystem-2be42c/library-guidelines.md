@@ -9,7 +9,7 @@
 
 The design system exports these components — import them from `@/design-system/ndla-designsystem-2be42c` and compose them before building anything from scratch:
 
-`AlertDescription`, `AlertTitle`, `Alert`, `Badge`, `Button`, `CardContent`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`, `Card`, `Checkbox`, `FullscreenButton`, `Input`, `Progress`, `RadioGroupItem`, `RadioGroup`, `Textarea`
+`AlertDescription`, `AlertDialogAction`, `AlertDialogCancel`, `AlertDialogContent`, `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogHeader`, `AlertDialogOverlay`, `AlertDialogPortal`, `AlertDialogTitle`, `AlertDialogTrigger`, `AlertDialog`, `AlertTitle`, `Alert`, `Badge`, `Button`, `CardContent`, `CardDescription`, `CardFooter`, `CardHeader`, `CardTitle`, `Card`, `Checkbox`, `DialogClose`, `DialogContent`, `DialogDescription`, `DialogFooter`, `DialogHeader`, `DialogOverlay`, `DialogPortal`, `DialogTitle`, `DialogTrigger`, `Dialog`, `FullscreenButton`, `Input`, `Progress`, `RadioGroupItem`, `RadioGroup`, `Textarea`
 
 Per-component details (import stanzas, props, variants, examples) live in `.lovable/rules/libraries/ndla-designsystem-2be42c/components.md` — on disk, not auto-loaded. Read that file or the component source when the name alone isn't enough.
 

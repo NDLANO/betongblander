@@ -1,5 +1,4 @@
 [[libraries]]
-  name = "NDLA Designsystem"
-  project_id = "c8f35919-474f-4562-bbc6-aaadcb311635"
-  slug = "ndla-designsystem-2be42c"
-  version = "1.0.0"
+project_id = "c8f35919-474f-4562-bbc6-aaadcb311635"
+version = "1.3.0"
+slug = "ndla-designsystem-2be42c"

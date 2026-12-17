@@ -13,6 +13,7 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 
 | Name | CSS variable |
 |---|---|
+| `dialog-backdrop` | `--dialog-backdrop` |
 | `background` | `--background` |
 | `foreground` | `--foreground` |
 | `card` | `--card` |
@@ -59,6 +60,16 @@ Typography classes (`font-*` for families, `text-*` for sizes):
 | `font-serif` | `--font-serif` |
 | `font-mono` | `--font-mono` |
 
+## Spacing
+
+Apply with any spacing utility: `p-<name>`, `m-<name>`, `gap-<name>`, `space-<name>`, `w-<name>`, `h-<name>`, etc.
+
+| Name | CSS variable |
+|---|---|
+| — | `--dialog-padding` |
+| — | `--dialog-gap` |
+| — | `--dialog-border-width` |
+
 ## Border Radius
 
 Border-radius classes:
@@ -80,6 +91,16 @@ Box-shadow classes:
 | Class | CSS variable |
 |---|---|
 | `shadow-hard` | `--shadow-hard` |
+
+## Other
+
+Reference via `var(--name)` in inline styles or CSS.
+
+| CSS variable |
+|---|
+| `--dialog-max-width` |
+| `--dialog-gutter` |
+| `--dialog-close-size` |
 
 
 

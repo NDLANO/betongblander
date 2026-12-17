@@ -2,22 +2,29 @@
   "meta": {
     "name": "NDLA Designsystem",
     "package": "@ws-6f9f20752129081a5f5a/c8f35919-474f-4562-bbc6-aaadcb311635",
-    "version": "1.0.0",
+    "version": "1.3.0",
     "framework": "react",
     "css_framework": "tailwind",
-    "starter_template": "custom_design_system_tailwind",
+    "starter_template": "custom_design_system",
     "theme_files": [
       "src/styles.css"
     ],
     "source_type": "local",
     "source_manifest": {
-      "#enrichment": "bbda04078684cb95591f609e0a443411edfd34446a1ba2f33db2b1c2b346ff7e",
+      "#enrichment": "bbd7bfd3ade85a4b68ef1ff35cf6db3c5252b2fecaba1fa92e278bbf08b16a4e",
+      ".agents/skills/ndla-nytt-prosjekt/SKILL.md": "93c145cdc01c9835956b82958d9f8ebc",
+      ".agents/skills/ndla-nytt-prosjekt/references/ndla-data.md": "4fd705ce2924081444a55227577e6115",
+      ".agents/skills/ndla-nytt-prosjekt/references/prosjektmal.md": "67b530f61af4a819dfee156c6c87ace9",
       ".gitignore": "6d9e901a692b46a83707c245fb03bc91",
+      ".lovable/designmanual.md": "84ca919b68150970a7b88217c106b4c6",
+      ".lovable/meta.yaml": "77fd838353a70836e811a6991e45a92c",
       ".lovable/project.json": "0da9fa3cb3fd7e5bd4e7ab4a8e280f50",
+      ".lovable/sources.yaml": "5fd6523c145638df3f2fcfd110718f4d",
+      ".lovable/system.md": "5c8a2cca7f65cc02395c5887954d66dc",
       ".prettierignore": "7279a476f196a2da5f7edd18db568dc6",
       ".prettierrc": "185ef0234746ab738ac1ab6cec5e2bd9",
-      "AGENTS.md": "cd4aaddd7e9daf0229324e68aa944cd7",
-      "DESIGNMANUAL.md": "6312c91e51447ad8f68a3e1175cf1640",
+      "AGENTS.md": "8f95e389e67e4fb9a6cfeac611cc63fe",
+      "DESIGNMANUAL.md": "84ca919b68150970a7b88217c106b4c6",
       "README.md": "15ccc2c959c0bff2136261ce044c418f",
       "bunfig.toml": "02c11aa7752f7340eb381baf51963668",
       "components.json": "30d3d035361ce807021f5c54620962e9",
@@ -28,11 +35,48 @@
       "public/fonts/satoshi-500.woff2": "cd790237ed63c56b30aa8fb9d99a7563",
       "public/fonts/satoshi-700.woff2": "d4db658f4dd63bc2d0d84f325a341e29",
       "public/robots.txt": "f9dff89adf98833e676de2205921996a",
-      "roadmap.md": "cb96b5020b2e246017505a04f70a92e1",
-      "src/components/kviss/fullscreen-button.test.tsx": "ac244e76ef8b8c9ffbe8c8bb3bc5d6bd",
-      "src/components/kviss/fullscreen-button.tsx": "c65c65daaec0c7941affb8831c546a15",
+      "roadmap.md": "6c183a6c2bf6ae117b5b482284311fa8",
+      "src/assets/fonts/satoshi-400.woff2": "71a6023c087c936859024eb16ec7a519",
+      "src/assets/fonts/satoshi-500.woff2": "cd790237ed63c56b30aa8fb9d99a7563",
+      "src/assets/fonts/satoshi-700.woff2": "d4db658f4dd63bc2d0d84f325a341e29",
+      "src/assets/fonts/source-code-pro-LICENSE.txt": "4538a5afdd18ccebd224405ffe3dee4b",
+      "src/assets/fonts/source-code-pro-cyrillic-400-normal.woff2": "ae2e56362358f1a74b9d0dcf496243d8",
+      "src/assets/fonts/source-code-pro-cyrillic-600-normal.woff2": "74147a9d776eef5d4ce208dcc5d7546d",
+      "src/assets/fonts/source-code-pro-cyrillic-ext-400-normal.woff2": "4b3d8342ea9bf25531a34691c5f28e35",
+      "src/assets/fonts/source-code-pro-cyrillic-ext-600-normal.woff2": "5e12d431ace2fdc0a3d2d31de94e7b00",
+      "src/assets/fonts/source-code-pro-greek-400-normal.woff2": "5994633230370b603610753f4dc61268",
+      "src/assets/fonts/source-code-pro-greek-600-normal.woff2": "c25be234c962ec82b2bebc81de13a5e4",
+      "src/assets/fonts/source-code-pro-greek-ext-400-normal.woff2": "c5feada03118b0e1c673d6f7db3e11bb",
+      "src/assets/fonts/source-code-pro-greek-ext-600-normal.woff2": "faed121162d5b23ec2079000fe0d8e4a",
+      "src/assets/fonts/source-code-pro-latin-400-normal.woff2": "45a9e965b61ba3b6b4697c14ddae442c",
+      "src/assets/fonts/source-code-pro-latin-600-normal.woff2": "df97cab73b83a4355ad1d758592d4990",
+      "src/assets/fonts/source-code-pro-latin-ext-400-normal.woff2": "704eccdf11f0a6e5fd581ead11c800d5",
+      "src/assets/fonts/source-code-pro-latin-ext-600-normal.woff2": "60265cdbe79403b8429cf68f78f150bb",
+      "src/assets/fonts/source-code-pro-vietnamese-400-normal.woff2": "a627db52364d327f3dad9e18b7911991",
+      "src/assets/fonts/source-code-pro-vietnamese-600-normal.woff2": "64c74d52c7252b43098f8ffe55b0bf96",
+      "src/assets/fonts/source-serif-4-LICENSE.txt": "4538a5afdd18ccebd224405ffe3dee4b",
+      "src/assets/fonts/source-serif-4-cyrillic-400-normal.woff2": "c3a985b65184e358e4e06e1cd2ffb664",
+      "src/assets/fonts/source-serif-4-cyrillic-600-normal.woff2": "146a6c4f54033e8c317fc580827bcd41",
+      "src/assets/fonts/source-serif-4-cyrillic-700-normal.woff2": "cb17f9260b9230d05a3fd2a2e879c180",
+      "src/assets/fonts/source-serif-4-cyrillic-ext-400-normal.woff2": "23f5644ac8a47e47f42c429eac134ebb",
+      "src/assets/fonts/source-serif-4-cyrillic-ext-600-normal.woff2": "7c83d674bf010b17c7abd67115d69421",
+      "src/assets/fonts/source-serif-4-cyrillic-ext-700-normal.woff2": "063235f961d52d8a2e452ea6783c5e24",
+      "src/assets/fonts/source-serif-4-greek-400-normal.woff2": "2b798988312fb2a2ad8bc5abb7a20743",
+      "src/assets/fonts/source-serif-4-greek-600-normal.woff2": "01c0636408013e39c1e310f62d293940",
+      "src/assets/fonts/source-serif-4-greek-700-normal.woff2": "bcd5603487c2b249e48b5ed5a7a56a0d",
+      "src/assets/fonts/source-serif-4-latin-400-normal.woff2": "95bbd98f2b3cca6506dc39a6d8ee6359",
+      "src/assets/fonts/source-serif-4-latin-600-normal.woff2": "beb0c8d8bee820b02b322780d91b2edd",
+      "src/assets/fonts/source-serif-4-latin-700-normal.woff2": "45959eeff97fa14268451db490d5d187",
+      "src/assets/fonts/source-serif-4-latin-ext-400-normal.woff2": "51744a8d7307c887063d2f8a96cc2a80",
+      "src/assets/fonts/source-serif-4-latin-ext-600-normal.woff2": "c4d949760b48dba8c5fcd3b3a33f1aa0",
+      "src/assets/fonts/source-serif-4-latin-ext-700-normal.woff2": "23faa0a89ab841f5ba563c3fa414b559",
+      "src/assets/fonts/source-serif-4-vietnamese-400-normal.woff2": "8d835e6264bd3f48c7ab0e4e2a784d40",
+      "src/assets/fonts/source-serif-4-vietnamese-600-normal.woff2": "e307d662edbcf8821a35b01d59526cb8",
+      "src/assets/fonts/source-serif-4-vietnamese-700-normal.woff2": "ef7be1c7c0f866a626afe7f8959e488a",
+      "src/components/kviss/fullscreen-button.test.tsx": "d2cbe4592936c6fa9f1782a48cdae28d",
+      "src/components/kviss/fullscreen-button.tsx": "746b75333bce79cd07b6e167778dace7",
       "src/components/ui/accordion.tsx": "55f9dda62b4e3913c9b23e5015a86aef",
-      "src/components/ui/alert-dialog.tsx": "96350e949e9b7b674545430a410ab89c",
+      "src/components/ui/alert-dialog.tsx": "eb125ec814aae5740c7b28dd2c89ddc2",
       "src/components/ui/alert.tsx": "ef0df752019372e0a5172493ae10d0a5",
       "src/components/ui/aspect-ratio.tsx": "c5c364545e1b25a94e9e752cd67ad048",
       "src/components/ui/avatar.tsx": "72989cd32f72c4122802540ef32525a5",
@@ -43,24 +87,24 @@
       "src/components/ui/card.tsx": "470cc7a428ba72117458fe15447cd663",
       "src/components/ui/carousel.tsx": "e324c68ae00cd5aed49317638abd429a",
       "src/components/ui/chart.tsx": "6a3baf94f2e89f1f97d4d7a28f3622d2",
-      "src/components/ui/checkbox.tsx": "194cfc24f261a360a368013686d889ba",
+      "src/components/ui/checkbox.tsx": "dd33ec59cef2bfc09a4552def5e3bdf8",
       "src/components/ui/collapsible.tsx": "767631bbc344945c236f185f4078d71d",
       "src/components/ui/command.tsx": "c42a6ac896b5860f42f8298037765116",
       "src/components/ui/context-menu.tsx": "a692df58406b9aa71aff121f68d96599",
-      "src/components/ui/dialog.tsx": "ec895c0bf1b53d1b8e76c9cc1bf0e81e",
+      "src/components/ui/dialog.tsx": "b4c8abfe0c7aade06a19a073bb6dcd53",
       "src/components/ui/drawer.tsx": "8be333e8fd8e42576b1b5f72f07f4337",
       "src/components/ui/dropdown-menu.tsx": "3c286e93b89b08f550f8f432af80b47d",
       "src/components/ui/form.tsx": "1b0aa6302b9017ea2a1307c22a1d2983",
       "src/components/ui/hover-card.tsx": "1442794c5ca2a78d69e4e613b315ed3d",
       "src/components/ui/input-otp.tsx": "65625f2f1c4d731a760aeed7b54459d1",
-      "src/components/ui/input.tsx": "1042c1a23e5fb676d43ef86249d4d9e9",
+      "src/components/ui/input.tsx": "a41fffc02dc684561c288b4e4ebcda84",
       "src/components/ui/label.tsx": "7e35df4ca8edd0835efd97ca7937ef92",
       "src/components/ui/menubar.tsx": "74a363e7d773316636fb24360615cfde",
       "src/components/ui/navigation-menu.tsx": "d2952eadfd7445701d8d3f478dc182bc",
       "src/components/ui/pagination.tsx": "fac6cdbb4bbf78b273d85cd36d6cbb49",
       "src/components/ui/popover.tsx": "f18aa1da2144f25ee60795c539c51bcd",
       "src/components/ui/progress.tsx": "ebe3a8b6485582579ec4e0f12f9a3c49",
-      "src/components/ui/radio-group.tsx": "9e3c6405c4a88fb06dede38dcc9147d8",
+      "src/components/ui/radio-group.tsx": "c08d97f5d63c67cc6003ca1d9700cdd3",
       "src/components/ui/resizable.tsx": "d0ae9b14ae44c958026a0ed9e82d274b",
       "src/components/ui/scroll-area.tsx": "87b65d3eb26f2b02ff35a7acea585ba5",
       "src/components/ui/select.tsx": "f4f95962bfb3a6205569a07a0e20910c",
@@ -73,13 +117,15 @@
       "src/components/ui/switch.tsx": "49262f9379e7e03ed93709f4ca4f91e7",
       "src/components/ui/table.tsx": "7cc889989d53894b659903c73aded96e",
       "src/components/ui/tabs.tsx": "0aa7741370aa05096f0c7ca7bcd1d4af",
-      "src/components/ui/textarea.tsx": "b3b9706d2311a20694c7da418b87b298",
+      "src/components/ui/textarea.tsx": "6be5d67a7a916a968972eebf93c6a84f",
       "src/components/ui/toggle-group.tsx": "ac26383acf721d116ca8e3ab5c5355d5",
       "src/components/ui/toggle.tsx": "1033d783f674b408dd3d1e15a637c07b",
       "src/components/ui/tooltip.tsx": "67d71db5a1ab935695d1def497f5b8a6",
+      "src/components/ui/use-dialog-container.ts": "44973975cbca3bb290670139bcda8818",
       "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
       "src/hooks/use-presentation-mode.test.tsx": "40ee20e8ecee645979f8537889135394",
       "src/hooks/use-presentation-mode.ts": "8b7d2e3f715ec31d093d6a52443042c1",
+      "src/index.ts": "2fe68114483036260745490f759892f3",
       "src/lib/error-capture.ts": "f630d9686a9a989170f22eff4de7b30d",
       "src/lib/error-page.ts": "8da0ddd7569bac2676b9a5c8edff8a36",
       "src/lib/lovable-error-reporting.ts": "920280997099588d609de792663bcbf0",
@@ -91,8 +137,9 @@
       "src/routes/index.tsx": "6bd26cf95335fd7600b09947fc2522b5",
       "src/server.ts": "91c9b724fb9ad417dc7702ca0fb39157",
       "src/start.ts": "9030f90d3c25adb1524fe659ea1eb42b",
-      "src/styles.css": "d9e583a31adc17069f161213d210b7ee",
+      "src/styles.css": "753b8cf3eda935ac0092b39a836784d2",
       "src/test/app-routing.test.tsx": "dda0393c89450a1e5b7874b424dca80d",
+      "src/test/ndla-components.test.tsx": "a24508bb9107c6ec4dbe097fd7a18df6",
       "src/test/setup.ts": "ef5807c07db57482ab718e40246688a2",
       "tsconfig.json": "3d34aff71739a382bec105bad1c6948f",
       "vite.config.ts": "180b60beec140d99f0bb7ed91fbaa4b4",
@@ -103,13 +150,18 @@
   "tokens": {
     "color": [
       {
+        "name": "--dialog-backdrop",
+        "raw": "rgb(45 27 98 / 0.6)",
+        "source": "src/styles.css"
+      },
+      {
         "name": "--background",
         "raw": "oklch(1 0 0)",
         "source": "src/styles.css"
       },
       {
         "name": "--foreground",
-        "raw": "oklch(0.21 0.006 286)",
+        "raw": "#18181B",
         "source": "src/styles.css"
       },
       {
@@ -119,7 +171,7 @@
       },
       {
         "name": "--card-foreground",
-        "raw": "oklch(0.21 0.006 286)",
+        "raw": "#18181B",
         "source": "src/styles.css"
       },
       {
@@ -129,17 +181,17 @@
       },
       {
         "name": "--popover-foreground",
-        "raw": "oklch(0.21 0.006 286)",
+        "raw": "#18181B",
         "source": "src/styles.css"
       },
       {
         "name": "--primary",
-        "raw": "oklch(0.27 0.11 286)",
+        "raw": "#2D1B62",
         "source": "src/styles.css"
       },
       {
         "name": "--primary-strong",
-        "raw": "oklch(0.21 0.09 286)",
+        "raw": "#5E1F9E",
         "source": "src/styles.css"
       },
       {
@@ -149,37 +201,37 @@
       },
       {
         "name": "--on-bright",
-        "raw": "oklch(0.27 0.11 286)",
+        "raw": "#2D1B62",
         "source": "src/styles.css"
       },
       {
         "name": "--secondary",
-        "raw": "oklch(0.94 0.04 305)",
+        "raw": "#F9F6FE",
         "source": "src/styles.css"
       },
       {
         "name": "--secondary-foreground",
-        "raw": "oklch(0.27 0.11 286)",
+        "raw": "#2D1B62",
         "source": "src/styles.css"
       },
       {
         "name": "--muted",
-        "raw": "oklch(0.965 0.01 300)",
+        "raw": "#F2F2F3",
         "source": "src/styles.css"
       },
       {
         "name": "--muted-foreground",
-        "raw": "oklch(0.45 0.03 286)",
+        "raw": "#61616B",
         "source": "src/styles.css"
       },
       {
         "name": "--accent",
-        "raw": "oklch(0.93 0.05 305)",
+        "raw": "#F2EBFC",
         "source": "src/styles.css"
       },
       {
         "name": "--accent-foreground",
-        "raw": "oklch(0.27 0.11 286)",
+        "raw": "#2D1B62",
         "source": "src/styles.css"
       },
       {
@@ -194,7 +246,7 @@
       },
       {
         "name": "--success",
-        "raw": "oklch(0.5 0.13 152)",
+        "raw": "#06893A",
         "source": "src/styles.css"
       },
       {
@@ -204,17 +256,17 @@
       },
       {
         "name": "--border",
-        "raw": "oklch(0.9 0.02 295)",
+        "raw": "#94949E",
         "source": "src/styles.css"
       },
       {
         "name": "--input",
-        "raw": "oklch(0.84 0.03 295)",
+        "raw": "#2D1B62",
         "source": "src/styles.css"
       },
       {
         "name": "--ring",
-        "raw": "oklch(0.27 0.11 286)",
+        "raw": "#2D1B62",
         "source": "src/styles.css"
       },
       {
@@ -270,6 +322,23 @@
       {
         "name": "--chart-5",
         "raw": "oklch(0.93 0.14 100)",
+        "source": "src/styles.css"
+      }
+    ],
+    "spacing": [
+      {
+        "name": "--dialog-padding",
+        "raw": "1.5rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--dialog-gap",
+        "raw": "1rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--dialog-border-width",
+        "raw": "1px",
         "source": "src/styles.css"
       }
     ],
@@ -338,6 +407,23 @@
         "raw": "0 1px 2px oklch(0.27 0.11 286 / 0.08),\n    0 2px 8px oklch(0.27 0.11 286 / 0.06)",
         "source": "src/styles.css"
       }
+    ],
+    "other": [
+      {
+        "name": "--dialog-max-width",
+        "raw": "32rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--dialog-gutter",
+        "raw": "1rem",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--dialog-close-size",
+        "raw": "2.75rem",
+        "source": "src/styles.css"
+      }
     ]
   },
   "components": [
@@ -360,7 +446,22 @@
           "name": "exitLabel",
           "type": "string",
           "default": "Gå ut av fullskjerm"
+        },
+        {
+          "name": "ref",
+          "type": "any"
         }
+      ],
+      "usage": "Bruk for å åpne innbygd innhold i eget vindu, og derfra gå til eller avslutte ekte fullskjerm. Ikonet følger handlingen i den aktuelle visningsformen.",
+      "examples": [
+        {
+          "label": "Vindus- og fullskjermkontroll",
+          "code": "\u003cFullscreenButton embeddedLabel=\"Åpne i eget vindu\" fullscreenLabel=\"Åpne i fullskjerm\" exitLabel=\"Gå ut av fullskjerm\" /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke vis fullskjermikon for handlingen som åpner eget vindu fra en iframe.",
+        "Ikke erstatt den felles kontrollen med en egen knapp med avvikende ikon eller handling."
       ]
     },
     {
@@ -484,12 +585,34 @@
     {
       "name": "Checkbox",
       "file": "src/components/ui/checkbox",
-      "import_path": ""
+      "import_path": "",
+      "usage": "Bruk til uavhengige valg; indeterminate viser en blandet gruppe. Gi kontrollen en synlig etikett.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cCheckbox id=\"alle\" checked=\"indeterminate\" /\u003e\u003clabel htmlFor=\"alle\"\u003eVelg alle oppgavene\u003c/label\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bruk avkryssing for gjensidig utelukkende alternativer.",
+        "Ikke anta støtte for offisiell Chip-variant."
+      ]
     },
     {
       "name": "Input",
       "file": "src/components/ui/input",
-      "import_path": ""
+      "import_path": "",
+      "usage": "Bruk for korte svar med synlig etikett. Knytt feltfeil med aria-invalid og aria-describedby.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003clabel htmlFor=\"navn\"\u003eNavn\u003c/label\u003e\u003cInput id=\"navn\" aria-invalid aria-describedby=\"navn-feil\" /\u003e\u003cp id=\"navn-feil\"\u003eSkriv inn navnet ditt.\u003c/p\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bruk placeholder som eneste etikett.",
+        "Ikke bruk native size som en offisiell NDLA-komponentstørrelse."
+      ]
     },
     {
       "name": "Progress",
@@ -499,17 +622,578 @@
     {
       "name": "RadioGroup",
       "file": "src/components/ui/radio-group",
-      "import_path": ""
+      "import_path": "",
+      "usage": "Bruk for ett valg blant flere. Velg vertical eller horizontal som orientation.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cRadioGroup aria-label=\"Målform\" orientation=\"horizontal\"\u003e\u003cRadioGroupItem value=\"nb\" id=\"nb\" /\u003e\u003clabel htmlFor=\"nb\"\u003eBokmål\u003c/label\u003e\u003cRadioGroupItem value=\"nn\" id=\"nn\" /\u003e\u003clabel htmlFor=\"nn\"\u003eNynorsk\u003c/label\u003e\u003c/RadioGroup\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke lag separate grupper for alternativer som hører til samme valg."
+      ]
     },
     {
       "name": "RadioGroupItem",
       "file": "src/components/ui/radio-group",
-      "import_path": ""
+      "import_path": "",
+      "usage": "Bruk innenfor RadioGroup med unik value og synlig etikett.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cRadioGroup aria-label=\"Fag\"\u003e\u003cRadioGroupItem id=\"norsk\" value=\"norsk\" /\u003e\u003clabel htmlFor=\"norsk\"\u003eNorsk\u003c/label\u003e\u003c/RadioGroup\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bruk uten en RadioGroup."
+      ]
     },
     {
       "name": "Textarea",
       "file": "src/components/ui/textarea",
-      "import_path": ""
+      "import_path": "",
+      "usage": "Bruk til lengre svar; høyden følger innholdet. Angi minimumshøyde fremfor fast høyde.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003clabel htmlFor=\"svar\"\u003eForklar svaret\u003c/label\u003e\u003cTextarea id=\"svar\" defaultValue=\"Min forklaring\" /\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke sett fast høyde for å styre tekstfeltet.",
+        "Ikke vis feil kun med farge."
+      ]
+    },
+    {
+      "name": "Dialog",
+      "file": "src/components/ui/dialog",
+      "import_path": "",
+      "usage": "Bruk som informasjonsdialogens rot. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bruk dialog uten tilgjengelig tittel.",
+        "Ikke legg nødvendig oppgaveinformasjon bare i en dialog."
+      ]
+    },
+    {
+      "name": "DialogPortal",
+      "file": "src/components/ui/dialog",
+      "import_path": "",
+      "usage": "Bruk som informasjonsdialogens delkomponent DialogPortal. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bruk dialog uten tilgjengelig tittel.",
+        "Ikke legg nødvendig oppgaveinformasjon bare i en dialog."
+      ]
+    },
+    {
+      "name": "DialogOverlay",
+      "file": "src/components/ui/dialog",
+      "import_path": "",
+      "usage": "Bruk som informasjonsdialogens delkomponent DialogOverlay. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bruk dialog uten tilgjengelig tittel.",
+        "Ikke legg nødvendig oppgaveinformasjon bare i en dialog."
+      ]
+    },
+    {
+      "name": "DialogTrigger",
+      "file": "src/components/ui/dialog",
+      "import_path": "",
+      "usage": "Bruk som informasjonsdialogens delkomponent DialogTrigger. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bruk dialog uten tilgjengelig tittel.",
+        "Ikke legg nødvendig oppgaveinformasjon bare i en dialog."
+      ]
+    },
+    {
+      "name": "DialogClose",
+      "file": "src/components/ui/dialog",
+      "import_path": "",
+      "usage": "Bruk som informasjonsdialogens delkomponent DialogClose. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bruk dialog uten tilgjengelig tittel.",
+        "Ikke legg nødvendig oppgaveinformasjon bare i en dialog."
+      ]
+    },
+    {
+      "name": "DialogContent",
+      "file": "src/components/ui/dialog",
+      "import_path": "",
+      "props": [
+        {
+          "name": "container",
+          "type": "any"
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "default": "Lukk dialog"
+        }
+      ],
+      "usage": "Bruk som informasjonsdialogens delkomponent DialogContent. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bruk dialog uten tilgjengelig tittel.",
+        "Ikke legg nødvendig oppgaveinformasjon bare i en dialog."
+      ]
+    },
+    {
+      "name": "DialogHeader",
+      "file": "src/components/ui/dialog",
+      "import_path": "",
+      "usage": "Bruk som informasjonsdialogens delkomponent DialogHeader. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bruk dialog uten tilgjengelig tittel.",
+        "Ikke legg nødvendig oppgaveinformasjon bare i en dialog."
+      ]
+    },
+    {
+      "name": "DialogFooter",
+      "file": "src/components/ui/dialog",
+      "import_path": "",
+      "usage": "Bruk som informasjonsdialogens delkomponent DialogFooter. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bruk dialog uten tilgjengelig tittel.",
+        "Ikke legg nødvendig oppgaveinformasjon bare i en dialog."
+      ]
+    },
+    {
+      "name": "DialogTitle",
+      "file": "src/components/ui/dialog",
+      "import_path": "",
+      "usage": "Bruk som informasjonsdialogens delkomponent DialogTitle. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bruk dialog uten tilgjengelig tittel.",
+        "Ikke legg nødvendig oppgaveinformasjon bare i en dialog."
+      ]
+    },
+    {
+      "name": "DialogDescription",
+      "file": "src/components/ui/dialog",
+      "import_path": "",
+      "usage": "Bruk som informasjonsdialogens delkomponent DialogDescription. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cDialog\u003e\u003cDialogTrigger asChild\u003e\u003cButton variant=\"outline\"\u003eOm oppgaven\u003c/Button\u003e\u003c/DialogTrigger\u003e\u003cDialogContent\u003e\u003cDialogHeader\u003e\u003cDialogTitle\u003eOm oppgaven\u003c/DialogTitle\u003e\u003cDialogDescription\u003eLes veiledningen før du starter.\u003c/DialogDescription\u003e\u003c/DialogHeader\u003e\u003cDialogFooter\u003e\u003cDialogClose asChild\u003e\u003cButton variant=\"outline\"\u003eLukk\u003c/Button\u003e\u003c/DialogClose\u003e\u003c/DialogFooter\u003e\u003c/DialogContent\u003e\u003c/Dialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bruk dialog uten tilgjengelig tittel.",
+        "Ikke legg nødvendig oppgaveinformasjon bare i en dialog."
+      ]
+    },
+    {
+      "name": "AlertDialog",
+      "file": "src/components/ui/alert-dialog",
+      "import_path": "",
+      "usage": "Bruk som bekreftelsesdialogens rot. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bland det lokale Radix-API-et med Arks DialogRoot.",
+        "Ikke tolk lukking eller Avbryt som godkjenning."
+      ]
+    },
+    {
+      "name": "AlertDialogPortal",
+      "file": "src/components/ui/alert-dialog",
+      "import_path": "",
+      "usage": "Bruk som bekreftelsesdialogens delkomponent AlertDialogPortal. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bland det lokale Radix-API-et med Arks DialogRoot.",
+        "Ikke tolk lukking eller Avbryt som godkjenning."
+      ]
+    },
+    {
+      "name": "AlertDialogOverlay",
+      "file": "src/components/ui/alert-dialog",
+      "import_path": "",
+      "usage": "Bruk som bekreftelsesdialogens delkomponent AlertDialogOverlay. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bland det lokale Radix-API-et med Arks DialogRoot.",
+        "Ikke tolk lukking eller Avbryt som godkjenning."
+      ]
+    },
+    {
+      "name": "AlertDialogTrigger",
+      "file": "src/components/ui/alert-dialog",
+      "import_path": "",
+      "usage": "Bruk som bekreftelsesdialogens delkomponent AlertDialogTrigger. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bland det lokale Radix-API-et med Arks DialogRoot.",
+        "Ikke tolk lukking eller Avbryt som godkjenning."
+      ]
+    },
+    {
+      "name": "AlertDialogContent",
+      "file": "src/components/ui/alert-dialog",
+      "import_path": "",
+      "props": [
+        {
+          "name": "container",
+          "type": "any"
+        }
+      ],
+      "usage": "Bruk som bekreftelsesdialogens delkomponent AlertDialogContent. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bland det lokale Radix-API-et med Arks DialogRoot.",
+        "Ikke tolk lukking eller Avbryt som godkjenning."
+      ]
+    },
+    {
+      "name": "AlertDialogHeader",
+      "file": "src/components/ui/alert-dialog",
+      "import_path": "",
+      "usage": "Bruk som bekreftelsesdialogens delkomponent AlertDialogHeader. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bland det lokale Radix-API-et med Arks DialogRoot.",
+        "Ikke tolk lukking eller Avbryt som godkjenning."
+      ]
+    },
+    {
+      "name": "AlertDialogFooter",
+      "file": "src/components/ui/alert-dialog",
+      "import_path": "",
+      "usage": "Bruk som bekreftelsesdialogens delkomponent AlertDialogFooter. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bland det lokale Radix-API-et med Arks DialogRoot.",
+        "Ikke tolk lukking eller Avbryt som godkjenning."
+      ]
+    },
+    {
+      "name": "AlertDialogTitle",
+      "file": "src/components/ui/alert-dialog",
+      "import_path": "",
+      "usage": "Bruk som bekreftelsesdialogens delkomponent AlertDialogTitle. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bland det lokale Radix-API-et med Arks DialogRoot.",
+        "Ikke tolk lukking eller Avbryt som godkjenning."
+      ]
+    },
+    {
+      "name": "AlertDialogDescription",
+      "file": "src/components/ui/alert-dialog",
+      "import_path": "",
+      "usage": "Bruk som bekreftelsesdialogens delkomponent AlertDialogDescription. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bland det lokale Radix-API-et med Arks DialogRoot.",
+        "Ikke tolk lukking eller Avbryt som godkjenning."
+      ]
+    },
+    {
+      "name": "AlertDialogAction",
+      "file": "src/components/ui/alert-dialog",
+      "import_path": "",
+      "usage": "Bruk som bekreftelsesdialogens delkomponent AlertDialogAction. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bland det lokale Radix-API-et med Arks DialogRoot.",
+        "Ikke tolk lukking eller Avbryt som godkjenning."
+      ]
+    },
+    {
+      "name": "AlertDialogCancel",
+      "file": "src/components/ui/alert-dialog",
+      "import_path": "",
+      "usage": "Bruk som bekreftelsesdialogens delkomponent AlertDialogCancel. Sett sammen med resten av dialogfamilien.",
+      "examples": [
+        {
+          "label": "Eksempel på bruk",
+          "code": "\u003cAlertDialog\u003e\u003cAlertDialogTrigger asChild\u003e\u003cButton variant=\"destructive\"\u003eForkast svar\u003c/Button\u003e\u003c/AlertDialogTrigger\u003e\u003cAlertDialogContent\u003e\u003cAlertDialogHeader\u003e\u003cAlertDialogTitle\u003eForkaste svaret?\u003c/AlertDialogTitle\u003e\u003cAlertDialogDescription\u003eDette fjerner svaret ditt.\u003c/AlertDialogDescription\u003e\u003c/AlertDialogHeader\u003e\u003cAlertDialogFooter\u003e\u003cAlertDialogCancel\u003eAvbryt\u003c/AlertDialogCancel\u003e\u003cAlertDialogAction onClick={forkast}\u003eJa, forkast\u003c/AlertDialogAction\u003e\u003c/AlertDialogFooter\u003e\u003c/AlertDialogContent\u003e\u003c/AlertDialog\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Ikke bland det lokale Radix-API-et med Arks DialogRoot.",
+        "Ikke tolk lukking eller Avbryt som godkjenning."
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "file": "src/assets/fonts/satoshi-400.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/satoshi-500.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/satoshi-700.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-code-pro-cyrillic-400-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-code-pro-cyrillic-600-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-code-pro-cyrillic-ext-400-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-code-pro-cyrillic-ext-600-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-code-pro-greek-400-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-code-pro-greek-600-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-code-pro-greek-ext-400-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-code-pro-greek-ext-600-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-code-pro-latin-400-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-code-pro-latin-600-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-code-pro-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-code-pro-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-code-pro-vietnamese-400-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-code-pro-vietnamese-600-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-cyrillic-400-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-cyrillic-600-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-cyrillic-700-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-cyrillic-ext-400-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-cyrillic-ext-600-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-cyrillic-ext-700-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-greek-400-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-greek-600-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-greek-700-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-latin-400-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-latin-600-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-latin-700-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-latin-ext-400-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-latin-ext-600-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-latin-ext-700-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-vietnamese-400-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-vietnamese-600-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
+    },
+    {
+      "file": "src/assets/fonts/source-serif-4-vietnamese-700-normal.woff2",
+      "kind": "font",
+      "format": "woff2"
     }
   ]
 }

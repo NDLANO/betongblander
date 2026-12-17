@@ -1,5 +1,5 @@
-import { Maximize2, Minimize2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Maximize2, Minimize2, SquareArrowOutUpRight } from "lucide-react";
+import { useEffect, useState, type Ref } from "react";
 
 import { Button, type ButtonProps } from "@/design-system/ndla-designsystem-2be42c/components/ui/button";
 
@@ -8,6 +8,7 @@ export interface FullscreenButtonProps
   embeddedLabel?: string;
   fullscreenLabel?: string;
   exitLabel?: string;
+  ref?: Ref<HTMLButtonElement>;
 }
 
 export function FullscreenButton({
@@ -31,7 +32,7 @@ export function FullscreenButton({
   }, []);
 
   const label = embedded ? embeddedLabel : fullscreen ? exitLabel : fullscreenLabel;
-  const Icon = fullscreen ? Minimize2 : Maximize2;
+  const Icon = embedded ? SquareArrowOutUpRight : fullscreen ? Minimize2 : Maximize2;
 
   return (
     <Button
