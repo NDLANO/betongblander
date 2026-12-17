@@ -85,6 +85,11 @@ export interface AppCopy {
     cementFull: (total: number, sacks: number, sackLabel: string) => string;
     tubEmptied: (water: number) => string;
   };
+  view: {
+    newTab: string;
+    fullscreen: string;
+    exitFullscreen: string;
+  };
   about: {
     buttonAria: string;
     heading: string;
@@ -196,6 +201,11 @@ export const COPY: Record<Locale, AppCopy> = {
         `Blandekaret har allerede maks mengde sement. Det er nå ${total} kilo sement, ${sacks} ${sackLabel}, i blandekaret.`,
       tubEmptied: (water) => `Karet er tømt. Det er nå ${water} liter vann i blandekaret.`,
     },
+    view: {
+      newTab: "Åpne i ny fane",
+      fullscreen: "Åpne i fullskjerm",
+      exitFullscreen: "Gå ut av fullskjerm",
+    },
     about: {
       buttonAria: "Vis informasjon om opphavsrett",
       heading: "Opphavsrett",
@@ -302,6 +312,11 @@ export const COPY: Record<Locale, AppCopy> = {
       cementFull: (total, sacks, sackLabel) =>
         `Blandekaret har allereie maks mengd sement. Det er no ${total} kilo sement, ${sacks} ${sackLabel}, i blandekaret.`,
       tubEmptied: (water) => `Karet er tømt. Det er no ${water} liter vatn i blandekaret.`,
+    },
+    view: {
+      newTab: "Opne i ny fane",
+      fullscreen: "Opne i fullskjerm",
+      exitFullscreen: "Gå ut av fullskjerm",
     },
     about: {
       buttonAria: "Vis informasjon om opphavsrett",

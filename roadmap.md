@@ -1,5 +1,12 @@
 # Design-system setup
 
+## Visningsknapp som i Bananfluer
+
+- [x] Plasser designsystemets visningsknapp ved siden av © med begge målformer.
+- [x] Test ny fane fra iframe, bevart språkvalg, fullskjerm og leserekkefølge.
+
+Kontroll: 52 tester og lint bestod; forhåndsvisningen bygger uten feil. Tastatur, ny fane fra iframe, bevart språk, fullskjerm og copyrightdialog ble kontrollert i nettleser på bokmål og nynorsk (1143 og 320 px). Ny axe-kontroll og statisk produksjonsbygg ble ikke kjørt.
+
 - [x] Load the attached theme with local fonts and static-build font aliases.
 - [x] Replace the previous UI library with attached buttons and feedback, preserving mixing and copyright behavior.
 - [x] Verify both languages, keyboard use, narrow screens, tests, lint, and current preview build.

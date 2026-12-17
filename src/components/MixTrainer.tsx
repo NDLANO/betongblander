@@ -1,4 +1,4 @@
-import { Alert, Button } from "@/design-system/ndla-designsystem-2be42c";
+import { Alert, Button, FullscreenButton } from "@/design-system/ndla-designsystem-2be42c";
 import {
   CircleCheck as CheckboxCircleFill,
   TriangleAlert as ErrorWarningFill,
@@ -351,6 +351,11 @@ export function MixTrainer({ locale }: { locale: Locale }) {
             </div>
           </dialog>
           <div className="about">
+            <FullscreenButton
+              embeddedLabel={t.view.newTab}
+              fullscreenLabel={t.view.fullscreen}
+              exitLabel={t.view.exitFullscreen}
+            />
             <Button
               ref={aboutButtonRef}
               type="button"

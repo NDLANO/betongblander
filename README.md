@@ -16,6 +16,7 @@ En interaktiv øving for byggfag vg1 der elevene blander vann og sement i et bla
 - Teller for riktige blandinger på rad
 - Bokmål og nynorsk, valgt via nettadressen
 - ©-knapp i nedre høyre hjørne som viser opphavsinformasjonen
+- Visningsknapp ved siden av ©: åpner samme adresse i ny fane når appen er innbygd, ellers fullskjerm, som i Bananfluer. Språkvalget følger med.
 - Tilbakemeldingstekstene leses opp av skjermlesere og følger samme språkvalg
 
 ## Språk: bokmål og nynorsk
