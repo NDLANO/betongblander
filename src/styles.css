@@ -1,6 +1,6 @@
 @import "tailwindcss" source(none);
-@source "../src";
 @import "./design-system/ndla-designsystem-2be42c/styles.css";
+@source "../src";
 
 /* Override only the vendor font URLs, not its typography tokens. */
 @font-face {
