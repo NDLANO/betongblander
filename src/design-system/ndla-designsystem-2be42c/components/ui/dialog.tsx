@@ -4,6 +4,7 @@ import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 
+import { useLabels } from "./labels";
 import { useDialogContainer } from "./use-dialog-container";
 
 import { cn } from "@/design-system/ndla-designsystem-2be42c/lib/utils";
@@ -46,7 +47,8 @@ export interface DialogContentProps extends React.ComponentPropsWithoutRef<
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   DialogContentProps
->(({ className, children, container, closeLabel = "Lukk dialog", ...props }, ref) => {
+>(({ className, children, container, closeLabel, ...props }, ref) => {
+  const text = useLabels();
   const portalContainer = useDialogContainer(container);
   return (
     <DialogPortal container={portalContainer}>
@@ -55,7 +57,7 @@ const DialogContent = React.forwardRef<
         <div className="ds-dialog-body">{children}</div>
         <DialogPrimitive.Close className="ds-dialog-close inline-flex items-center justify-center rounded-sm bg-background text-primary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
           <X className="h-4 w-4" aria-hidden="true" />
-          <span className="sr-only">{closeLabel}</span>
+          <span className="sr-only">{closeLabel ?? text.closeDialog}</span>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>
     </DialogPortal>

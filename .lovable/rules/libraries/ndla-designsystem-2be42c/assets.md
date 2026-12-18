@@ -16,9 +16,6 @@ The full machine-readable catalog lives in this library's `design-system.json` (
 
 ## Fonts
 
-- `@/design-system/ndla-designsystem-2be42c/assets/fonts/satoshi-400.woff2` (woff2)
-- `@/design-system/ndla-designsystem-2be42c/assets/fonts/satoshi-500.woff2` (woff2)
-- `@/design-system/ndla-designsystem-2be42c/assets/fonts/satoshi-700.woff2` (woff2)
 - `@/design-system/ndla-designsystem-2be42c/assets/fonts/source-code-pro-cyrillic-400-normal.woff2` (woff2)
 - `@/design-system/ndla-designsystem-2be42c/assets/fonts/source-code-pro-cyrillic-600-normal.woff2` (woff2)
 - `@/design-system/ndla-designsystem-2be42c/assets/fonts/source-code-pro-cyrillic-ext-400-normal.woff2` (woff2)

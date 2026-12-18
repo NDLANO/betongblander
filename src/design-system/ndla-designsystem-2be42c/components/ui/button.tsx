@@ -16,7 +16,7 @@ const buttonVariants = cva(
           "border border-primary bg-card text-primary shadow-hard hover:bg-secondary hover:text-secondary-foreground",
         secondary:
           "bg-secondary text-secondary-foreground shadow-hard hover:bg-accent hover:text-accent-foreground",
-        success: "bg-success text-success-foreground shadow-hard hover:bg-success/90",
+        success: "bg-success text-success-foreground shadow-hard hover:bg-success-strong",
         ghost: "text-primary hover:bg-secondary hover:text-secondary-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },

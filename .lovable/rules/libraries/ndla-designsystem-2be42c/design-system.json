@@ -2,7 +2,7 @@
   "meta": {
     "name": "NDLA Designsystem",
     "package": "@ws-6f9f20752129081a5f5a/c8f35919-474f-4562-bbc6-aaadcb311635",
-    "version": "1.3.0",
+    "version": "1.5.0",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system",
@@ -11,34 +11,40 @@
     ],
     "source_type": "local",
     "source_manifest": {
-      "#enrichment": "bbd7bfd3ade85a4b68ef1ff35cf6db3c5252b2fecaba1fa92e278bbf08b16a4e",
-      ".agents/skills/ndla-nytt-prosjekt/SKILL.md": "93c145cdc01c9835956b82958d9f8ebc",
+      "#enrichment": "a6ff68ca5d33208eb11e287150b3984b28e6c5252576f7be4e305011f42410f0",
+      ".agents/skills/ndla-nytt-prosjekt/SKILL.md": "3f140ee6abf6034f7b3b32228d12f3c1",
+      ".agents/skills/ndla-nytt-prosjekt/assets/harness/AGENTS.md": "3ec28ae37945da7701b75940e35dead5",
+      ".agents/skills/ndla-nytt-prosjekt/assets/harness/CLAUDE.md": "c6f4dd16eec8b3b44fda740429b4e6aa",
+      ".agents/skills/ndla-nytt-prosjekt/assets/harness/PROSJEKT.md": "2dfab0ea9d3d7801aca1ddc57b84b807",
+      ".agents/skills/ndla-nytt-prosjekt/assets/harness/docs/agent/ki-i-appen.md": "8e484bb0f50caf5804e97ec4d510a5ca",
+      ".agents/skills/ndla-nytt-prosjekt/assets/harness/docs/agent/migrering.md": "53630bbc2ed0ca5c1e47e1bfe698d344",
+      ".agents/skills/ndla-nytt-prosjekt/assets/harness/docs/agent/pedagogikk.md": "49ef43784e40ef9fff53aa022b1e7af8",
+      ".agents/skills/ndla-nytt-prosjekt/assets/harness/docs/agent/personvern.md": "4a9b99dac465d4cad8e4311fae62fd28",
+      ".agents/skills/ndla-nytt-prosjekt/assets/harness/docs/agent/sikkerhet.md": "f4d83332ae9cf0a15889edb51ddf2014",
+      ".agents/skills/ndla-nytt-prosjekt/assets/harness/docs/agent/sprak-og-innhold.md": "85a829ee3de699261d165db67f4b132b",
+      ".agents/skills/ndla-nytt-prosjekt/assets/harness/docs/apne-avklaringer.md": "efa22b3db602b8c85425a76cf184e5c7",
+      ".agents/skills/ndla-nytt-prosjekt/assets/harness/docs/om-instruksen.md": "0972beabfeeab405275ff3c6a4d5ad48",
+      ".agents/skills/ndla-nytt-prosjekt/assets/harness/docs/regelverk.md": "1c279b9018cb8b0733dfea83dad3e7ee",
       ".agents/skills/ndla-nytt-prosjekt/references/ndla-data.md": "4fd705ce2924081444a55227577e6115",
-      ".agents/skills/ndla-nytt-prosjekt/references/prosjektmal.md": "67b530f61af4a819dfee156c6c87ace9",
+      ".agents/skills/ndla-nytt-prosjekt/references/prosjektmal.md": "77c531bb4e5f204b3b9a62cd9f2b28d4",
       ".gitignore": "6d9e901a692b46a83707c245fb03bc91",
-      ".lovable/designmanual.md": "84ca919b68150970a7b88217c106b4c6",
-      ".lovable/meta.yaml": "77fd838353a70836e811a6991e45a92c",
+      ".lovable/designmanual.md": "e38509470b71edc9dee2743a3bf3e44f",
+      ".lovable/meta.yaml": "8794970d6049858cc148d2b86f7a2b22",
       ".lovable/project.json": "0da9fa3cb3fd7e5bd4e7ab4a8e280f50",
       ".lovable/sources.yaml": "5fd6523c145638df3f2fcfd110718f4d",
-      ".lovable/system.md": "5c8a2cca7f65cc02395c5887954d66dc",
+      ".lovable/system.md": "89686c4433fc2a385d0d6600b79aff4e",
       ".prettierignore": "7279a476f196a2da5f7edd18db568dc6",
       ".prettierrc": "185ef0234746ab738ac1ab6cec5e2bd9",
-      "AGENTS.md": "8f95e389e67e4fb9a6cfeac611cc63fe",
-      "DESIGNMANUAL.md": "84ca919b68150970a7b88217c106b4c6",
+      "AGENTS.md": "d5f261f02e4d8afb9a1c9b174a1e54da",
+      "DESIGNMANUAL.md": "e38509470b71edc9dee2743a3bf3e44f",
       "README.md": "15ccc2c959c0bff2136261ce044c418f",
       "bunfig.toml": "02c11aa7752f7340eb381baf51963668",
       "components.json": "30d3d035361ce807021f5c54620962e9",
       "eslint.config.js": "653b9933038bf5dcf6fcfd0889774f99",
-      "package.json": "03430f9b512796ad5c48aebfdd6fdca8",
+      "package.json": "abaf30f54f3fec10b7f5b05999ff3555",
       "public/favicon.ico": "9f504444f85a5af2eef9264b02ae40be",
-      "public/fonts/satoshi-400.woff2": "71a6023c087c936859024eb16ec7a519",
-      "public/fonts/satoshi-500.woff2": "cd790237ed63c56b30aa8fb9d99a7563",
-      "public/fonts/satoshi-700.woff2": "d4db658f4dd63bc2d0d84f325a341e29",
       "public/robots.txt": "f9dff89adf98833e676de2205921996a",
-      "roadmap.md": "6c183a6c2bf6ae117b5b482284311fa8",
-      "src/assets/fonts/satoshi-400.woff2": "71a6023c087c936859024eb16ec7a519",
-      "src/assets/fonts/satoshi-500.woff2": "cd790237ed63c56b30aa8fb9d99a7563",
-      "src/assets/fonts/satoshi-700.woff2": "d4db658f4dd63bc2d0d84f325a341e29",
+      "roadmap.md": "a24befed3e98b7eac334bdde7423b9bc",
       "src/assets/fonts/source-code-pro-LICENSE.txt": "4538a5afdd18ccebd224405ffe3dee4b",
       "src/assets/fonts/source-code-pro-cyrillic-400-normal.woff2": "ae2e56362358f1a74b9d0dcf496243d8",
       "src/assets/fonts/source-code-pro-cyrillic-600-normal.woff2": "74147a9d776eef5d4ce208dcc5d7546d",
@@ -74,7 +80,7 @@
       "src/assets/fonts/source-serif-4-vietnamese-600-normal.woff2": "e307d662edbcf8821a35b01d59526cb8",
       "src/assets/fonts/source-serif-4-vietnamese-700-normal.woff2": "ef7be1c7c0f866a626afe7f8959e488a",
       "src/components/kviss/fullscreen-button.test.tsx": "d2cbe4592936c6fa9f1782a48cdae28d",
-      "src/components/kviss/fullscreen-button.tsx": "746b75333bce79cd07b6e167778dace7",
+      "src/components/kviss/fullscreen-button.tsx": "04fb1d231b30139b7c9a7e65e7705671",
       "src/components/ui/accordion.tsx": "55f9dda62b4e3913c9b23e5015a86aef",
       "src/components/ui/alert-dialog.tsx": "eb125ec814aae5740c7b28dd2c89ddc2",
       "src/components/ui/alert.tsx": "ef0df752019372e0a5172493ae10d0a5",
@@ -82,16 +88,16 @@
       "src/components/ui/avatar.tsx": "72989cd32f72c4122802540ef32525a5",
       "src/components/ui/badge.tsx": "6cd45b455bbecc070bb4c6eac02a24dc",
       "src/components/ui/breadcrumb.tsx": "bb9ac254f12662b20d5d50b84308bf3a",
-      "src/components/ui/button.tsx": "1d25540606249c01612ac153a3a0ce01",
+      "src/components/ui/button.tsx": "6dac4218b5ece24f96a190e78c46004c",
       "src/components/ui/calendar.tsx": "d849cc610e2683271f3f1c47d093cf30",
       "src/components/ui/card.tsx": "470cc7a428ba72117458fe15447cd663",
       "src/components/ui/carousel.tsx": "e324c68ae00cd5aed49317638abd429a",
       "src/components/ui/chart.tsx": "6a3baf94f2e89f1f97d4d7a28f3622d2",
-      "src/components/ui/checkbox.tsx": "dd33ec59cef2bfc09a4552def5e3bdf8",
+      "src/components/ui/checkbox.tsx": "ac7c8e56e2b4132789f806a84693b77c",
       "src/components/ui/collapsible.tsx": "767631bbc344945c236f185f4078d71d",
       "src/components/ui/command.tsx": "c42a6ac896b5860f42f8298037765116",
       "src/components/ui/context-menu.tsx": "a692df58406b9aa71aff121f68d96599",
-      "src/components/ui/dialog.tsx": "b4c8abfe0c7aade06a19a073bb6dcd53",
+      "src/components/ui/dialog.tsx": "275a6f49349260971bf962313b192f41",
       "src/components/ui/drawer.tsx": "8be333e8fd8e42576b1b5f72f07f4337",
       "src/components/ui/dropdown-menu.tsx": "3c286e93b89b08f550f8f432af80b47d",
       "src/components/ui/form.tsx": "1b0aa6302b9017ea2a1307c22a1d2983",
@@ -99,12 +105,13 @@
       "src/components/ui/input-otp.tsx": "65625f2f1c4d731a760aeed7b54459d1",
       "src/components/ui/input.tsx": "a41fffc02dc684561c288b4e4ebcda84",
       "src/components/ui/label.tsx": "7e35df4ca8edd0835efd97ca7937ef92",
+      "src/components/ui/labels.ts": "3bff1e042905a07722203f3d353e286d",
       "src/components/ui/menubar.tsx": "74a363e7d773316636fb24360615cfde",
       "src/components/ui/navigation-menu.tsx": "d2952eadfd7445701d8d3f478dc182bc",
       "src/components/ui/pagination.tsx": "fac6cdbb4bbf78b273d85cd36d6cbb49",
       "src/components/ui/popover.tsx": "f18aa1da2144f25ee60795c539c51bcd",
       "src/components/ui/progress.tsx": "ebe3a8b6485582579ec4e0f12f9a3c49",
-      "src/components/ui/radio-group.tsx": "c08d97f5d63c67cc6003ca1d9700cdd3",
+      "src/components/ui/radio-group.tsx": "e7d2fe0fbc21e87c0a6fc8de458b7d32",
       "src/components/ui/resizable.tsx": "d0ae9b14ae44c958026a0ed9e82d274b",
       "src/components/ui/scroll-area.tsx": "87b65d3eb26f2b02ff35a7acea585ba5",
       "src/components/ui/select.tsx": "f4f95962bfb3a6205569a07a0e20910c",
@@ -133,12 +140,13 @@
       "src/routeTree.gen.ts": "6c278a80c7c7d379a9edc475e4c8309f",
       "src/router.tsx": "d448cb947dcf9afe7d0cf849cd6ad7f0",
       "src/routes/README.md": "b3a2f259b66fd1a11f54b6d5ac83bf57",
-      "src/routes/__root.tsx": "605b9496822f6164538f1d4961e67a78",
+      "src/routes/__root.tsx": "cf7103bb87894b27aa022cc8e1025bf3",
       "src/routes/index.tsx": "6bd26cf95335fd7600b09947fc2522b5",
       "src/server.ts": "91c9b724fb9ad417dc7702ca0fb39157",
       "src/start.ts": "9030f90d3c25adb1524fe659ea1eb42b",
-      "src/styles.css": "753b8cf3eda935ac0092b39a836784d2",
+      "src/styles.css": "7ea823f466486400406d7778c02d332f",
       "src/test/app-routing.test.tsx": "dda0393c89450a1e5b7874b424dca80d",
+      "src/test/maalform.test.tsx": "34324e2d3dbb7b36b35f79113908e8d4",
       "src/test/ndla-components.test.tsx": "a24508bb9107c6ec4dbe097fd7a18df6",
       "src/test/setup.ts": "ef5807c07db57482ab718e40246688a2",
       "tsconfig.json": "3d34aff71739a382bec105bad1c6948f",
@@ -423,6 +431,11 @@
         "name": "--dialog-close-size",
         "raw": "2.75rem",
         "source": "src/styles.css"
+      },
+      {
+        "name": "--success-strong",
+        "raw": "color-mix(in oklab, var(--success) 85%, black)",
+        "source": "src/styles.css"
       }
     ]
   },
@@ -434,34 +447,32 @@
       "props": [
         {
           "name": "embeddedLabel",
-          "type": "string",
-          "default": "Åpne i eget vindu"
+          "type": "string"
         },
         {
           "name": "fullscreenLabel",
-          "type": "string",
-          "default": "Åpne i fullskjerm"
+          "type": "string"
         },
         {
           "name": "exitLabel",
-          "type": "string",
-          "default": "Gå ut av fullskjerm"
+          "type": "string"
         },
         {
           "name": "ref",
           "type": "any"
         }
       ],
-      "usage": "Bruk for å åpne innbygd innhold i eget vindu, og derfra gå til eller avslutte ekte fullskjerm. Ikonet følger handlingen i den aktuelle visningsformen.",
+      "usage": "Bruk for å åpne innbygd innhold i eget vindu, og derfra gå til eller avslutte ekte fullskjerm. Ikonet følger handlingen, og standardtekstene følger lang på dokumentet på bokmål og nynorsk.",
       "examples": [
         {
           "label": "Vindus- og fullskjermkontroll",
-          "code": "\u003cFullscreenButton embeddedLabel=\"Åpne i eget vindu\" fullscreenLabel=\"Åpne i fullskjerm\" exitLabel=\"Gå ut av fullskjerm\" /\u003e"
+          "code": "\u003cFullscreenButton className=\"absolute right-3 top-3\" /\u003e"
         }
       ],
       "antipatterns": [
         "Ikke vis fullskjermikon for handlingen som åpner eget vindu fra en iframe.",
-        "Ikke erstatt den felles kontrollen med en egen knapp med avvikende ikon eller handling."
+        "Ikke erstatt den felles kontrollen med en egen knapp med avvikende ikon eller handling.",
+        "Ikke hardkod bokmålstekster i etikettene; la standardtekstene følge dokumentets målform."
       ]
     },
     {
@@ -595,7 +606,8 @@
       ],
       "antipatterns": [
         "Ikke bruk avkryssing for gjensidig utelukkende alternativer.",
-        "Ikke anta støtte for offisiell Chip-variant."
+        "Ikke anta støtte for offisiell Chip-variant.",
+        "Ikke gjør kontrollen mindre enn 24 CSS-piksler."
       ]
     },
     {
@@ -646,7 +658,8 @@
         }
       ],
       "antipatterns": [
-        "Ikke bruk uten en RadioGroup."
+        "Ikke bruk uten en RadioGroup.",
+        "Ikke gjør kontrollen mindre enn 24 CSS-piksler."
       ]
     },
     {
@@ -756,8 +769,7 @@
         },
         {
           "name": "closeLabel",
-          "type": "string",
-          "default": "Lukk dialog"
+          "type": "string"
         }
       ],
       "usage": "Bruk som informasjonsdialogens delkomponent DialogContent. Sett sammen med resten av dialogfamilien.",
@@ -1020,21 +1032,6 @@
     }
   ],
   "assets": [
-    {
-      "file": "src/assets/fonts/satoshi-400.woff2",
-      "kind": "font",
-      "format": "woff2"
-    },
-    {
-      "file": "src/assets/fonts/satoshi-500.woff2",
-      "kind": "font",
-      "format": "woff2"
-    },
-    {
-      "file": "src/assets/fonts/satoshi-700.woff2",
-      "kind": "font",
-      "format": "woff2"
-    },
     {
       "file": "src/assets/fonts/source-code-pro-cyrillic-400-normal.woff2",
       "kind": "font",

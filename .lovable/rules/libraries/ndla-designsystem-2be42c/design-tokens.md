@@ -101,6 +101,7 @@ Reference via `var(--name)` in inline styles or CSS.
 | `--dialog-max-width` |
 | `--dialog-gutter` |
 | `--dialog-close-size` |
+| `--success-strong` |
 
 
 

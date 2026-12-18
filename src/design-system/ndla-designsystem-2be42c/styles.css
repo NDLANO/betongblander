@@ -35,6 +35,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
   --color-success-foreground: var(--success-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
@@ -100,6 +101,7 @@
   --destructive: oklch(0.52 0.18 12);
   --destructive-foreground: oklch(1 0 0);
   --success: #06893A;
+  --success-strong: color-mix(in oklab, var(--success) 85%, black);
   --success-foreground: oklch(1 0 0);
   --border: #94949E;
   --input: #2D1B62;
@@ -145,11 +147,12 @@
   --accent: oklch(0.32 0.065 295);
   --accent-foreground: oklch(0.96 0.015 305);
   --destructive: oklch(0.68 0.17 15);
-  --destructive-foreground: oklch(0.98 0.005 15);
+  --destructive-foreground: oklch(0.2 0.05 15);
   --success: oklch(0.72 0.13 152);
+  --success-strong: color-mix(in oklab, var(--success) 85%, white);
   --success-foreground: oklch(0.2 0.05 152);
   --border: oklch(0.4 0.035 295);
-  --input: oklch(0.46 0.04 295);
+  --input: oklch(0.62 0.04 295);
   --ring: oklch(0.77 0.09 305);
 
   --motivasjon: oklch(0.77 0.13 305);
@@ -196,30 +199,11 @@
   }
 }
 
-/* Satoshi er lagret lokalt, slik at siden ikke kontakter eksterne fonttjenester. */
-@font-face {
-  font-family: "Satoshi";
-  src: url("./assets/fonts/satoshi-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Satoshi";
-  src: url("./assets/fonts/satoshi-500.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Satoshi";
-  src: url("./assets/fonts/satoshi-700.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+/*
+ * Satoshi følger ikke med biblioteket: NDLA har ikke lisens til å distribuere skriften.
+ * Appen henter den fra Fontshare med en <link> i dokumentets head, slik ndla.no gjør.
+ * Uten den lenken, eller uten nett til Fontshare, vises Arial.
+ */
 
 @keyframes kviss-in {
   from {

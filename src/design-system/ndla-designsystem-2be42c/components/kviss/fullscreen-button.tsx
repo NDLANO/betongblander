@@ -2,6 +2,7 @@ import { Maximize2, Minimize2, SquareArrowOutUpRight } from "lucide-react";
 import { useEffect, useState, type Ref } from "react";
 
 import { Button, type ButtonProps } from "@/design-system/ndla-designsystem-2be42c/components/ui/button";
+import { useLabels } from "@/design-system/ndla-designsystem-2be42c/components/ui/labels";
 
 export interface FullscreenButtonProps
   extends Omit<ButtonProps, "children" | "onClick" | "size" | "variant"> {
@@ -12,12 +13,13 @@ export interface FullscreenButtonProps
 }
 
 export function FullscreenButton({
-  embeddedLabel = "Åpne i eget vindu",
-  fullscreenLabel = "Åpne i fullskjerm",
-  exitLabel = "Gå ut av fullskjerm",
+  embeddedLabel,
+  fullscreenLabel,
+  exitLabel,
   type = "button",
   ...props
 }: FullscreenButtonProps) {
+  const text = useLabels();
   const [embedded, setEmbedded] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
 
@@ -31,7 +33,12 @@ export function FullscreenButton({
     return () => document.removeEventListener("fullscreenchange", update);
   }, []);
 
-  const label = embedded ? embeddedLabel : fullscreen ? exitLabel : fullscreenLabel;
+  // Standardtekstene følger dokumentets målform (nb/nn); egne etiketter overstyrer.
+  const label = embedded
+    ? (embeddedLabel ?? text.openWindow)
+    : fullscreen
+      ? (exitLabel ?? text.exitFullscreen)
+      : (fullscreenLabel ?? text.enterFullscreen);
   const Icon = embedded ? SquareArrowOutUpRight : fullscreen ? Minimize2 : Maximize2;
 
   return (
