@@ -80,7 +80,7 @@ Appen kjører nå på http://localhost:8080.
 
 ## Statisk publisering (S3 / NDLA static-disk)
 
-Appen trenger ingen Node-server. Kjør `bun run build:static` for å bygge en ren statisk mappe i `dist-static/` med relative filstier (`./`). Last opp hele innholdet i `dist-static/` til ønsket mappe på S3 eller static-disk — appen fungerer både på roten av et domene og i en undermappe, og støtter `?lang=nn` for nynorsk. Merk at `X-Robots-Tag`-headeren fra `src/server.ts` krever server- eller CDN-oppsett, men `<meta name="robots" content="noindex, ...">` og `robots.txt` følger med i de statiske filene.
+Appen trenger ingen Node-server. Kjør `bun run build:static` for å bygge en ren statisk mappe i `dist-static/` med relative filstier (`./`). Last opp hele innholdet i `dist-static/` til ønsket mappe på S3 eller static-disk — appen fungerer både på roten av et domene og i en undermappe, og støtter `?lang=nn` for nynorsk. Nettleserikonet er NDLAs originale «N»-ikon fra ndla.no, lagret lokalt i `public/ndla-favicon.png` slik at både forhåndsvisningen og den statiske leveransen bruker det i stedet for Lovable-ikonet. Merk at `X-Robots-Tag`-headeren fra `src/server.ts` krever server- eller CDN-oppsett, men `<meta name="robots" content="noindex, ...">` og `robots.txt` følger med i de statiske filene.
 
 ## Prosjektstruktur
 
