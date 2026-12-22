@@ -42,12 +42,19 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `kvalitet` | `--kvalitet` |
 | `inspirerende` | `--inspirerende` |
 | `leken` | `--leken` |
-| `sidebar` | `--sidebar` |
 | `chart-1` | `--chart-1` |
 | `chart-2` | `--chart-2` |
 | `chart-3` | `--chart-3` |
 | `chart-4` | `--chart-4` |
 | `chart-5` | `--chart-5` |
+| `sidebar` | `--sidebar` |
+| `sidebar-foreground` | `--sidebar-foreground` |
+| `sidebar-primary` | `--sidebar-primary` |
+| `sidebar-primary-foreground` | `--sidebar-primary-foreground` |
+| `sidebar-accent` | `--sidebar-accent` |
+| `sidebar-accent-foreground` | `--sidebar-accent-foreground` |
+| `sidebar-border` | `--sidebar-border` |
+| `sidebar-ring` | `--sidebar-ring` |
 
 ## Typography
 

@@ -4,9 +4,7 @@ import { Check, Minus } from "lucide-react";
 
 import { cn } from "@/design-system/ndla-designsystem-2be42c/lib/utils";
 
-export interface CheckboxProps extends React.ComponentPropsWithoutRef<
-  typeof CheckboxPrimitive.Root
-> {}
+export type CheckboxProps = React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>;
 
 const Checkbox = React.forwardRef<React.ElementRef<typeof CheckboxPrimitive.Root>, CheckboxProps>(
   ({ className, checked, defaultChecked, ...props }, ref) => (

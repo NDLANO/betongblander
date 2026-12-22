@@ -6,24 +6,22 @@ import { useDialogContainer } from "./use-dialog-container";
 import { cn } from "@/design-system/ndla-designsystem-2be42c/lib/utils";
 import { buttonVariants } from "@/design-system/ndla-designsystem-2be42c/components/ui/button";
 
-export interface AlertDialogProps extends React.ComponentPropsWithoutRef<
-  typeof AlertDialogPrimitive.Root
-> {}
+export type AlertDialogProps = React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Root>;
 const AlertDialog = (props: AlertDialogProps) => <AlertDialogPrimitive.Root {...props} />;
 
-export interface AlertDialogTriggerProps extends React.ComponentPropsWithoutRef<
+export type AlertDialogTriggerProps = React.ComponentPropsWithoutRef<
   typeof AlertDialogPrimitive.Trigger
-> {}
+>;
 const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
 
-export interface AlertDialogPortalProps extends React.ComponentPropsWithoutRef<
+export type AlertDialogPortalProps = React.ComponentPropsWithoutRef<
   typeof AlertDialogPrimitive.Portal
-> {}
+>;
 const AlertDialogPortal = AlertDialogPrimitive.Portal;
 
-export interface AlertDialogOverlayProps extends React.ComponentPropsWithoutRef<
+export type AlertDialogOverlayProps = React.ComponentPropsWithoutRef<
   typeof AlertDialogPrimitive.Overlay
-> {}
+>;
 const AlertDialogOverlay = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Overlay>,
   AlertDialogOverlayProps
@@ -61,7 +59,7 @@ const AlertDialogContent = React.forwardRef<
 });
 AlertDialogContent.displayName = AlertDialogPrimitive.Content.displayName;
 
-export interface AlertDialogHeaderProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type AlertDialogHeaderProps = React.HTMLAttributes<HTMLDivElement>;
 const AlertDialogHeader = React.forwardRef<HTMLDivElement, AlertDialogHeaderProps>(
   ({ className, ...props }, ref) => (
     <div
@@ -73,7 +71,7 @@ const AlertDialogHeader = React.forwardRef<HTMLDivElement, AlertDialogHeaderProp
 );
 AlertDialogHeader.displayName = "AlertDialogHeader";
 
-export interface AlertDialogFooterProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type AlertDialogFooterProps = React.HTMLAttributes<HTMLDivElement>;
 const AlertDialogFooter = React.forwardRef<HTMLDivElement, AlertDialogFooterProps>(
   ({ className, ...props }, ref) => (
     <div
@@ -85,9 +83,9 @@ const AlertDialogFooter = React.forwardRef<HTMLDivElement, AlertDialogFooterProp
 );
 AlertDialogFooter.displayName = "AlertDialogFooter";
 
-export interface AlertDialogTitleProps extends React.ComponentPropsWithoutRef<
+export type AlertDialogTitleProps = React.ComponentPropsWithoutRef<
   typeof AlertDialogPrimitive.Title
-> {}
+>;
 const AlertDialogTitle = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Title>,
   AlertDialogTitleProps
@@ -100,9 +98,9 @@ const AlertDialogTitle = React.forwardRef<
 ));
 AlertDialogTitle.displayName = AlertDialogPrimitive.Title.displayName;
 
-export interface AlertDialogDescriptionProps extends React.ComponentPropsWithoutRef<
+export type AlertDialogDescriptionProps = React.ComponentPropsWithoutRef<
   typeof AlertDialogPrimitive.Description
-> {}
+>;
 const AlertDialogDescription = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Description>,
   AlertDialogDescriptionProps
@@ -115,9 +113,9 @@ const AlertDialogDescription = React.forwardRef<
 ));
 AlertDialogDescription.displayName = AlertDialogPrimitive.Description.displayName;
 
-export interface AlertDialogActionProps extends React.ComponentPropsWithoutRef<
+export type AlertDialogActionProps = React.ComponentPropsWithoutRef<
   typeof AlertDialogPrimitive.Action
-> {}
+>;
 const AlertDialogAction = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Action>,
   AlertDialogActionProps
@@ -126,9 +124,9 @@ const AlertDialogAction = React.forwardRef<
 ));
 AlertDialogAction.displayName = AlertDialogPrimitive.Action.displayName;
 
-export interface AlertDialogCancelProps extends React.ComponentPropsWithoutRef<
+export type AlertDialogCancelProps = React.ComponentPropsWithoutRef<
   typeof AlertDialogPrimitive.Cancel
-> {}
+>;
 const AlertDialogCancel = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Cancel>,
   AlertDialogCancelProps

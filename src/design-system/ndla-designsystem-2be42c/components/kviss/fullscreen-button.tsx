@@ -4,8 +4,10 @@ import { useEffect, useState, type Ref } from "react";
 import { Button, type ButtonProps } from "@/design-system/ndla-designsystem-2be42c/components/ui/button";
 import { useLabels } from "@/design-system/ndla-designsystem-2be42c/components/ui/labels";
 
-export interface FullscreenButtonProps
-  extends Omit<ButtonProps, "children" | "onClick" | "size" | "variant"> {
+export interface FullscreenButtonProps extends Omit<
+  ButtonProps,
+  "children" | "onClick" | "size" | "variant"
+> {
   embeddedLabel?: string;
   fullscreenLabel?: string;
   exitLabel?: string;

@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { cn } from "@/design-system/ndla-designsystem-2be42c/lib/utils";
 
-export interface InputProps extends React.ComponentPropsWithoutRef<"input"> {}
+export type InputProps = React.ComponentPropsWithoutRef<"input">;
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, type, ...props }, ref) => {

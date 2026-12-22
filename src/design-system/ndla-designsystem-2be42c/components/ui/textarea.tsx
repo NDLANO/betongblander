@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { cn } from "@/design-system/ndla-designsystem-2be42c/lib/utils";
 
-export interface TextareaProps extends React.ComponentPropsWithoutRef<"textarea"> {}
+export type TextareaProps = React.ComponentPropsWithoutRef<"textarea">;
 
 const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ className, onChange, value, defaultValue, ...props }, ref) => {

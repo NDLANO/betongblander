@@ -9,27 +9,19 @@ import { useDialogContainer } from "./use-dialog-container";
 
 import { cn } from "@/design-system/ndla-designsystem-2be42c/lib/utils";
 
-export interface DialogProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Root> {}
+export type DialogProps = React.ComponentPropsWithoutRef<typeof DialogPrimitive.Root>;
 const Dialog = (props: DialogProps) => <DialogPrimitive.Root {...props} />;
 
-export interface DialogTriggerProps extends React.ComponentPropsWithoutRef<
-  typeof DialogPrimitive.Trigger
-> {}
+export type DialogTriggerProps = React.ComponentPropsWithoutRef<typeof DialogPrimitive.Trigger>;
 const DialogTrigger = DialogPrimitive.Trigger;
 
-export interface DialogPortalProps extends React.ComponentPropsWithoutRef<
-  typeof DialogPrimitive.Portal
-> {}
+export type DialogPortalProps = React.ComponentPropsWithoutRef<typeof DialogPrimitive.Portal>;
 const DialogPortal = (props: DialogPortalProps) => <DialogPrimitive.Portal {...props} />;
 
-export interface DialogCloseProps extends React.ComponentPropsWithoutRef<
-  typeof DialogPrimitive.Close
-> {}
+export type DialogCloseProps = React.ComponentPropsWithoutRef<typeof DialogPrimitive.Close>;
 const DialogClose = DialogPrimitive.Close;
 
-export interface DialogOverlayProps extends React.ComponentPropsWithoutRef<
-  typeof DialogPrimitive.Overlay
-> {}
+export type DialogOverlayProps = React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>;
 const DialogOverlay = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Overlay>,
   DialogOverlayProps
@@ -65,7 +57,7 @@ const DialogContent = React.forwardRef<
 });
 DialogContent.displayName = DialogPrimitive.Content.displayName;
 
-export interface DialogHeaderProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type DialogHeaderProps = React.HTMLAttributes<HTMLDivElement>;
 const DialogHeader = React.forwardRef<HTMLDivElement, DialogHeaderProps>(
   ({ className, ...props }, ref) => (
     <div
@@ -80,7 +72,7 @@ const DialogHeader = React.forwardRef<HTMLDivElement, DialogHeaderProps>(
 );
 DialogHeader.displayName = "DialogHeader";
 
-export interface DialogFooterProps extends React.HTMLAttributes<HTMLDivElement> {}
+export type DialogFooterProps = React.HTMLAttributes<HTMLDivElement>;
 const DialogFooter = React.forwardRef<HTMLDivElement, DialogFooterProps>(
   ({ className, ...props }, ref) => (
     <div
@@ -92,9 +84,7 @@ const DialogFooter = React.forwardRef<HTMLDivElement, DialogFooterProps>(
 );
 DialogFooter.displayName = "DialogFooter";
 
-export interface DialogTitleProps extends React.ComponentPropsWithoutRef<
-  typeof DialogPrimitive.Title
-> {}
+export type DialogTitleProps = React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>;
 const DialogTitle = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Title>,
   DialogTitleProps
@@ -107,9 +97,9 @@ const DialogTitle = React.forwardRef<
 ));
 DialogTitle.displayName = DialogPrimitive.Title.displayName;
 
-export interface DialogDescriptionProps extends React.ComponentPropsWithoutRef<
+export type DialogDescriptionProps = React.ComponentPropsWithoutRef<
   typeof DialogPrimitive.Description
-> {}
+>;
 const DialogDescription = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Description>,
   DialogDescriptionProps
